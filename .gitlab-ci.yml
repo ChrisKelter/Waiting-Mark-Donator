@@ -30,8 +30,8 @@ tests:
 
 build image:
   only:
-  changes:
-    - Docker/**/*
+    changes:
+        - Docker/**/*
   before_script:
     - 'cd Docker'
   image: docker:20.10.13
