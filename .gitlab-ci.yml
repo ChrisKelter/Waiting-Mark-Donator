@@ -15,6 +15,7 @@ cache:
 
 
 before_script:
+  - 'cd "Waiting Mark Donator"'
   - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
 
 build:
