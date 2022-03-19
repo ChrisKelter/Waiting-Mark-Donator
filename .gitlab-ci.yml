@@ -27,3 +27,18 @@ tests:
   stage: test
   script:
     - 'dotnet test --no-restore'
+
+build image:
+  only:
+  changes:
+    - Docker/**/*
+  before_script:
+    - 'cd Docker'
+  image: docker:20.10.13
+  services:
+    - docker:20.10.13-dind
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+    - docker build -t $CI_REGISTRY_IMAGE .
+    - docker push $CI_REGISTRY_IMAGE
+
