@@ -83,5 +83,4 @@ fabric.properties
 
 # End of https://www.toptal.com/developers/gitignore/api/rider
 
-# add .idea
-./idea/**
+.idea/**
