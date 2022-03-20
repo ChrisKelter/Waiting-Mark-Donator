@@ -11,6 +11,7 @@
     "build:ssr": "ng run WMD:server:dev",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test-ci": "ng test --no-watch --no-progress --browsers=ChromeHeadlessNoSandbox",
     "lint": "ng lint"
   },
   "private": true,

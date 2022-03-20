@@ -5,7 +5,6 @@ variables:
   SOURCE_CODE_PATH: '*/*/'
   DOTNET_PROJECT_PATH: 'Waiting Mark Donator'
   ANGULAR_PROJECT_PATH: '$DOTNET_PROJECT_PATH/WMD/ClientApp'
-  NG: './node_modules/.bin/ng'
 
 cache:
   # Per-stage and per-branch caching.
@@ -37,7 +36,7 @@ angular lint:
     - 'cd "$ANGULAR_PROJECT_PATH"'
     - 'npm i'
   script:
-    - '$NG lint'
+    - 'npm run lint'
 
 angular test:
   stage: test
@@ -45,7 +44,7 @@ angular test:
     - 'cd "$ANGULAR_PROJECT_PATH"'
     - 'npm i'
   script:
-    - '$NG test --watch=false --code-coverage=true --browsers=ChromeHeadless'
+    - 'npm run test-ci'
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .build image:
