@@ -45,7 +45,7 @@ angular test:
     - 'cd "$ANGULAR_PROJECT_PATH"'
     - 'npm i'
   script:
-    - '$NG test --watch=false --code-coverage=true --single-run=true --browser=ChromeHeadless'
+    - '$NG test --watch=false --code-coverage=true --browsers=ChromeHeadless'
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .build image:
