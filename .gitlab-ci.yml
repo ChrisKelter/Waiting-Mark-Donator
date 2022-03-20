@@ -3,6 +3,8 @@ variables:
   OBJECTS_DIRECTORY: 'obj'
   NUGET_PACKAGES_DIRECTORY: '.nuget'
   SOURCE_CODE_PATH: '*/*/'
+  DOTNET_PROJECT_PATH: 'Waiting Mark Donator'
+  ANGULAR_PROJECT_PATH: '$DOTNET_PROJECT_PATH/WMD/ClientApp'
 
 cache:
   # Per-stage and per-branch caching.
@@ -14,24 +16,42 @@ cache:
   policy: pull-push
 
 before_script:
-  - 'cd "Waiting Mark Donator"'
+  - 'echo $DOTNET_PROJECT_PATH'
+  - 'cd "$DOTNET_PROJECT_PATH"'
   - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
 
-build:
+dotnet build:
   stage: build
   script:
     - 'dotnet build --no-restore'
 
-tests:
+dotnet tests:
   stage: test
   script:
     - 'dotnet test --no-restore /p:CollectCoverage=true'
+
+angular lint:
+  stage: build
+  before_script:
+    - 'echo $ANGULAR_PROJECT_PATH'
+    - 'cd "$ANGULAR_PROJECT_PATH"'
+    - 'npm i'
+  script:
+    - 'ng lint'
+
+angular test:
+  stage: test
+  before_script:
+    - 'cd "$ANGULAR_PROJECT_PATH"'
+    - 'npm i'
+  script:
+    - 'ng test'
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .build image:
   only:
     changes:
-        - Docker/**/*
+      - Docker/**/*
   before_script:
     - 'cd Docker'
   image: docker:20.10.13
