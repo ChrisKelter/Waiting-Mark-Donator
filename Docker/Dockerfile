@@ -17,4 +17,7 @@ RUN apt-get update && apt-get install -y \
 # update npm to version 8
 RUN npm i -g npm@next-8   
 
+#install chrome for karma tests
+RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && dpkg -i ./google-chrome-stable_current_amd64.deb
+
 ENV DOTNET_USE_POLLING_FILE_WATCHER=true
