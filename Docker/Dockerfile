@@ -1,6 +1,8 @@
 ### docker image with dotnet and nodejs to run unit tests in ci
-### build: docker build -t docker.uibk.ac.at:443/csav4726/zaa .
-### push : docker push docker.uibk.ac.at:443/csav4726/zaa
+### login: docker login docker.uibk.ac.at:443
+### build and push:
+ # docker buildx create --use
+ # docker buildx build --platform linux/amd64,linux/arm64 -t docker.uibk.ac.at:443/csav4726/wmd . --push
 
 # microsoft dotnet as base image
 FROM mcr.microsoft.com/dotnet/sdk:6.0
