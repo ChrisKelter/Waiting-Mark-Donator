@@ -5,6 +5,7 @@ variables:
   SOURCE_CODE_PATH: '*/*/'
   DOTNET_PROJECT_PATH: 'Waiting Mark Donator'
   ANGULAR_PROJECT_PATH: '$DOTNET_PROJECT_PATH/WMD/ClientApp'
+  NG: './node_modules/.bin/ng'
 
 cache:
   # Per-stage and per-branch caching.
@@ -33,11 +34,10 @@ dotnet tests:
 angular lint:
   stage: build
   before_script:
-    - 'echo $ANGULAR_PROJECT_PATH'
     - 'cd "$ANGULAR_PROJECT_PATH"'
     - 'npm i'
   script:
-    - 'ng lint'
+    - '$NG lint'
 
 angular test:
   stage: test
@@ -45,7 +45,7 @@ angular test:
     - 'cd "$ANGULAR_PROJECT_PATH"'
     - 'npm i'
   script:
-    - 'ng test'
+    - '$NG test --watch=false --code-coverage=true --single-run=true --browser=ChromeHeadless'
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .build image:

@@ -16,7 +16,5 @@ RUN apt-get update && apt-get install -y \
  
 # update npm to version 8
 RUN npm i -g npm@next-8   
-# install angular cli
-RUN npm i -g @angular/cli
 
 ENV DOTNET_USE_POLLING_FILE_WATCHER=true
