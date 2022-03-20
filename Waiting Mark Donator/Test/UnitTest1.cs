@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using WMD;
 
 namespace Test;
 
@@ -12,6 +13,7 @@ public class Tests
     [Test]
     public void Test1()
     {
-        Assert.Pass();
+        var forecast = new WeatherForecast();
+        Assert.NotNull(forecast);
     }
 }
