@@ -25,7 +25,7 @@ build:
 tests:
   stage: test
   script:
-    - 'dotnet test --no-restore'
+    - 'dotnet test --no-restore /p:CollectCoverage=true'
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .build image:
