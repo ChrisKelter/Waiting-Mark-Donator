@@ -7,7 +7,6 @@ variables:
   DOTNET_PROJECT_PATH: 'Waiting Mark Donator'
   NODE_PROJECT_PATH: '$DOTNET_PROJECT_PATH/WMD/ClientApp'
 
-
 .dotnet_template: &dotnet_configuration
   cache:
     # Per-stage and per-branch caching.
@@ -35,34 +34,32 @@ variables:
     - 'cd "$NODE_PROJECT_PATH"'
     - 'npm ci --cache .npm --prefer-offline'
 
-dotnet build:
+dotnet:build:
   <<: *dotnet_configuration
   stage: build
   script:
     - 'dotnet build --no-restore'
 
-dotnet tests:
+dotnet:tests:
   <<: *dotnet_configuration
   stage: test
-  dependencies:
-    - dotnet build
+  needs: [ "dotnet:build" ]
   script:
     - 'dotnet test --no-restore /p:CollectCoverage=true'
   cache:
     policy:
       pull
 
-node lint:
+node:lint:
   <<: *node_configuration
   stage: build
   script:
     - 'npm run lint'
 
-node test:
+node:test:
   <<: *node_configuration
   stage: test
-  dependencies:
-    - node lint
+  needs: [ "node:lint" ]
   script:
     - 'npm run test-ci'
   cache:
@@ -70,7 +67,7 @@ node test:
       pull
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
-.build image:
+.docker:
   only:
     changes:
       - Docker/**/*
