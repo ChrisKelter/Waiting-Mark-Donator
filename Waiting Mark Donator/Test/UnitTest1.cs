@@ -13,7 +13,9 @@ public class Tests
     [Test]
     public void Test1()
     {
-        var forecast = new WeatherForecast();
+        var forecast = new WeatherForecast {Summary = "test"};
         Assert.NotNull(forecast);
+        Assert.NotNull(forecast.Summary);
+        Assert.AreEqual("test", forecast.Summary);
     }
 }
