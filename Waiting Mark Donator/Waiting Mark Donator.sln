@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WMD", "WMD\WMD.csproj", "{92FA0A85-AF77-465D-A85A-099636B1695D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test", "Test\Test.csproj", "{A96928BA-C2FE-4B47-8164-B2CEBFC8D10A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{92FA0A85-AF77-465D-A85A-099636B1695D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92FA0A85-AF77-465D-A85A-099636B1695D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92FA0A85-AF77-465D-A85A-099636B1695D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92FA0A85-AF77-465D-A85A-099636B1695D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A96928BA-C2FE-4B47-8164-B2CEBFC8D10A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A96928BA-C2FE-4B47-8164-B2CEBFC8D10A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A96928BA-C2FE-4B47-8164-B2CEBFC8D10A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A96928BA-C2FE-4B47-8164-B2CEBFC8D10A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
