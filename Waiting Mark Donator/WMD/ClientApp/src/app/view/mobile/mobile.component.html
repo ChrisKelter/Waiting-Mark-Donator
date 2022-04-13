@@ -5,6 +5,7 @@
     <p>TODO Loadingspinner</p>
     <div class="spacer"></div>
   </ng-container>
+
   <ng-container *ngIf="error">
     <div class="alert alert-danger" role="alert">
       <div class="display-3">Wartemarke konnte nicht gefunden werden!</div>
@@ -12,6 +13,18 @@
       <summary>Fehlermeldung</summary>
         <code>{{error}}</code>
       </details>
+    </div>
+    <div class="spacer"></div>
+  </ng-container>
+
+
+  <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
+    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+
+    <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+
+    <div class="alert alert-warning" role="alert">
+      <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
     </div>
     <div class="spacer"></div>
   </ng-container>

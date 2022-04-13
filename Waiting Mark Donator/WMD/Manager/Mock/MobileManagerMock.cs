@@ -29,4 +29,9 @@ public class MobileManagerMock : IMobileManager
             r.Next(10, 100).ToString(),
             waitTime.Seconds > 30 ? "waiting" : "ready");
     }
+
+    public void Cancel(string cancelNumber)
+    {
+        return;
+    }
 }

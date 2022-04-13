@@ -22,5 +22,10 @@ public class MobileController : ControllerBase
     {
         return _mobileManager.GetStatusUpdate(id);
     }
-    
+
+    [HttpDelete("cancel")]
+    public void Cancel([FromQuery] string cancelNumber)
+    {
+        _mobileManager.Cancel(cancelNumber);
+    }
 }

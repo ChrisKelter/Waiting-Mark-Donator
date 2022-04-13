@@ -17,4 +17,9 @@ export class MobileService extends AbstractApiService {
     let params = new HttpParams().set("id", id);
     return this.apiService.get<StatusUpdate>(this.endpoint(), params);
   }
+
+  cancel(cancelNumber: string) {
+    let params = new HttpParams().set("cancelNumber", cancelNumber);
+    return this.apiService.delete(this.endpoint("/cancel"), params);
+  }
 }

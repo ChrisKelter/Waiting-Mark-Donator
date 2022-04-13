@@ -15,8 +15,8 @@ export class MobileComponent implements OnInit {
   private id?: string;
   error?: string;
 
-  get waitingTimeDate(): Date|undefined {
-    if(!this.statusUpdate?.waitingTime) return undefined;
+  get waitingTimeDate(): Date | undefined {
+    if (!this.statusUpdate?.waitingTime) return undefined;
     return new Date(this.statusUpdate?.waitingTime * 1000);
   }
 
@@ -49,11 +49,16 @@ export class MobileComponent implements OnInit {
     let confirmed = confirm("Sind Sie sicher, dass Sie ihre Wartemarke stornieren möchten?");
     if (confirmed) {
       // TODO: api call to cancel
-
-      // TODO: remove, just here for testing
-      if(this.statusUpdate != null) {
-        this.statusUpdate.status = "ready";
-      }
+      this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+        () => {
+          if(this.statusUpdate) this.statusUpdate.status = "canceled";
+          console.info("Canceled");
+        },
+        (error: any) => {
+          console.error(error);
+          this.error = error.message;
+        }
+      );
     }
   }
 }
