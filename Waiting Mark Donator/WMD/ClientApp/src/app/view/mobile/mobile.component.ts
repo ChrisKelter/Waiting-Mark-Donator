@@ -27,7 +27,7 @@ export class MobileComponent implements OnInit {
     let confirmed = confirm("Sind Sie sicher, dass Sie ihre Wartemarke stornieren möchten?");
     if (confirmed) {
       // TODO: api call to cancel
-      this.status = "canceled";
+      this.status = "ready";
     }
   }
 }

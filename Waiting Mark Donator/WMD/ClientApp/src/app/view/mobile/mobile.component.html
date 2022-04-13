@@ -19,8 +19,8 @@
       </button>
     </div>
   </ng-container>
-  <ng-container *ngIf="status === 'ready'">
-    <div class="waiting-time">Sie sind an der Reihe</div>
-    <div class="room-number">Raum: {{roomNumber}}</div>
-  </ng-container>
+  <div *ngIf="status === 'ready'" class="alert alert-success" role="alert">
+    <div class="text-center display-3">Sie sind an der Reihe</div>
+    <div class="text-center display-1">Raum: {{roomNumber}}</div>
+  </div>
 </main>

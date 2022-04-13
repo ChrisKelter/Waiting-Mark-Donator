@@ -7,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LogoComponent implements OnInit {
   imagePath: string = "assets/wsw.png";
-  name:string =  "Wuppertaler Stadtwerke";
+  name:string =  "Elberfeld";
 
   constructor() { }
 
