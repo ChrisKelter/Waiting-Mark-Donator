@@ -5,9 +5,7 @@ main{
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  justify-content: space-around;
 }
 
 html, body { height: 100% !important }

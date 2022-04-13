@@ -48,7 +48,6 @@ export class MobileComponent implements OnInit {
   cancel() {
     let confirmed = confirm("Sind Sie sicher, dass Sie ihre Wartemarke stornieren möchten?");
     if (confirmed) {
-      // TODO: api call to cancel
       this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
         () => {
           if(this.statusUpdate) this.statusUpdate.status = "canceled";

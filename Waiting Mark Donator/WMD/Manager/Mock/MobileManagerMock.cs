@@ -7,11 +7,11 @@ public class MobileManagerMock : IMobileManager
     static string[] categories =
     {
         "Umzug",
-        "Tarif-/Produktberatung",
-        "Rechnungserläuterung",
+        "Tarif- & Produktberatung",
+        "Rechnungs-erläuterung",
         "Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan",
-        "Stammdatenänderung",
-        "Hauseigentümerwechsel",
+        "Stammdaten-änderung",
+        "Hauseigentümer-wechsel",
         "Anmeldung Gewerbekunden",
     };
 

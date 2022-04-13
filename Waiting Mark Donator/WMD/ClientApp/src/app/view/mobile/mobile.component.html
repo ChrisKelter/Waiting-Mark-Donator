@@ -19,7 +19,7 @@
 
 
   <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
-    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+    <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
 
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 

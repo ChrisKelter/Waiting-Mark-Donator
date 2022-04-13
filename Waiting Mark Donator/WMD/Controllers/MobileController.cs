@@ -8,12 +8,10 @@ namespace WMD.Controllers;
 [Route("api/[controller]")]
 public class MobileController : ControllerBase
 {
-    private readonly ILogger<MobileController> _logger;
     private readonly IMobileManager _mobileManager;
 
-    public MobileController(ILogger<MobileController> logger, IMobileManager mobileManager)
+    public MobileController(IMobileManager mobileManager)
     {
-        _logger = logger;
         _mobileManager = mobileManager;
     }
 
