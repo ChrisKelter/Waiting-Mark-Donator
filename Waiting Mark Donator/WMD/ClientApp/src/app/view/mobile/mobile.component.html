@@ -1,0 +1,26 @@
+<main>
+  <app-logo></app-logo>
+
+  <div class="text-center display-2">{{waitingCategory}}</div>
+
+  <p class="text-center display-1">NR {{waitingNumber}}</p>
+
+  <ng-container *ngIf="status === 'waiting'">
+    <div class="text-center display-3"><span>Ungefähre Wartezeit:</span>
+      <wbr>
+      <span>{{waitingTime}}</span></div>
+    <div>
+      <div class="text-center display-5 mb-2" style="white-space: nowrap">Abbruchnummer:
+        <wbr>
+        {{cancelNumber}}</div>
+      <button type="button" class="btn btn-danger w-100" id="cancelButton" (click)="cancel()">
+        <fa-icon [icon]="faTrash"></fa-icon>
+        Abbrechen
+      </button>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="status === 'ready'">
+    <div class="waiting-time">Sie sind an der Reihe</div>
+    <div class="room-number">Raum: {{roomNumber}}</div>
+  </ng-container>
+</main>

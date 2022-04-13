@@ -6,14 +6,17 @@ import { RouterModule } from '@angular/router';
 
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {MobileComponent} from "./views/mobile/mobile.component";
-import { NotFoundComponent } from './views/not-found/not-found.component';
+import {MobileComponent} from "./view/mobile/mobile.component";
+import { NotFoundComponent } from './view/not-found/not-found.component';
+import { LogoComponent } from './component/logo/logo.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @NgModule({
   declarations: [
     AppComponent,
     MobileComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    LogoComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
@@ -23,7 +26,8 @@ import { NotFoundComponent } from './views/not-found/not-found.component';
       { path: 'mobile', component: MobileComponent },
       { path: '**', component: NotFoundComponent }
     ]),
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    FontAwesomeModule
   ],
   providers: [],
   bootstrap: [AppComponent]
