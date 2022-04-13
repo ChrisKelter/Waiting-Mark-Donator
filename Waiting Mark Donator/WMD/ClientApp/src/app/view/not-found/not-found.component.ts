@@ -12,4 +12,7 @@ export class NotFoundComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  randId() {
+    return Math.floor(Math.random() * 100000);
+  }
 }

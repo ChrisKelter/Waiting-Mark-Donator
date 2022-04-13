@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 
 @Component({
   selector: 'app-logo',
@@ -7,9 +7,10 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LogoComponent implements OnInit {
   imagePath: string = "assets/wsw.png";
-  name:string =  "Elberfeld";
+  name: string = "Elberfeld";
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit(): void {
   }
