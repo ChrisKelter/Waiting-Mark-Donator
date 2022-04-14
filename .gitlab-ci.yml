@@ -50,7 +50,6 @@ dotnet:tests:
     policy:
       pull
   coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
-
   artifacts:
     reports:
       cobertura: "$DOTNET_PROJECT_PATH/Test/coverage.cobertura.xml"
@@ -70,7 +69,10 @@ node:test:
   cache:
     policy:
       pull
-  coverage: '/Branches.*%/'
+  coverage: '/Statements.*:.*\d+%/'
+  artifacts:
+    reports:
+      cobertura: "$NODE_PROJECT_PATH/coverage.cobertura.xml"
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .docker:
