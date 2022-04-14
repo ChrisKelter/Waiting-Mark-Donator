@@ -49,8 +49,8 @@ dotnet:tests:
   cache:
     policy:
       pull
-  coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/' 
-    
+  coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
+
 node:lint:
   <<: *node_configuration
   stage: build
