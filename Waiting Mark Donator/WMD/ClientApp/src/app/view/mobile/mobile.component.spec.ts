@@ -1,6 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { MobileComponent } from './mobile.component';
+import {MobileComponent} from './mobile.component';
+import {RouterTestingModule} from "@angular/router/testing";
+import {ApiService} from "../../service/api.service";
+import {MockApiService} from "../../spec/mocks/mock-api.service";
 
 describe('MobileComponent', () => {
   let component: MobileComponent;
@@ -8,9 +11,13 @@ describe('MobileComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MobileComponent ]
+      declarations: [MobileComponent],
+      imports: [RouterTestingModule],
+      providers: [
+        {provide: ApiService, useClass: MockApiService},
+      ]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {
