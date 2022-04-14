@@ -50,11 +50,10 @@ dotnet:tests:
     policy:
       pull
   coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
+
   artifacts:
     reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: "$DOTNET_PROJECT_PATH/Test/coverage.cobertura.xml"
+      cobertura: "$DOTNET_PROJECT_PATH/Test/coverage.cobertura.xml"
     
 node:lint:
   <<: *node_configuration
