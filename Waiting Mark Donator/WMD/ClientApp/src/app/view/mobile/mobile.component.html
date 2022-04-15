@@ -1,0 +1,63 @@
+<main>
+  <app-logo></app-logo>
+
+  <ng-container *ngIf="!statusUpdate && !error">
+    <p>TODO Loadingspinner</p>
+    <div class="spacer"></div>
+  </ng-container>
+
+  <ng-container *ngIf="error">
+    <div class="alert alert-danger" role="alert">
+      <div class="display-3">Wartemarke konnte nicht gefunden werden!</div>
+      <details class="pt-2">
+      <summary>Fehlermeldung</summary>
+        <code>{{error}}</code>
+      </details>
+    </div>
+    <div class="spacer"></div>
+  </ng-container>
+
+
+  <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
+    <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
+
+    <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+
+    <div class="alert alert-warning" role="alert">
+      <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
+    </div>
+    <div class="spacer"></div>
+  </ng-container>
+
+  <ng-container *ngIf="statusUpdate && statusUpdate.status === 'waiting'">
+    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+
+    <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+
+    <div class="text-center display-3"><span>Ungefähre Wartezeit bis: </span>
+      <wbr>
+      <span>{{waitingTimeDate | date :'H:mm'}} Uhr</span></div>
+    <div>
+      <div class="text-center display-5 mb-2" style="white-space: nowrap">Abbruchnummer:
+        <wbr>
+        {{statusUpdate.cancelNumber}}</div>
+      <button type="button" class="btn btn-danger w-100" id="cancelButton" (click)="cancel()">
+        <fa-icon [icon]="faTrash"></fa-icon>
+        Abbrechen
+      </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="statusUpdate && statusUpdate.status === 'ready'">
+    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+    <div class="alert alert-success" role="alert">
+      <div class="text-center display-3">Sie sind an der Reihe</div>
+      <div class="text-center display-1">Raum: {{statusUpdate.roomNumber}}</div>
+      <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+    </div>
+    <div></div>
+
+  </ng-container>
+
+
+</main>
