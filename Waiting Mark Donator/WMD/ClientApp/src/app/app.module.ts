@@ -10,6 +10,7 @@ import {MobileComponent} from "./view/mobile/mobile.component";
 import { NotFoundComponent } from './view/not-found/not-found.component';
 import { LogoComponent } from './component/logo/logo.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { TvComponent } from './view/tv/tv.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     MobileComponent,
     NotFoundComponent,
     LogoComponent,
+    TvComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
@@ -24,6 +26,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     FormsModule,
     RouterModule.forRoot([
       { path: 'mobile', component: MobileComponent },
+      { path: 'tv', component: TvComponent},
       { path: '**', component: NotFoundComponent }
     ]),
     BrowserAnimationsModule,
