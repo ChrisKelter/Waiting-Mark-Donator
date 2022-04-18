@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import {APP_INITIALIZER, NgModule} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
@@ -11,6 +11,7 @@ import { NotFoundComponent } from './view/not-found/not-found.component';
 import { LogoComponent } from './component/logo/logo.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { TvComponent } from './view/tv/tv.component';
+import {SignalrService} from "./service/signalr.service";
 
 @NgModule({
   declarations: [
@@ -32,7 +33,15 @@ import { TvComponent } from './view/tv/tv.component';
     BrowserAnimationsModule,
     FontAwesomeModule
   ],
-  providers: [],
+  providers: [
+    SignalrService,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: (signalrService: SignalrService) => () => signalrService.initiateSignalrConnection(),
+      deps: [SignalrService],
+      multi: true,
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
