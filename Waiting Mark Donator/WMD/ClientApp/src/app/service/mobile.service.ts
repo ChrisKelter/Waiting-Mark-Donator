@@ -18,6 +18,10 @@ export class MobileService extends AbstractApiService {
     return this.apiService.get<StatusUpdate>(this.endpoint(), params);
   }
 
+  public loadCategories(): Observable<string[]> {
+    return this.apiService.get<string[]>(this.endpoint("/categories"));
+  }
+
   cancel(cancelNumber: string) {
     let params = new HttpParams().set("cancelNumber", cancelNumber);
     return this.apiService.delete(this.endpoint("/cancel"), params);

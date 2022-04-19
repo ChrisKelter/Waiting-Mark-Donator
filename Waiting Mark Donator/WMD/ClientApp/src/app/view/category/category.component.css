@@ -1,0 +1,9 @@
+.category{
+    background-color: lightgreen;
+    margin: 10px;
+    border-radius: 2%;
+}
+
+.cancel{
+    min-height: 50px;
+}

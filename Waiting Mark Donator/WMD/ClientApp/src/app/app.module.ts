@@ -12,6 +12,7 @@ import {LogoComponent} from './component/logo/logo.component';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
+import { CategoryComponent } from './view/category/category.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +21,7 @@ import {MatDialogModule} from "@angular/material/dialog";
     NotFoundComponent,
     LogoComponent,
     DeleteConfirmDialogComponent,
+    CategoryComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -27,6 +29,7 @@ import {MatDialogModule} from "@angular/material/dialog";
     FormsModule,
     RouterModule.forRoot([
       {path: 'mobile', component: MobileComponent},
+      {path: 'select', component: CategoryComponent},
       {path: '**', component: NotFoundComponent}
     ]),
     BrowserAnimationsModule,

@@ -1,0 +1,20 @@
+<main>
+
+    <div class="row justify-content-center">
+        <div class="col-6 display-3">Ihr Anliegen</div>
+        <div class="col-2"></div>
+        <div class="col-4">
+            <app-logo style="padding: 25%;"></app-logo>
+        </div>
+        <ng-container *ngFor="let category of categories">
+            <div class="col-5 display-6 category">{{category}}</div>
+
+        </ng-container>
+        <div class="col-8"></div>
+        <div class="col-4 p-3"><button (click)="cancel()" class="btn btn-danger w-100 cancel" id="cancelButton" type="button">
+                <fa-icon [icon]="faTrash"></fa-icon>
+                Abbrechen
+            </button>
+        </div>
+    </div>
+</main>
