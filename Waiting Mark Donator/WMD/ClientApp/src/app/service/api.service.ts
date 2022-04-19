@@ -43,6 +43,7 @@ export class ApiService implements IApiService {
 
 export abstract class AbstractApiService {
   protected readonly baseEndpoint: string;
+
   constructor(baseEndpoint: string) {
     this.baseEndpoint = baseEndpoint;
   }

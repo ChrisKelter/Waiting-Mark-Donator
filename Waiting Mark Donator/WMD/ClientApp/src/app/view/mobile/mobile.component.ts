@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
-import { MobileService } from "../../service/mobile.service";
-import { ActivatedRoute } from "@angular/router";
-import { StatusUpdate } from "../../dto/statusUpdate";
-import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
+import {Component, OnInit} from '@angular/core';
+import {faTrash} from '@fortawesome/free-solid-svg-icons';
+import {MobileService} from "../../service/mobile.service";
+import {ActivatedRoute} from "@angular/router";
+import {StatusUpdate} from "../../dto/statusUpdate";
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import {
   ConfirmData,
   DeleteConfirmDialogComponent

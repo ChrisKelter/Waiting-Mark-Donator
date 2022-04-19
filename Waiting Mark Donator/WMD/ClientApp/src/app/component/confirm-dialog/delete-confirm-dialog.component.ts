@@ -1,6 +1,6 @@
-import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import {Component, Inject} from '@angular/core';
+import {MAT_DIALOG_DATA} from '@angular/material/dialog';
+import {faTrash} from '@fortawesome/free-solid-svg-icons';
 
 export interface ConfirmData {
   title?: string;

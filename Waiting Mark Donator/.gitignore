@@ -84,4 +84,5 @@ fabric.properties
 # End of https://www.toptal.com/developers/gitignore/api/rider
 
 .idea/**
-/Test/coverage.json
+**/*coverage.cobertura.xml
+*.DotSettings.user

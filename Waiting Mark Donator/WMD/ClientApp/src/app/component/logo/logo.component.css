@@ -1,12 +1,12 @@
-.logo{
+.logo {
   height: 40px;
 }
 
-.name{
+.name {
   font-size: 30px;
 }
 
-.logo, .name{
+.logo, .name {
   display: inline-block;
   vertical-align: middle;
 }
