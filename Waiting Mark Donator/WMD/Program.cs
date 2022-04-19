@@ -1,8 +1,15 @@
+using WMD.Manager;
+using WMD.Manager.Mock;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllersWithViews();
+
+
+builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
+
 
 var app = builder.Build();
 
@@ -21,6 +28,6 @@ app.MapControllerRoute(
     "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
-;
+
 
 app.Run();

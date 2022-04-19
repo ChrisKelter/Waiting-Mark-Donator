@@ -1,0 +1,78 @@
+import {Component, OnInit} from '@angular/core';
+import {faTrash} from '@fortawesome/free-solid-svg-icons';
+import {MobileService} from "../../service/mobile.service";
+import {ActivatedRoute} from "@angular/router";
+import {StatusUpdate} from "../../dto/statusUpdate";
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
+import {
+  ConfirmData,
+  DeleteConfirmDialogComponent
+} from "../../component/confirm-dialog/delete-confirm-dialog.component";
+
+@Component({
+  selector: 'app-mobile',
+  templateUrl: './mobile.component.html',
+  styleUrls: ['./mobile.component.css']
+})
+export class MobileComponent implements OnInit {
+  statusUpdate?: StatusUpdate;
+  faTrash = faTrash;
+  error?: string;
+  private id?: string;
+
+  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog) {
+  }
+
+  get waitingTimeDate(): Date | undefined {
+    if (!this.statusUpdate?.waitingTime) return undefined;
+    return new Date(this.statusUpdate?.waitingTime * 1000);
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.id = params['id'];
+
+      if (this.id == null) {
+        this.error = "No id provided in route parameter.";
+        return;
+      }
+      this.mobileService.load(this.id).subscribe(
+        (data: StatusUpdate) => {
+          this.statusUpdate = data;
+        },
+        (error: any) => {
+          console.error(error);
+          this.error = error.message;
+        }
+      );
+    });
+  }
+
+  cancel() {
+    const data: ConfirmData = {
+      title: 'Wartemarke stornieren',
+      text: `Sind Sie sicher, dass Sie ihre Wartemarke NR ${this.statusUpdate?.waitingNumber} für '${this.statusUpdate?.waitingCategory}' stornieren möchten?`,
+      deny: `Nein`,
+      confirm: `Stornieren`
+    };
+
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = data;
+
+    const ref = this.matDialog.open(DeleteConfirmDialogComponent, dialogConfig);
+    ref.afterClosed().subscribe(ok => {
+      if (ok) {
+        this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+          () => {
+            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            console.info("Canceled");
+          },
+          (error: any) => {
+            console.error(error);
+            this.error = error.message;
+          }
+        );
+      }
+    });
+  }
+}

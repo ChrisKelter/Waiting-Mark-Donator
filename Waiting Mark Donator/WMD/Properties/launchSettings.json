@@ -1,12 +1,4 @@
 ﻿{
-  "iisSettings": {
-    "windowsAuthentication": false,
-    "anonymousAuthentication": true,
-    "iisExpress": {
-      "applicationUrl": "http://localhost:25996",
-      "sslPort": 44338
-    }
-  },
   "profiles": {
     "WMD": {
       "commandName": "Project",
