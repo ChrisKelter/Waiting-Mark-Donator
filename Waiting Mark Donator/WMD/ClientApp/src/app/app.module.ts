@@ -12,7 +12,7 @@ import {LogoComponent} from './component/logo/logo.component';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
-import { CategoryComponent } from './view/category/category.component';
+import {CategoryComponent} from "./view/donator/category/category.component";
 
 @NgModule({
   declarations: [
