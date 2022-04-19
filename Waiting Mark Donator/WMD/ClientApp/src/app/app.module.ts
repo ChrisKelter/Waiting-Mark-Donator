@@ -6,10 +6,12 @@ import { RouterModule } from '@angular/router';
 
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {MobileComponent} from "./view/mobile/mobile.component";
+import { MobileComponent } from "./view/mobile/mobile.component";
 import { NotFoundComponent } from './view/not-found/not-found.component';
 import { LogoComponent } from './component/logo/logo.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { DeleteConfirmDialogComponent } from './component/confirm-dialog/delete-confirm-dialog.component';
+import { MatDialogModule } from "@angular/material/dialog";
 
 @NgModule({
   declarations: [
@@ -17,6 +19,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     MobileComponent,
     NotFoundComponent,
     LogoComponent,
+    DeleteConfirmDialogComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
@@ -27,7 +30,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
       { path: '**', component: NotFoundComponent }
     ]),
     BrowserAnimationsModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    MatDialogModule
   ],
   providers: [],
   bootstrap: [AppComponent]

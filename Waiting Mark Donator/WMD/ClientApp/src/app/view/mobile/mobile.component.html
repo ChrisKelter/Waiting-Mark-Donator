@@ -10,7 +10,7 @@
     <div class="alert alert-danger" role="alert">
       <div class="display-3">Wartemarke konnte nicht gefunden werden!</div>
       <details class="pt-2">
-      <summary>Fehlermeldung</summary>
+        <summary>Fehlermeldung</summary>
         <code>{{error}}</code>
       </details>
     </div>
@@ -34,16 +34,16 @@
 
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
-    <div class="text-center display-3"><span>Ungefähre Wartezeit bis: </span>
+    <div class="text-center display-3"><span>Ungefähre Wartezeit bis </span>
       <wbr>
       <span>{{waitingTimeDate | date :'H:mm'}} Uhr</span></div>
     <div>
       <div class="text-center display-5 mb-2" style="white-space: nowrap">Abbruchnummer:
         <wbr>
         {{statusUpdate.cancelNumber}}</div>
-      <button type="button" class="btn btn-danger w-100" id="cancelButton" (click)="cancel()">
+      <button (click)="cancel()" class="btn btn-danger w-100" id="cancelButton" type="button">
         <fa-icon [icon]="faTrash"></fa-icon>
-        Abbrechen
+        Stornieren
       </button>
     </div>
   </ng-container>
@@ -58,6 +58,4 @@
     <div></div>
 
   </ng-container>
-
-
 </main>
