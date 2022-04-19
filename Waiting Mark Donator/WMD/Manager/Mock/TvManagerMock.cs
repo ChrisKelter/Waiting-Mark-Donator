@@ -19,13 +19,13 @@ public class TvManagerMock : ITvManager
         var waitTime = TimeSpan.FromSeconds(_r.Next(60 * 3));
         return new WaitingQueue(
             _r.Next(100, 1000).ToString(),
-            (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds()
+            DateTime.Now.Add(waitTime)
             );
     }
     public IList<ActiveQueue> GetActiveQueues()
     {
         var n = _r.Next(100);
-        return Enumerable.Range(0, n).Select(i => GenerateActiveQueue()).ToList();
+        return Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList();
     }
 
     public IList<WaitingQueue> GetWaitingQueues()

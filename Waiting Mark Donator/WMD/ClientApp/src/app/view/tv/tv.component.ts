@@ -1,30 +1,98 @@
-import { Component, OnInit } from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {WaitingQueue} from "../../dto/waitingQueue";
 import {ActiveQueue} from "../../dto/activeQueue";
+import {TvService} from "../../service/tv.service";
+import {RecursiveAstVisitor} from "@angular/compiler";
 
 @Component({
   selector: 'app-tv',
   templateUrl: './tv.component.html',
   styleUrls: ['./tv.component.css']
 })
-export class TvComponent implements OnInit {
-  waitingQueue: WaitingQueue[] = [
-    new WaitingQueue('1', 100),
-    new WaitingQueue('2', 200),
-    new WaitingQueue('5', 50),
-    new WaitingQueue('10', 350)
-  ];
+export class TvComponent implements OnInit, AfterViewInit {
+  @ViewChild('content') content?: ElementRef;
+  @ViewChild('waiting_header') contentHeader?: ElementRef;
+  @ViewChild('waiting_item') contentItem?: ElementRef;
 
-  activeQueue: ActiveQueue[] = [
-    new ActiveQueue('3', '200'),
-    new ActiveQueue('4', '210'),
-    new ActiveQueue('7', '235'),
-    new ActiveQueue('9', '240')
-  ]
+  waitingQueue: WaitingQueue[] = []
+  waitingQueueVisible: WaitingQueue[] = []
+  activeQueue: ActiveQueue[] = []
+  activeQueueVisable: ActiveQueue[] = []
 
-  constructor() { }
+  waitingQueuePosition: number = 0;
+  activeQueuePosition: number = 0;
+  maxQueueItems: number = 0;
+  iterateTimer: number = 10; // all 10 seconds show another page
+
+  constructor(public tvService: TvService) {
+  }
 
   ngOnInit(): void {
+    this.loadQueues();
+  }
+
+  ngAfterViewInit() {
+    this.maxQueueItems = TvComponent.maxVisibleElements(this.content, this.contentHeader, this.contentItem)
+    this.iterateOverQueues();
+  }
+
+  private loadQueues(): void {
+    this.tvService.getWaitingQueue().subscribe(
+      success => {
+        this.waitingQueue = success;
+      },
+      error => {
+        console.error(error)
+      }
+    );
+
+    this.tvService.getActiveQueue().subscribe(
+      success => {
+        this.activeQueue = success
+      },
+      error => {
+        console.error(error)
+      }
+    );
+  }
+
+  private iterateOverWaitingQueue(): void {
+    const lastElementPosition = this.waitingQueuePosition + this.maxQueueItems;
+    this.waitingQueueVisible = this.waitingQueue.slice(this.waitingQueuePosition, lastElementPosition);
+    this.waitingQueuePosition = this.waitingQueuePosition + this.maxQueueItems;
+    if (this.waitingQueuePosition >= this.waitingQueue.length) {
+      this.waitingQueuePosition = 0;
+    }
+  }
+
+  private iterateOverActiveQueue(): void {
+    const lastElementPosition = this.activeQueuePosition + this.maxQueueItems;
+    this.activeQueueVisable = this.activeQueue.slice(this.activeQueuePosition, lastElementPosition);
+    this.activeQueuePosition = this.activeQueuePosition + this.maxQueueItems;
+    if (this.activeQueuePosition >= this.activeQueue.length) {
+      this.activeQueuePosition = 0;
+    }
+  }
+
+  private iterateOverQueues(): void {
+    this.iterateOverActiveQueue();
+    this.iterateOverWaitingQueue();
+    setTimeout(() => {
+      this.iterateOverQueues();
+    }, this.iterateTimer * 1000);
+  }
+
+
+
+  private static maxVisibleElements(container: ElementRef | undefined, header: ElementRef | undefined, item: ElementRef | undefined) {
+    const containerHeight = container?.nativeElement.offsetHeight;
+    const waitingHeaderHeight = TvComponent.getAbsoluteHeight(header?.nativeElement);
+    const waitingItemHeight = item?.nativeElement.offsetHeight;
+    return Math.floor((containerHeight - waitingHeaderHeight) / waitingItemHeight) - 1;
+  }
+
+  private static getAbsoluteHeight(el: any): number {
+    return el.offsetHeight + el.style.marginTop + el.style.marginBottom;
   }
 
 }

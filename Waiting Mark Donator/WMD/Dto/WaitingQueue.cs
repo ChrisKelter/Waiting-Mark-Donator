@@ -1,6 +1,6 @@
 ﻿namespace WMD.Dto;
 
 public record WaitingQueue(
-    string WaitingNumber, 
-    long WaitingTime
+    string WaitingNumber,
+    DateTime WaitingTime
 );

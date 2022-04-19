@@ -14,13 +14,13 @@ public class TvController : ControllerBase
         _tvManager = tvManager;
     }
     
-    [HttpGet("/waiting-queue")]
+    [HttpGet("waiting-queue")]
     public IList<WaitingQueue> GetWaitingQueue()
     {
         return _tvManager.GetWaitingQueues();
     }
     
-    [HttpGet("/active-queue")]
+    [HttpGet("active-queue")]
     public IList<ActiveQueue> GetActiveQueue()
     {
         return _tvManager.GetActiveQueues();

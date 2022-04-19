@@ -4,7 +4,7 @@ using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
+/*
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("CorsPolicy", builder => builder
@@ -12,10 +12,11 @@ builder.Services.AddCors(options =>
         .AllowAnyMethod()
         .AllowAnyHeader()
         .AllowCredentials());
-});
+});*/
 
 
 // Add services to the container.
+builder.Services.AddScoped<ITvManager, TvManagerMock>();
 
 builder.Services.AddControllersWithViews();
 
@@ -45,7 +46,7 @@ app.MapControllerRoute(
 app.MapFallbackToFile("index.html");
 
 // signaleR endpoints
-app.UseCors("CorsPolicy");
+//app.UseCors("CorsPolicy");
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
