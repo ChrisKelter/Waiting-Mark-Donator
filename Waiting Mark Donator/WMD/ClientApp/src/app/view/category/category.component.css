@@ -1,9 +1,6 @@
-.category{
-    background-color: lightgreen;
-    margin: 10px;
-    border-radius: 2%;
-}
-
-.cancel{
-    min-height: 50px;
+.big-button {
+  flex: 0 0 auto;
+  margin: .4rem;
+  width: calc(50% - 2 * .4rem);
+  font-size: 2.4rem;
 }

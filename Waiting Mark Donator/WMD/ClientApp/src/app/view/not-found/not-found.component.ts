@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute} from "@angular/router";
 
 @Component({
   selector: 'app-not-found',
@@ -7,8 +8,10 @@ import {Component, OnInit} from '@angular/core';
 })
 export class NotFoundComponent implements OnInit {
   randId?: number;
+  url: string;
 
-  constructor() {
+  constructor(activatedRoute: ActivatedRoute) {
+  this.url = activatedRoute.snapshot.url.map(x=>decodeURI(x.path)).join('/');
   }
 
   ngOnInit(): void {
