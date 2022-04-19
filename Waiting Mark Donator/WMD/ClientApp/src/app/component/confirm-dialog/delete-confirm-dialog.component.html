@@ -1,0 +1,9 @@
+<h1 mat-dialog-title>{{data.title}}</h1>
+<mat-dialog-content>{{data.text}}</mat-dialog-content>
+<mat-dialog-actions class="justify-content-end">
+  <button [mat-dialog-close]="false" class="btn btn-secondary m-2"
+          id="deny-button">{{data.deny ? data.deny : 'Abbrechen'}}</button>
+  <button [mat-dialog-close]="true" class="btn btn-danger " id="confirm-button">
+    <fa-icon [icon]="faTrash"></fa-icon>
+    {{data.confirm ? data.confirm : 'Löschen'}}</button>
+</mat-dialog-actions>
