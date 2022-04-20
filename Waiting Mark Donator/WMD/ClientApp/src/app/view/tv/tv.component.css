@@ -9,13 +9,14 @@
 
 .clock {
   text-align: right;
+  padding-top: 1rem;
 }
 
 .clock .time {
-  font-size: large;
+  font-size: 2.5rem;
   font-weight: bold;
 }
 
 .clock .date {
-  font-size: small;
+  font-size: 1.2rem;
 }
