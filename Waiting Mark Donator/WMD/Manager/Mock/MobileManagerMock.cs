@@ -20,31 +20,24 @@ public class MobileManagerMock : IMobileManager
         var seed = id.GetHashCode();
         Random r = new Random(seed);
 
+        var categoryId = int.TryParse(id.Split('_').FirstOrDefault(""), out var parsed)
+            ? parsed % categories.Length
+            : r.Next(categories.Length);
         var waitTime = TimeSpan.FromSeconds(r.Next(60 * 3));
         return new StatusUpdate(
             r.Next(100, 1000).ToString(),
-            categories[r.Next(categories.Length)].name,
-            r.Next(100000, 1000000).ToString(),
-            (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
-            r.Next(10, 100).ToString(),
-            waitTime.Seconds > 30 ? "waiting" : "ready");
-    }
-
-    public StatusUpdate GenerateStatusUpdateForCategoryId(long id)
-    {
-        var seed = id.GetHashCode();
-        Random r = new Random(seed);
-
-        var waitTime = TimeSpan.FromSeconds(r.Next(60 * 3));
-        var statusUpdate = new StatusUpdate(
-            r.Next(100, 1000).ToString(),
-            categories[id].name,
+            categories[categoryId].name,
             r.Next(100000, 1000000).ToString(),
             (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
             r.Next(10, 100).ToString(),
             waitTime.Seconds > 30 ? "waiting" : "ready",
-            Guid.NewGuid().ToString());
-        return statusUpdate;
+            id);
+    }
+
+    public StatusUpdate GenerateStatusUpdateForCategoryId(long id)
+    {
+        var markId = $"{id}_{Guid.NewGuid()}";
+        return GetStatusUpdate(markId);
     }
 
     public Category[] GetCategories()
