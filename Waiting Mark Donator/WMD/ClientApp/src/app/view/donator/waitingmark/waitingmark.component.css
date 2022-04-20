@@ -2,14 +2,14 @@
     min-height: 200px;
   }
   img {
-    width: 50%;
+    width: 45%;
     height: auto;
 }
 
 .big-button {
     min-height: 7rem;
     width: 100%;
-    margin-top: 1em;
+    margin-top: 1rem;
     text-align: right;
     position: relative;
     font-size: larger;

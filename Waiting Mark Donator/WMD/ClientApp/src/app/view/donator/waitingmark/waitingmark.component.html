@@ -80,9 +80,9 @@
     <ng-container *ngIf="statusUpdate && statusUpdate.status === 'ready'">
         <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
         <div class="alert alert-success" role="alert">
-            <div class="text-center display-3">Sie sind an der Reihe</div>
+            <div class="text-center display-3">Sie sind schon an der Reihe! Gehen Sie direkt zu</div>
             <div class="text-center display-1">Raum: {{statusUpdate.roomNumber}}</div>
-            <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+            <p class="text-center display-1">Wartemarke NR.: {{statusUpdate.waitingNumber}}</p>
         </div>
         <div></div>
 

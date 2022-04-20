@@ -18,7 +18,7 @@ export class WaitingmarkComponent implements OnInit {
   faTimes = faTimes;
   faPrint = faPrint;
   faCamera = faCamera;
-
+  timeout = 120000;
   error?: string;
   private id?: number;
 
@@ -41,6 +41,15 @@ export class WaitingmarkComponent implements OnInit {
       this.mobileService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
+          if(this.statusUpdate.status === 'ready'){
+            this.timeout = 20000; // if person can go directly to counter then redirect to main page after 20 sec
+          }else{
+            this.timeout = 120000;
+          }
+          setTimeout(() => {
+            this.router.navigate(['/select']);
+          }, this.timeout); 
+
         },
         (error: any) => {
           console.error(error);
@@ -51,23 +60,14 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   cancel() {
-    const data: ConfirmData = {
-      title: 'Wartemarke stornieren',
-      text: `Sind Sie sicher, dass Sie ihre Wartemarke NR ${this.statusUpdate?.waitingNumber} für '${this.statusUpdate?.waitingCategory}' stornieren möchten?`,
-      deny: `Nein`,
-      confirm: `Stornieren`
-    };
-
-    const dialogConfig = new MatDialogConfig();
-    dialogConfig.data = data;
-
-    const ref = this.matDialog.open(DeleteConfirmDialogComponent, dialogConfig);
-    ref.afterClosed().subscribe(ok => {
-      if (ok) {
+    
         this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
           () => {
             if (this.statusUpdate) this.statusUpdate.status = "canceled";
             console.info("Canceled");
+            setTimeout(() => {
+              this.router.navigate(['/select']);
+            }, 5000); 
           },
           (error: any) => {
             console.error(error);
@@ -75,14 +75,12 @@ export class WaitingmarkComponent implements OnInit {
           }
         );
       }
-    });
+
+  pictureTaken() {
+    this.router.navigate(['select']);
   }
 
-  pictureTaken(){
-    this.router.navigate(['/']);
-  }
-
-  printWaitingMark(){
-    this.router.navigate(['/']);
+  printWaitingMark() {
+    this.router.navigate(['select']);
   }
 }
