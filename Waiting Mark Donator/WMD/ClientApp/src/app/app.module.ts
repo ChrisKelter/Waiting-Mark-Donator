@@ -11,7 +11,6 @@ import {NotFoundComponent} from './view/not-found/not-found.component';
 import {LogoComponent} from './component/logo/logo.component';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import {TvComponent} from './view/tv/tv.component';
-import {SignalrService} from "./service/signalr.service";
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
@@ -19,7 +18,8 @@ import {WaitingmarkComponent} from './view/donator/waitingmark/waitingmark.compo
 import {ErrorConfirmDialogComponent} from './component/error-confirm-dialog/error-confirm-dialog.component';
 import {QRCodeModule} from "angularx-qrcode";
 import {ScanComponent} from './view/mobile/scan/scan.component';
-import {DonatorSignalrService} from "./service/donator-signalr.service";
+import {DonatorSignalrService} from "./service/signalr/donator-signalr.service";
+import {TvSignalrService} from "./service/signalr/tv-signalr.service";
 
 @NgModule({
   declarations: [
@@ -52,14 +52,14 @@ import {DonatorSignalrService} from "./service/donator-signalr.service";
     QRCodeModule
   ],
   providers: [
-    SignalrService,
+    TvSignalrService,
     {
       provide: APP_INITIALIZER,
-      useFactory: (signalrService: SignalrService, donatorService: DonatorSignalrService) => async () => {
-        await signalrService.initiateSignalrConnection();
-        await donatorService.initiateSignalrConnection();
+      useFactory: (tvSignalrService: TvSignalrService, donatorSignalrService: DonatorSignalrService) => async () => {
+        await tvSignalrService.initiateConnection();
+        await donatorSignalrService.initiateConnection();
       },
-      deps: [SignalrService, DonatorSignalrService],
+      deps: [TvSignalrService, DonatorSignalrService],
       multi: true,
     }
   ],

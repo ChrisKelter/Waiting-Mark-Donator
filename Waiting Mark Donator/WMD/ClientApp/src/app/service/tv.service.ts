@@ -4,19 +4,20 @@ import {Observable} from "rxjs";
 import {WaitingQueue} from "../dto/waitingQueue";
 import {ActiveQueue} from "../dto/activeQueue";
 import {map} from "rxjs/operators";
-import {SignalrService} from "./signalr.service";
+import {TvSignalrService} from "./signalr/tv-signalr.service";
+
 
 @Injectable({
   providedIn: 'root'
 })
-export class TvService extends AbstractApiService{
+export class TvService extends AbstractApiService {
 
-  constructor(private apiService: ApiService, private signalRService: SignalrService) {
+  constructor(private apiService: ApiService, private signalRService: TvSignalrService) {
     super("/tv");
   }
 
   public getWaitingQueue(): Observable<Array<WaitingQueue>> {
-    return this.signalRService.hubWaitingQueue.asObservable()
+    return this.signalRService.hubWaitingQueue$
       .pipe(map(res => {
         return res.map(a => new WaitingQueue(a.waitingNumber, a.waitingTime))
           .sort((a, b) => a.waitingTimeDate.getTime() - b.waitingTimeDate.getTime())
@@ -24,7 +25,7 @@ export class TvService extends AbstractApiService{
   }
 
   public getActiveQueue(): Observable<ActiveQueue[]> {
-    return this.signalRService.hubActiveQueue.asObservable()
+    return this.signalRService.hubActiveQueue$
       .pipe(map(res => {
         return res.map(a => new ActiveQueue(a.waitingNumber, a.assignment))
           .sort((a, b) => a.waitingNumber.localeCompare(b.waitingNumber))

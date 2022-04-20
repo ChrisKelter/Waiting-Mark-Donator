@@ -8,7 +8,7 @@ import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialo
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
 import {getBaseUrl} from "../../../../main";
-import {DonatorSignalrService} from "../../../service/donator-signalr.service";
+import {DonatorSignalrService} from "../../../service/signalr/donator-signalr.service";
 
 @Component({
   selector: 'app-waitingmark',
@@ -35,7 +35,7 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.donatorSignalrService.hubScanned.subscribe(id => {
+    this.donatorSignalrService.hubScanned$.subscribe(id => {
       if (id === this.statusUpdate?.id) {
         // Successfully scanned
         this.navigateToHome();
