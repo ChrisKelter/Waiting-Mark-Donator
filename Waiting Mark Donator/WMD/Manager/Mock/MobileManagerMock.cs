@@ -51,6 +51,9 @@ public class MobileManagerMock : IMobileManager
 
     public void Cancel(string cancelNumber)
     {
-        return;
+        if (int.Parse(cancelNumber) % 2 == 0)
+        {
+            throw new Exception("Cancel failed");
+        }
     }
 }

@@ -1,0 +1,55 @@
+<div class="row justify-content-center">
+  <div class="col-7 display-3 p-2">Stornieren</div>
+  <div class="col-4">
+    <app-logo class="p-2 align-self-end"></app-logo>
+  </div>
+  <div class="col-1  display-3 p-2">
+    <button class="btn btn-danger" (click)="navigateToHome()">X</button>
+  </div>
+</div>
+
+<p class="display-6">Geben Sie bitte ihre Abbruchnummer ein und bestätigen Sie die Eingabe</p>
+<form id="cancelForm" (ngSubmit)="doCancel(cancelInput.value)" style="margin: 1rem 8rem;">
+  <div class="row">
+    <div class="col-4 spacer"></div>
+    <input type="text"
+           class="col-6 mb-2" style="font-size: 2.6rem; font-family: monospace; width: 10ch" id="cancelNumber"
+           name="cancelNumber"
+           #cancelInput required
+           placeholder="123456789">
+    <div *ngIf="!showError" class="col-3 spacer"></div>
+    <div *ngIf="showError" class="col-3 alert alert-danger" role="alert" style="font-size: 1.1rem; margin-left: 1rem">
+      Falsche Nummer!
+    </div>
+  </div>
+  <ng-container *ngIf="showSuccess">
+    <div class="alert alert-success" role="alert">
+      <div class="display-6">Wartemarke wurde erfolgreich storniert</div>
+    </div>
+    <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+      <fa-icon [icon]="faHome"></fa-icon>
+      Zurück zur Startseite
+    </button>
+  </ng-container>
+
+  <div class="input-grid" [hidden]="showSuccess">
+    <ng-container *ngFor="let i of [1,2,3,4,5,6,7,8,9]">
+      <button type="button" class="btn btn-primary btn-digit" (click)="enterDigit(i)"
+              [disabled]="cancelInput.value.length>=NUM_DIGITS">{{i}}</button>
+    </ng-container>
+
+    <button type="button" class="btn btn-primary btn-digit" (click)="deleteDigit()"
+            [disabled]="cancelInput.value.length<1">
+      <fa-icon [icon]="faDeleteLeft"></fa-icon>
+      Delete
+    </button>
+    <button type="button" class="btn btn-primary btn-digit" (click)="enterDigit(0)"
+            [disabled]="cancelInput.value.length>=NUM_DIGITS">{{0}}</button>
+
+    <button type="submit" class="btn btn-danger btn-digit"
+            [disabled]="cancelInput.value.length!==NUM_DIGITS">OK
+    </button>
+  </div>
+</form>
+
+
