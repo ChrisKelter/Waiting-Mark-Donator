@@ -1,8 +1,10 @@
-﻿namespace WMD.Hubs;
+﻿using WMD.Dto;
+
+namespace WMD.Hubs;
 
 public interface ITvHub
 {
     Task DisplayMessage(string message);
-    Task DisplayActiveQueue(string message);
-    Task DisplayWaitingQueue(string message);
+    Task DisplayActiveQueue(IEnumerable<ActiveQueue> message);
+    Task DisplayWaitingQueue(IEnumerable<WaitingQueue> message);
 }

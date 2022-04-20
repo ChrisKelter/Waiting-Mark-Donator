@@ -11,9 +11,9 @@ namespace WMD.Controllers;
 public class TvController : ControllerBase
 {
     private readonly ITvManager _tvManager;
-    private readonly IHubContext<TvHub> _hub;
+    private readonly IHubContext<TvHub, ITvHub> _hub;
 
-    public TvController(ITvManager tvManager, IHubContext<TvHub> _hub)
+    public TvController(ITvManager tvManager, IHubContext<TvHub, ITvHub> _hub)
     {
         _tvManager = tvManager;
         this._hub = _hub;
@@ -36,7 +36,8 @@ public class TvController : ControllerBase
     public void Trigger()
     {
         Console.Out.WriteLine("Triggering new waiting and active queue");
-        _hub.Clients.All.SendAsync("DisplayWaitingQueue", GetWaitingQueue());
-        _hub.Clients.All.SendAsync("DisplayActiveQueue", GetActiveQueue());
+
+        _hub.Clients.All.DisplayWaitingQueue(GetWaitingQueue());
+        _hub.Clients.All.DisplayActiveQueue(GetActiveQueue());
     }
 }
