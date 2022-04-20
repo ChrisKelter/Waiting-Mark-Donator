@@ -47,7 +47,7 @@
                 </button>
             </div>
             <div class="col-6 text-center">
-                <img src="assets/sampleqr.png" alt="">
+              <qrcode [qrdata]="qrData"></qrcode>
             </div>
             <div class="col-6 text-center display-6">
                 <p class="">Warte-Nr.: <b>{{statusUpdate.waitingNumber}}</b></p>

@@ -15,8 +15,9 @@ import {SignalrService} from "./service/signalr.service";
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
-import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.component';
-import { ErrorConfirmDialogComponent } from './component/error-confirm-dialog/error-confirm-dialog.component';
+import {WaitingmarkComponent} from './view/donator/waitingmark/waitingmark.component';
+import {ErrorConfirmDialogComponent} from './component/error-confirm-dialog/error-confirm-dialog.component';
+import {QRCodeModule} from "angularx-qrcode";
 
 @NgModule({
   declarations: [
@@ -43,7 +44,8 @@ import { ErrorConfirmDialogComponent } from './component/error-confirm-dialog/er
     ]),
     BrowserAnimationsModule,
     FontAwesomeModule,
-    MatDialogModule
+    MatDialogModule,
+    QRCodeModule
   ],
   providers: [
     SignalrService,

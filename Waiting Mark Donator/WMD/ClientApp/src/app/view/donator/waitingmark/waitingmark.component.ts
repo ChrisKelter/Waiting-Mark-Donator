@@ -2,11 +2,12 @@
 import {Component, OnInit} from '@angular/core';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
-import {faCamera, faExclamationTriangle, faPrint, faTimes, faTrash, faHome} from '@fortawesome/free-solid-svg-icons';
-import {ConfirmData, DeleteConfirmDialogComponent} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
+import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
+import {ConfirmData} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
 import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
+import {getBaseUrl} from "../../../../main";
 
 @Component({
   selector: 'app-waitingmark',
@@ -105,6 +106,10 @@ export class WaitingmarkComponent implements OnInit {
         );
       }
     });
+  }
+
+  get qrData() {
+    return getBaseUrl() + 'mobile/?id=' + this.statusUpdate?.id;
   }
 
   navigateToHome() {
