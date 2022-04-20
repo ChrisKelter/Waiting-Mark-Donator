@@ -15,6 +15,7 @@ import {SignalrService} from "./service/signalr.service";
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
+import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import {CategoryComponent} from "./view/donator/category/category.component";
     LogoComponent,
     DeleteConfirmDialogComponent,
     CategoryComponent,
+    WaitingmarkComponent,
     TvComponent,
   ],
   imports: [
@@ -33,6 +35,7 @@ import {CategoryComponent} from "./view/donator/category/category.component";
     RouterModule.forRoot([
       {path: 'mobile', component: MobileComponent},
       {path: 'select', component: CategoryComponent},
+      {path: 'waitingmark', component: WaitingmarkComponent},
       {path: 'tv', component: TvComponent},
       {path: '**', component: NotFoundComponent}
     ]),

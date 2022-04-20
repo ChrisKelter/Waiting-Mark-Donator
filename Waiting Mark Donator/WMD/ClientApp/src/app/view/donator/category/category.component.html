@@ -6,9 +6,9 @@
     <div class="col-4">
       <app-logo class="p-2 align-self-end"></app-logo>
     </div>
-    <button (click)="navigateToCategory(category)" *ngFor="let category of categories"
+    <button (click)="navigateToCategory(category.id!)" *ngFor="let category of categories"
             type="button" class="btn btn-success big-button">
-      {{category}}
+      {{category?.name}}
     </button>
     <!--  Cancel button always on right side  -->
     <div *ngIf="(categories?.length||0)%2===0" class="spacer big-button"></div>
