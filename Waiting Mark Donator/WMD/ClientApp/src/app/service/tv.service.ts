@@ -1,21 +1,22 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {AbstractApiService, ApiService} from "./api.service";
 import {Observable} from "rxjs";
 import {WaitingQueue} from "../dto/waitingQueue";
 import {ActiveQueue} from "../dto/activeQueue";
 import {map} from "rxjs/operators";
+import {SignalrService} from "./signalr.service";
 
 @Injectable({
   providedIn: 'root'
 })
 export class TvService extends AbstractApiService{
 
-  constructor(private apiService: ApiService) {
+  constructor(private apiService: ApiService, private signalRService: SignalrService) {
     super("/tv");
   }
 
   public getWaitingQueue(): Observable<Array<WaitingQueue>> {
-    return this.apiService.get<Array<WaitingQueue>>(this.endpoint("/waiting-queue"))
+    return this.signalRService.hubWaitingQueue.asObservable()
       .pipe(map(res => {
         return res.map(a => new WaitingQueue(a.waitingNumber, a.waitingTime))
           .sort((a, b) => a.waitingTimeDate.getTime() - b.waitingTimeDate.getTime())
@@ -23,10 +24,10 @@ export class TvService extends AbstractApiService{
   }
 
   public getActiveQueue(): Observable<ActiveQueue[]> {
-    return this.apiService.get<ActiveQueue[]>(this.endpoint("/active-queue"))
+    return this.signalRService.hubActiveQueue.asObservable()
       .pipe(map(res => {
         return res.map(a => new ActiveQueue(a.waitingNumber, a.assignment))
-          .sort((a,b)=> a.waitingNumber.localeCompare(b.waitingNumber))
+          .sort((a, b) => a.waitingNumber.localeCompare(b.waitingNumber))
       }))
   }
 

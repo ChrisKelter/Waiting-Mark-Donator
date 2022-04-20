@@ -2,7 +2,7 @@
 <div class="d-flex justify-content-between align-items-center">
   <app-logo></app-logo>
   <div class="clock">
-    <div class="time">{{currentDate | date:'hh:mm'}}</div>
+    <div class="time">{{currentDate | date:'H:mm'}}</div>
     <div class="date">{{currentDate | date:'fullDate'}} </div>
   </div>
 </div>
@@ -27,7 +27,8 @@
         <h1><span class="badge bg-success">#</span></h1>
         <h3>Schlange</h3>
       </li>
-      <li *ngFor="let active of activeQueueVisable" class="list-group-item d-flex justify-content-between align-items-center">
+      <li *ngFor="let active of activeQueueVisible"
+          class="list-group-item d-flex justify-content-between align-items-center">
         <h1><span class="badge bg-success">{{active.waitingNumber}}</span></h1>
         <h1>{{active.assignment}}</h1>
       </li>

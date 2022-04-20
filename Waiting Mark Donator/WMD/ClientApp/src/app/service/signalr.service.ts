@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import {BehaviorSubject} from "rxjs";
 import {ActiveQueue} from "../dto/activeQueue";
@@ -12,18 +12,17 @@ export class SignalrService {
   hubHelloMessage: BehaviorSubject<string>;
 
   // CUSTOM CODE
-  hubActiveQueue: BehaviorSubject<string>;
-  hubWaitingQueue: BehaviorSubject<string>;
-
+  hubActiveQueue: BehaviorSubject<Array<ActiveQueue>>;
+  hubWaitingQueue: BehaviorSubject<Array<WaitingQueue>>;
 
 
   constructor() {
     this.hubHelloMessage = new BehaviorSubject<string>("");
-    this.hubActiveQueue = new BehaviorSubject<string>("");
-    this.hubWaitingQueue = new BehaviorSubject<string>("");
+    this.hubActiveQueue = new BehaviorSubject<ActiveQueue[]>([]);
+    this.hubWaitingQueue = new BehaviorSubject<WaitingQueue[]>([]);
   }
 
-  public initiateSignalrConnection(): Promise<void>{
+  public initiateSignalrConnection(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
         .withUrl('https://localhost:44438/tvhub') // the SignalR server url
@@ -50,12 +49,12 @@ export class SignalrService {
     });
 
     // CUSTOM CODE
-    this.connection?.on("DisplayActiveQueue", (message: string) => {
+    this.connection?.on("DisplayActiveQueue", (message: ActiveQueue[]) => {
       this.hubActiveQueue.next(message);
     });
 
     // CUSTOM CODE
-    this.connection?.on("DisplayWaitingQueue", (message: string) => {
+    this.connection?.on("DisplayWaitingQueue", (message: WaitingQueue[]) => {
       this.hubWaitingQueue.next(message);
     });
   }
