@@ -1,0 +1,99 @@
+<main>
+
+    <ng-container *ngIf="!statusUpdate && !error">
+        <p>TODO Loadingspinner</p>
+        <div class="spacer"></div>
+    </ng-container>
+
+    <ng-container *ngIf="error">
+        <div class="alert alert-danger" role="alert">
+            <div class="display-3">Wartemarke konnte nicht erstellt werden!</div>
+            <details class="pt-2">
+                <summary>Fehlermeldung</summary>
+                <code>{{error}}</code>
+            </details>
+        </div>
+        <div class="spacer"></div>
+    </ng-container>
+
+
+
+    <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
+      <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
+
+      <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+
+      <div class="alert alert-warning" role="alert">
+        <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
+      </div>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+        <fa-icon [icon]="faHome"></fa-icon>
+        Zurück zur Startseite
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="statusUpdate && statusUpdate.status === 'waiting'">
+
+
+        <div class="row justify-content-center">
+            <div class="col-11 display-5 p-2"><b>{{statusUpdate.waitingCategory}}</b>
+                <p></p>
+                <div class="display-6 p-2">QR-Code scannen, Marke fotografieren oder Wartemarke hier ausdrucken</div>
+            </div>
+            <div class="col-1 display-3 p-2">
+                <button (click)="cancel()" class=" btn btn-link" id="cancelButton" type="button">
+                    <fa-icon size="6x" [icon]="faTimes" style="color: red !important;"></fa-icon>
+                </button>
+            </div>
+            <div class="col-6 text-center">
+                <img src="assets/sampleqr.png" alt="">
+            </div>
+            <div class="col-6 text-center display-6">
+                <p class="">Warte-Nr.: <b>{{statusUpdate.waitingNumber}}</b></p>
+                <p>Abbruch-Nr.:
+                    <wbr>
+                    <b>{{statusUpdate.cancelNumber}}</b>
+                </p>
+                <p><span>Wartezeit: </span>
+                    <wbr>
+                    <span> <b>ca. {{waitingTimeDate | date :'H:mm'}} Uhr</b> </span>
+                </p>
+                <div>
+
+
+                </div>
+            </div>
+            <div class="col-5">
+                <button (click)="printWaitingMark()" class=" btn btn-primary big-button" id="printButton" type="button">
+                    <fa-icon class="btnimg" size="4x" [icon]="faPrint"></fa-icon>
+                    <span> Wartemarke drucken</span>
+                </button>            </div>
+
+            <div class="col-1"></div>
+                <div class="col-5">
+
+                  <button (click)="pictureTaken()" class=" btn btn-success big-button" id="pictureTakenButton"
+                          type="button">
+                    <fa-icon class="btnimg" size="4x" [icon]="faCamera"></fa-icon>
+                    <span> Bild mit Wartenummer gemacht</span>
+                  </button>            </div>
+
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="statusUpdate && statusUpdate.status === 'ready'">
+      <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+      <div class="alert alert-success" role="alert">
+        <div class="text-center display-3">Sie sind schon an der Reihe! Gehen Sie direkt zu</div>
+        <div class="text-center display-1">Raum: {{statusUpdate.roomNumber}}</div>
+        <p class="text-center display-1">Wartemarke NR.: {{statusUpdate.waitingNumber}}</p>
+      </div>
+      <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+        <fa-icon [icon]="faHome"></fa-icon>
+        Zurück zur Startseite
+      </button>
+      <div></div>
+
+    </ng-container>
+</main>

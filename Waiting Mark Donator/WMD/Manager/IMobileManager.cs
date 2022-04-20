@@ -6,7 +6,9 @@ public interface IMobileManager
 {
     StatusUpdate GetStatusUpdate(string id);
 
-    string[] GetCategories();
+    StatusUpdate GenerateStatusUpdateForCategoryId(long id);
+
+    Category[] GetCategories();
 
     void Cancel(string cancelNumber);
 }

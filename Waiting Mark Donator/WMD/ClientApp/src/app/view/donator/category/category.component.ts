@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {MatDialog} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
 import {faTrash} from '@fortawesome/free-solid-svg-icons';
+import { Category } from 'src/app/dto/category';
+import { StatusUpdate } from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
 
 @Component({
@@ -10,7 +12,7 @@ import {MobileService} from 'src/app/service/mobile.service';
   styleUrls: ['./category.component.css']
 })
 export class CategoryComponent implements OnInit {
-  categories?: string[];
+  categories?: Category[];
   error?: string;
   faTrash = faTrash;
 
@@ -20,8 +22,8 @@ export class CategoryComponent implements OnInit {
   ngOnInit(): void {
 
     this.mobileService.loadCategories().subscribe(
-      (data: string[]) => {
-        this.categories = data.sort((a, b) => a.localeCompare(b));
+      (data: Category[]) => {
+        this.categories = data.sort((a, b) => a.name!.localeCompare(b.name!));
       },
       (error: any) => {
         console.error(error);
@@ -34,7 +36,15 @@ export class CategoryComponent implements OnInit {
     this.router.navigate(['/cancel']);
   }
 
-  navigateToCategory(category: string) {
-    this.router.navigate(['/category', category]);
+  navigateToCategory(categoryId: number) {
+    this.mobileService.selectCategory(categoryId).subscribe(
+      (data: StatusUpdate) => {
+        this.router.navigate(['/waitingmark'], {queryParams: {id:categoryId}});
+      },
+      (error: any) => {
+        console.error(error);
+        this.error = error.message;
+      }
+    );
   }
 }

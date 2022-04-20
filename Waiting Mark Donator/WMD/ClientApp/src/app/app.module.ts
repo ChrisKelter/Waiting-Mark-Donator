@@ -15,6 +15,8 @@ import {SignalrService} from "./service/signalr.service";
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
+import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.component';
+import { ErrorConfirmDialogComponent } from './component/error-confirm-dialog/error-confirm-dialog.component';
 import {CancelComponent} from "./view/donator/cancel/cancel.component";
 
 @NgModule({
@@ -25,8 +27,10 @@ import {CancelComponent} from "./view/donator/cancel/cancel.component";
     LogoComponent,
     DeleteConfirmDialogComponent,
     CategoryComponent,
+    WaitingmarkComponent,
     CancelComponent,
     TvComponent,
+    ErrorConfirmDialogComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -35,6 +39,7 @@ import {CancelComponent} from "./view/donator/cancel/cancel.component";
     RouterModule.forRoot([
       {path: 'mobile', component: MobileComponent},
       {path: 'select', component: CategoryComponent},
+      {path: 'waitingmark', component: WaitingmarkComponent},
       {path: 'cancel', component: CancelComponent},
       {path: 'tv', component: TvComponent},
       {path: '**', component: NotFoundComponent}
