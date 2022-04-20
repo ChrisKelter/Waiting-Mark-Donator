@@ -3,6 +3,7 @@ import * as signalR from '@microsoft/signalr';
 import {BehaviorSubject} from "rxjs";
 import {ActiveQueue} from "../dto/activeQueue";
 import {WaitingQueue} from "../dto/waitingQueue";
+import {getBaseUrl} from "../../main";
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,7 @@ export class SignalrService {
   public initiateSignalrConnection(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
-        .withUrl('https://localhost:44438/tvhub') // the SignalR server url
+        .withUrl(getBaseUrl() + 'tvhub') // the SignalR server url
         .build();
 
       this.setSignalrClientMethods();
