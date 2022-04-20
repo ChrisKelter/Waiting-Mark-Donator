@@ -56,4 +56,9 @@ public class MobileManagerMock : IMobileManager
     {
         return;
     }
+
+    public void Scanned(string id)
+    {
+        return;
+    }
 }

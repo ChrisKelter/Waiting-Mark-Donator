@@ -11,4 +11,5 @@ public interface IMobileManager
     Category[] GetCategories();
 
     void Cancel(string cancelNumber);
+    void Scanned(string id);
 }

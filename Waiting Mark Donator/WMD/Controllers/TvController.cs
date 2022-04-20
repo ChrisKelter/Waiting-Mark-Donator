@@ -33,11 +33,11 @@ public class TvController : ControllerBase
 
     // TODO: remove later only for manual testing to force create new queues
     [HttpGet("trigger")]
-    public void Trigger()
+    public async Task Trigger()
     {
         Console.Out.WriteLine("Triggering new waiting and active queue");
 
-        _hub.Clients.All.DisplayWaitingQueue(GetWaitingQueue());
-        _hub.Clients.All.DisplayActiveQueue(GetActiveQueue());
+        await _hub.Clients.All.DisplayWaitingQueue(GetWaitingQueue());
+        await _hub.Clients.All.DisplayActiveQueue(GetActiveQueue());
     }
 }

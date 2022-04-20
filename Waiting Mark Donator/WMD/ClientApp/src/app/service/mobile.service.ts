@@ -3,11 +3,14 @@ import {AbstractApiService, ApiService} from "./api.service";
 import {HttpParams} from "@angular/common/http";
 import {StatusUpdate} from "../dto/statusUpdate";
 import {Observable} from "rxjs";
-import { Category } from '../dto/category';
+import {Category} from '../dto/category';
 
 @Injectable({
   providedIn: 'root'
 })
+
+//TODO: refactor split into mobile and donatorservices
+
 export class MobileService extends AbstractApiService {
 
   constructor(private apiService: ApiService) {
@@ -31,5 +34,9 @@ export class MobileService extends AbstractApiService {
   cancel(cancelNumber: string) {
     let params = new HttpParams().set("cancelNumber", cancelNumber);
     return this.apiService.delete(this.endpoint("/cancel"), params);
+  }
+
+  scanned(id: string) {
+    return this.apiService.post(this.endpoint(`/scanned/${id}`), {});
   }
 }

@@ -7,7 +7,8 @@ const PROXY_CONFIG = [
   {
     context: [
       "/api",
-      "/tvhub"
+      "/tvhub",
+      "/donatorhub",
     ],
     target: target,
     secure: false,

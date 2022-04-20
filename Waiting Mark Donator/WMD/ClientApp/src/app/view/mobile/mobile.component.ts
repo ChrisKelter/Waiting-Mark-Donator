@@ -30,10 +30,10 @@ export class MobileComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.id = params['id'];
+      this.id = params['id'] ?? localStorage.getItem('id');
 
       if (this.id == null) {
-        this.error = "No id provided in route parameter.";
+        this.error = "No id provided in route parameter or local storage";
         return;
       }
       this.mobileService.load(this.id).subscribe(

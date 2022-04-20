@@ -49,6 +49,7 @@ app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
     endpoints.MapHub<TvHub>("/tvhub");
+    endpoints.MapHub<DonatorHub>("/donatorhub");
 });
 
 

@@ -8,6 +8,7 @@ import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialo
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
 import {getBaseUrl} from "../../../../main";
+import {DonatorSignalrService} from "../../../service/donator-signalr.service";
 
 @Component({
   selector: 'app-waitingmark',
@@ -25,7 +26,7 @@ export class WaitingmarkComponent implements OnInit {
   timeouts: any[] = [];
   faHome = faHome;
 
-  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router) {
+  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router, private donatorSignalrService: DonatorSignalrService) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -34,6 +35,13 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.donatorSignalrService.hubScanned.subscribe(id => {
+      if (id === this.statusUpdate?.id) {
+        // Successfully scanned
+        this.navigateToHome();
+      }
+    });
+
     this.route.queryParams.subscribe(params => {
       this.id = params['id'];
 
@@ -44,7 +52,8 @@ export class WaitingmarkComponent implements OnInit {
       this.mobileService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
-          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 60 * 1000;
+          console.info(this.qrData);
+          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 3 * 60 * 1000;
           this.timeouts.push(setTimeout(() => {
             this.navigateToHome();
           }, timeout));
@@ -109,7 +118,7 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   get qrData() {
-    return getBaseUrl() + 'mobile/?id=' + this.statusUpdate?.id;
+    return getBaseUrl() + 'scan/?id=' + this.statusUpdate?.id;
   }
 
   navigateToHome() {

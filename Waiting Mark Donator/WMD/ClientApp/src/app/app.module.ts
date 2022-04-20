@@ -18,6 +18,8 @@ import {CategoryComponent} from "./view/donator/category/category.component";
 import {WaitingmarkComponent} from './view/donator/waitingmark/waitingmark.component';
 import {ErrorConfirmDialogComponent} from './component/error-confirm-dialog/error-confirm-dialog.component';
 import {QRCodeModule} from "angularx-qrcode";
+import {ScanComponent} from './view/mobile/scan/scan.component';
+import {DonatorSignalrService} from "./service/donator-signalr.service";
 
 @NgModule({
   declarations: [
@@ -30,6 +32,7 @@ import {QRCodeModule} from "angularx-qrcode";
     WaitingmarkComponent,
     TvComponent,
     ErrorConfirmDialogComponent,
+    ScanComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -40,6 +43,7 @@ import {QRCodeModule} from "angularx-qrcode";
       {path: 'select', component: CategoryComponent},
       {path: 'waitingmark', component: WaitingmarkComponent},
       {path: 'tv', component: TvComponent},
+      {path: 'scan', component: ScanComponent},
       {path: '**', component: NotFoundComponent}
     ]),
     BrowserAnimationsModule,
@@ -51,8 +55,11 @@ import {QRCodeModule} from "angularx-qrcode";
     SignalrService,
     {
       provide: APP_INITIALIZER,
-      useFactory: (signalrService: SignalrService) => () => signalrService.initiateSignalrConnection(),
-      deps: [SignalrService],
+      useFactory: (signalrService: SignalrService, donatorService: DonatorSignalrService) => async () => {
+        await signalrService.initiateSignalrConnection();
+        await donatorService.initiateSignalrConnection();
+      },
+      deps: [SignalrService, DonatorSignalrService],
       multi: true,
     }
   ],
