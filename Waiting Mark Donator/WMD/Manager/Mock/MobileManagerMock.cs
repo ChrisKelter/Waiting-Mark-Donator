@@ -30,13 +30,16 @@ public class MobileManagerMock : IMobileManager
             waitTime.Seconds > 30 ? "waiting" : "ready");
     }
 
-        public string[] GetCategories()
+    public string[] GetCategories()
     {
         return categories;
     }
 
     public void Cancel(string cancelNumber)
     {
-        return;
+        if (int.Parse(cancelNumber) % 2 == 0)
+        {
+            throw new Exception("Cancel failed");
+        }
     }
 }

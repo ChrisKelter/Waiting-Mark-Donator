@@ -1,7 +1,7 @@
 import {Component, ElementRef, ViewChild} from '@angular/core';
 import {MobileService} from "../../../service/mobile.service";
 import {Router} from "@angular/router";
-import {faDeleteLeft} from "@fortawesome/free-solid-svg-icons";
+import {faDeleteLeft, faHome} from "@fortawesome/free-solid-svg-icons";
 
 
 @Component({
@@ -14,25 +14,33 @@ export class CancelComponent {
   @ViewChild('cancelInput') cancelNumberRef?: ElementRef;
   NUM_DIGITS = 9;
   faDeleteLeft = faDeleteLeft;
+  faHome = faHome;
+  showSuccess = false;
+  showError = false;
+  private homeTimeoutId?: any;
 
   constructor(private mobileService: MobileService, private router: Router) {
 
   }
 
+
   doCancel(number: string) {
+    this.showError = false;
+    this.showSuccess = false;
     this.mobileService.cancel(number).subscribe(
       success => {
-        //TODO: add visual feedback
-        console.log("successfully cancelled " + number);
+        this.showSuccess = true
+        this.homeTimeoutId = setTimeout(() => this.navigateToHome(), 10 * 1000)
       },
       error => {
-        //TODO: add visual feedback
+        this.showError = true;
         console.log(error);
       }
     );
   }
 
   navigateToHome() {
+    clearTimeout(this.homeTimeoutId);
     this.router.navigate(['/select']);
   }
 
@@ -41,6 +49,7 @@ export class CancelComponent {
     if (!cancelNumber) return;
     if (cancelNumber.value.length >= this.NUM_DIGITS) return;
     cancelNumber.value += i;
+    this.showError = false;
   }
 
   deleteDigit() {
@@ -48,5 +57,7 @@ export class CancelComponent {
     if (!cancelNumber) return;
     if (cancelNumber.length < 1) return;
     cancelNumber.value = cancelNumber.value.slice(0, -1);
+    this.showError = false;
+
   }
 }

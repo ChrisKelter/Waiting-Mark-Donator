@@ -1,10 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { CancelComponent } from './cancel.component';
+import {CancelComponent} from './cancel.component';
 import {ApiService} from "../../../service/api.service";
 import {MockApiService} from "../../../spec/mocks/mock-api.service";
 import {RouterTestingModule} from "@angular/router/testing";
-import {MatDialogModule} from "@angular/material/dialog";
 
 describe('CancelComponent', () => {
   let component: CancelComponent;
