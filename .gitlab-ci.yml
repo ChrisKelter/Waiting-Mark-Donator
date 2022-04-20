@@ -9,13 +9,16 @@ variables:
 
 .dotnet_template: &dotnet_configuration
   cache:
-    # Per-stage and per-branch caching.
-    key: "$CI_JOB_STAGE-$CI_COMMIT_REF_SLUG"
-    paths:
-      - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/project.assets.json'
-      - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/*.csproj.nuget.*'
-      - '$NUGET_PACKAGES_DIRECTORY'
-    policy: pull-push
+    - !reference [ .node_template, cache ]
+    - key:
+        files:
+          - "$DOTNET_PROJECT_PATH/WMD/WMD.csproj"
+          - "$DOTNET_PROJECT_PATH/Test/WMD.csproj"
+      paths:
+        - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/project.assets.json'
+        - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/*.csproj.nuget.*'
+        - '$NUGET_PACKAGES_DIRECTORY'
+      policy: pull-push
   
   before_script:
     - 'cd "$DOTNET_PROJECT_PATH"'
@@ -23,12 +26,12 @@ variables:
 
 .node_template: &node_configuration
   cache:
-    key:
-      files:
-        - '$NODE_PROJECT_PATH/package-lock.json'
-    paths:
-      - '$NODE_PROJECT_PATH/.npm/'
-    policy: pull-push
+    - key:
+        files:
+          - '$NODE_PROJECT_PATH/package-lock.json'
+      paths:
+        - '$NODE_PROJECT_PATH/.npm/'
+      policy: pull-push
   
   before_script:
     - 'cd "$NODE_PROJECT_PATH"'
@@ -46,14 +49,11 @@ dotnet:tests:
   needs: [ "dotnet:build" ]
   script:
     - 'dotnet test --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura'
-  cache:
-    policy:
-      pull
   coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
   artifacts:
     reports:
       cobertura: "$DOTNET_PROJECT_PATH/Test/coverage.cobertura.xml"
-    
+
 node:lint:
   <<: *node_configuration
   stage: build
@@ -66,9 +66,6 @@ node:test:
   needs: [ "node:lint" ]
   script:
     - 'npm run test-ci'
-  cache:
-    policy:
-      pull
   coverage: '/Statements.*:.*\d+%/'
   artifacts:
     reports:
@@ -88,4 +85,3 @@ node:test:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
     - docker build -t $CI_REGISTRY_IMAGE .
     - docker push $CI_REGISTRY_IMAGE
-
