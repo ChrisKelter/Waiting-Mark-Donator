@@ -2,7 +2,6 @@ image: $CI_REGISTRY_IMAGE
 variables:
   GIT_DEPTH: 1
   OBJECTS_DIRECTORY: 'obj'
-  NUGET_PACKAGES_DIRECTORY: '/.nuget'
   SOURCE_CODE_PATH: '*/*/'
   DOTNET_PROJECT_PATH: 'Waiting Mark Donator'
   NODE_PROJECT_PATH: '$DOTNET_PROJECT_PATH/WMD/ClientApp'
@@ -12,17 +11,16 @@ variables:
     - !reference [ .node_template, cache ]
     - key:
         files:
-          - "$DOTNET_PROJECT_PATH/WMD/WMD.csproj"
-          - "$DOTNET_PROJECT_PATH/Test/WMD.csproj"
+          - "$DOTNET_PROJECT_PATH/*/*.csproj"
       paths:
         - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/project.assets.json'
         - '$SOURCE_CODE_PATH$OBJECTS_DIRECTORY/*.csproj.nuget.*'
-        - '$NUGET_PACKAGES_DIRECTORY'
+        - '$DOTNET_PROJECT_PATH/.nuget'
       policy: pull-push
   
   before_script:
     - 'cd "$DOTNET_PROJECT_PATH"'
-    - 'dotnet restore --packages $NUGET_PACKAGES_DIRECTORY'
+    - 'dotnet restore --packages .nuget'
 
 .node_template: &node_configuration
   cache:
