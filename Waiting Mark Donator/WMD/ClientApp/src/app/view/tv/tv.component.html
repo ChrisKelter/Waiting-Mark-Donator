@@ -1,5 +1,12 @@
-<app-logo></app-logo>
-<div class="d-flex flex-row" style="height: calc(100% - 50px); overflow-y: hidden" #content>
+
+<div class="d-flex justify-content-between align-items-center">
+  <app-logo></app-logo>
+  <div class="clock">
+    <div class="time">{{currentDate | date:'hh:mm'}}</div>
+    <div class="date">{{currentDate | date:'fullDate'}} </div>
+  </div>
+</div>
+<div class="d-flex flex-row" id="content" #content>
   <div class="w-50 p-2">
     <h1 #waiting_header>Warteschlange</h1>
     <ul class="list-group">

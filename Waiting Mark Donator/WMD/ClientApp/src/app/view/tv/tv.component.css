@@ -1,3 +1,21 @@
 .list-group h1, .list-group h3 {
   margin: 0;
 }
+
+#content {
+  height: calc(100% - 50px);
+  overflow-y: hidden
+}
+
+.clock {
+  text-align: right;
+}
+
+.clock .time {
+  font-size: large;
+  font-weight: bold;
+}
+
+.clock .date {
+  font-size: small;
+}

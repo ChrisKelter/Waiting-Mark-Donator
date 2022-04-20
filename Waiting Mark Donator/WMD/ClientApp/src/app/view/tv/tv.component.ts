@@ -24,6 +24,10 @@ export class TvComponent implements OnInit, AfterViewInit {
   maxQueueItems: number = 0;
   iterateTimer: number = 10; // all 10 seconds show another page
 
+  get currentDate(): Date {
+    return new Date();
+  }
+
   constructor(public tvService: TvService) {
   }
 

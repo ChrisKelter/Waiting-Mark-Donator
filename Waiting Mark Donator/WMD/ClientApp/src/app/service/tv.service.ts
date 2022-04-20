@@ -18,11 +18,16 @@ export class TvService extends AbstractApiService{
     return this.apiService.get<Array<WaitingQueue>>(this.endpoint("/waiting-queue"))
       .pipe(map(res => {
         return res.map(a => new WaitingQueue(a.waitingNumber, a.waitingTime))
+          .sort((a, b) => a.waitingTimeDate.getTime() - b.waitingTimeDate.getTime())
       }));
   }
 
   public getActiveQueue(): Observable<ActiveQueue[]> {
-    return this.apiService.get<ActiveQueue[]>(this.endpoint("/active-queue"));
+    return this.apiService.get<ActiveQueue[]>(this.endpoint("/active-queue"))
+      .pipe(map(res => {
+        return res.map(a => new ActiveQueue(a.waitingNumber, a.assignment))
+          .sort((a,b)=> a.waitingNumber.localeCompare(b.waitingNumber))
+      }))
   }
 
   public timespanFromNow(t1: Date): string {
