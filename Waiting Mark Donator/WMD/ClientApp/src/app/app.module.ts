@@ -16,6 +16,7 @@ import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-co
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
 import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.component';
+import { ErrorConfirmDialogComponent } from './component/error-confirm-dialog/error-confirm-dialog.component';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.com
     CategoryComponent,
     WaitingmarkComponent,
     TvComponent,
+    ErrorConfirmDialogComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),

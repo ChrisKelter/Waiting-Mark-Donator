@@ -1,8 +1,10 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
 import {Component, OnInit} from '@angular/core';
-import {MatDialog} from '@angular/material/dialog';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
-import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
+import {faCamera, faExclamationTriangle, faPrint, faTimes, faTrash, faHome} from '@fortawesome/free-solid-svg-icons';
+import {ConfirmData, DeleteConfirmDialogComponent} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
+import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
 
@@ -41,7 +43,7 @@ export class WaitingmarkComponent implements OnInit {
       this.mobileService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
-          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 2 * 60 * 1000;
+          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 60 * 1000;
           this.timeouts.push(setTimeout(() => {
             this.navigateToHome();
           }, timeout));
@@ -56,19 +58,19 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   cancel() {
-        this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
-          () => {
-            if (this.statusUpdate) this.statusUpdate.status = "canceled";
-            console.info("Canceled");
-            setTimeout(() => {
-              this.navigateToHome();
-            }, 5000);
-          },
-          (error: any) => {
-            console.error(error);
-            this.error = error.message;
-          }
-        );
+    this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+      () => {
+        if (this.statusUpdate) this.statusUpdate.status = "canceled";
+        console.info("Canceled");
+        setTimeout(() => {
+          this.navigateToHome();
+        }, 5000);
+      },
+      (error: any) => {
+        console.error(error);
+        this.error = error.message;
+      }
+    );
   }
 
   pictureTaken() {
@@ -77,7 +79,32 @@ export class WaitingmarkComponent implements OnInit {
 
   printWaitingMark() {
     // TODO: call printer and wait for print to finish
-    this.navigateToHome();
+
+    const data: ConfirmData = {
+      title: 'Fehler',
+      text: `Der Drucker hat kein Papier mehr. Das Servicepersonal wurde bereits kontaktiert`,
+      confirm: `Verstanden`
+    };
+
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = data;
+
+    const ref = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
+    ref.afterClosed().subscribe(ok => {
+      if (ok) {
+        this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+          () => {
+            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            console.info("Canceled");
+            this.navigateToHome();
+          },
+          (error: any) => {
+            console.error(error);
+            this.error = error.message;
+          }
+        );
+      }
+    });
   }
 
   navigateToHome() {
