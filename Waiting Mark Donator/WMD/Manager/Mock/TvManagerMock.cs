@@ -16,12 +16,13 @@ public class TvManagerMock : ITvManager
 
     private WaitingQueue GenerateWaitingQueue()
     {
-        var waitTime = TimeSpan.FromSeconds(_r.Next(60 * 3));
+        var waitTime = TimeSpan.FromSeconds(_r.Next(60 * 15));
         return new WaitingQueue(
             _r.Next(100, 1000).ToString(),
             DateTime.Now.Add(waitTime)
-            );
+        );
     }
+
     public IList<ActiveQueue> GetActiveQueues()
     {
         var n = _r.Next(100);

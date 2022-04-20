@@ -1,17 +1,20 @@
-import { BrowserModule } from '@angular/platform-browser';
+import {BrowserModule} from '@angular/platform-browser';
 import {APP_INITIALIZER, NgModule} from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { RouterModule } from '@angular/router';
+import {FormsModule} from '@angular/forms';
+import {HttpClientModule} from '@angular/common/http';
+import {RouterModule} from '@angular/router';
 
-import { AppComponent } from './app.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {AppComponent} from './app.component';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MobileComponent} from "./view/mobile/mobile.component";
-import { NotFoundComponent } from './view/not-found/not-found.component';
-import { LogoComponent } from './component/logo/logo.component';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { TvComponent } from './view/tv/tv.component';
+import {NotFoundComponent} from './view/not-found/not-found.component';
+import {LogoComponent} from './component/logo/logo.component';
+import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
+import {TvComponent} from './view/tv/tv.component';
 import {SignalrService} from "./service/signalr.service";
+import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
+import {MatDialogModule} from "@angular/material/dialog";
+import {CategoryComponent} from "./view/donator/category/category.component";
 
 @NgModule({
   declarations: [
@@ -19,19 +22,23 @@ import {SignalrService} from "./service/signalr.service";
     MobileComponent,
     NotFoundComponent,
     LogoComponent,
+    DeleteConfirmDialogComponent,
+    CategoryComponent,
     TvComponent,
   ],
   imports: [
-    BrowserModule.withServerTransition({ appId: 'ng-cli-universal' }),
+    BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
     HttpClientModule,
     FormsModule,
     RouterModule.forRoot([
-      { path: 'mobile', component: MobileComponent },
-      { path: 'tv', component: TvComponent},
-      { path: '**', component: NotFoundComponent }
+      {path: 'mobile', component: MobileComponent},
+      {path: 'select', component: CategoryComponent},
+      {path: 'tv', component: TvComponent},
+      {path: '**', component: NotFoundComponent}
     ]),
     BrowserAnimationsModule,
-    FontAwesomeModule
+    FontAwesomeModule,
+    MatDialogModule
   ],
   providers: [
     SignalrService,
@@ -44,4 +51,5 @@ import {SignalrService} from "./service/signalr.service";
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

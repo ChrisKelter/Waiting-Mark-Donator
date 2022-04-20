@@ -28,9 +28,9 @@ module.exports = function (config) {
       dir: require('path').join(__dirname, './coverage/angularapp'),
       subdir: '.',
       reporters: [
-        { type: 'html' },
-        { type: 'cobertura', dir: '.', file: 'coverage.cobertura.xml' },
-        { type: 'text-summary' }
+        {type: 'html'},
+        {type: 'cobertura', dir: '.', file: 'coverage.cobertura.xml'},
+        {type: 'text-summary'}
       ]
     },
     reporters: ['progress', 'kjhtml'],

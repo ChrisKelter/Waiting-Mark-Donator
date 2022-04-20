@@ -1,4 +1,4 @@
-main{
+main {
   height: 100vh; /* Use vh as a fallback for browsers that do not support Custom Properties */
   height: calc(var(--vh, 1vh) * 100);
   height: -webkit-fill-available;
@@ -8,4 +8,6 @@ main{
   justify-content: space-around;
 }
 
-html, body { height: 100% !important }
+html, body {
+  height: 100% !important
+}

@@ -85,3 +85,4 @@ fabric.properties
 
 .idea/**
 **/*coverage.cobertura.xml
+*.DotSettings.user
