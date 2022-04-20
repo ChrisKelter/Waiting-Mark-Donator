@@ -1,15 +1,29 @@
+using WMD.Hubs;
 using WMD.Manager;
 using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
 
+/*
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", builder => builder
+        .WithOrigins("http://localhost:4200") // the Angular app url
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials());
+});*/
+
+
 // Add services to the container.
+builder.Services.AddScoped<ITvManager, TvManagerMock>();
 
 builder.Services.AddControllersWithViews();
 
-
 builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 
+// add signalr
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -28,6 +42,14 @@ app.MapControllerRoute(
     "{controller}/{action=Index}/{id?}");
 
 app.MapFallbackToFile("index.html");
+
+// signaleR endpoints
+//app.UseCors("CorsPolicy");
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllers();
+    endpoints.MapHub<TvHub>("/tvhub");
+});
 
 
 app.Run();
