@@ -22,10 +22,24 @@
         <Content Remove="$(SpaRoot)**"/>
         <None Remove="$(SpaRoot)**"/>
         <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**"/>
+        <None Remove="ClientApp\.angular\**"/>
+        <Content Remove="ClientApp\.angular\**"/>
+        <None Remove="ClientApp\coverage\**"/>
+        <Content Remove="ClientApp\coverage\**"/>
     </ItemGroup>
 
     <ItemGroup>
         <Folder Include="ClientApp\src\app\view\donator"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="ClientApp\.angular\**"/>
+        <Compile Remove="ClientApp\coverage\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Remove="ClientApp\.angular\**"/>
+        <EmbeddedResource Remove="ClientApp\coverage\**"/>
     </ItemGroup>
 
     <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">

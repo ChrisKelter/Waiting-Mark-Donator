@@ -27,7 +27,7 @@ public class MobileController : ControllerBase
         return _mobileManager.GetCategories();
     }
 
-    [HttpGet("categories/{categoryId}/select")]
+    [HttpGet("categories/{categoryId:long}/select")]
     public StatusUpdate SelectCategory(long categoryId)
     {
         return _mobileManager.GenerateStatusUpdateForCategoryId(categoryId);

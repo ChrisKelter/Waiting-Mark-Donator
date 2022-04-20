@@ -19,14 +19,18 @@
 
 
     <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
-        <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
+      <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
 
-        <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+      <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
-        <div class="alert alert-warning" role="alert">
-            <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
-        </div>
-        <div class="spacer"></div>
+      <div class="alert alert-warning" role="alert">
+        <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
+      </div>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+        <fa-icon [icon]="faHome"></fa-icon>
+        Zurück zur Startseite
+      </button>
     </ng-container>
 
     <ng-container *ngIf="statusUpdate && statusUpdate.status === 'waiting'">
@@ -65,14 +69,15 @@
                     <fa-icon class="btnimg" size="4x" [icon]="faPrint"></fa-icon>
                     <span> Wartemarke drucken</span>
                 </button>            </div>
-            
+
             <div class="col-1"></div>
                 <div class="col-5">
 
-                <button (click)="pictureTaken()" class=" btn btn-success big-button" id="cancelButton" type="button">
+                  <button (click)="pictureTaken()" class=" btn btn-success big-button" id="pictureTakenButton"
+                          type="button">
                     <fa-icon class="btnimg" size="4x" [icon]="faCamera"></fa-icon>
-                    <span > Bild mit Wartenummer gemacht</span>
-                </button>            </div>
+                    <span> Bild mit Wartenummer gemacht</span>
+                  </button>            </div>
 
         </div>
     </ng-container>

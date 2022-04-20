@@ -1,11 +1,10 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { faCamera, faPrint, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
-import { ConfirmData, DeleteConfirmDialogComponent } from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
-import { StatusUpdate } from 'src/app/dto/statusUpdate';
-import { MobileService } from 'src/app/service/mobile.service';
+import {Component, OnInit} from '@angular/core';
+import {MatDialog} from '@angular/material/dialog';
+import {ActivatedRoute, Router} from '@angular/router';
+import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
+import {StatusUpdate} from 'src/app/dto/statusUpdate';
+import {MobileService} from 'src/app/service/mobile.service';
 
 @Component({
   selector: 'app-waitingmark',
@@ -18,9 +17,10 @@ export class WaitingmarkComponent implements OnInit {
   faTimes = faTimes;
   faPrint = faPrint;
   faCamera = faCamera;
-  timeout = 120000;
   error?: string;
   private id?: number;
+  timeouts: any[] = [];
+  faHome = faHome;
 
   constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router) {
   }
@@ -41,14 +41,10 @@ export class WaitingmarkComponent implements OnInit {
       this.mobileService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
-          if(this.statusUpdate.status === 'ready'){
-            this.timeout = 20000; // if person can go directly to counter then redirect to main page after 20 sec
-          }else{
-            this.timeout = 120000;
-          }
-          setTimeout(() => {
-            this.router.navigate(['/select']);
-          }, this.timeout); 
+          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 2 * 60 * 1000;
+          this.timeouts.push(setTimeout(() => {
+            this.navigateToHome();
+          }, timeout));
 
         },
         (error: any) => {
@@ -60,27 +56,32 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   cancel() {
-    
         this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
           () => {
             if (this.statusUpdate) this.statusUpdate.status = "canceled";
             console.info("Canceled");
             setTimeout(() => {
-              this.router.navigate(['/select']);
-            }, 5000); 
+              this.navigateToHome();
+            }, 5000);
           },
           (error: any) => {
             console.error(error);
             this.error = error.message;
           }
         );
-      }
+  }
 
   pictureTaken() {
-    this.router.navigate(['select']);
+    this.navigateToHome();
   }
 
   printWaitingMark() {
+    // TODO: call printer and wait for print to finish
+    this.navigateToHome();
+  }
+
+  navigateToHome() {
+    this.timeouts.forEach(timeout => clearTimeout(timeout));
     this.router.navigate(['select']);
   }
 }

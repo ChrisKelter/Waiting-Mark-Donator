@@ -7,19 +7,22 @@
 }
 
 .big-button {
-    min-height: 7rem;
-    width: 100%;
-    margin-top: 1rem;
-    text-align: right;
-    position: relative;
-    font-size: larger;
+  min-height: 7rem;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: right;
+  position: relative;
+  font-size: larger;
 
 }
 
+.big-button > span {
+  font-size: 1.5rem;
+}
+
 .btnimg {
-    position: absolute;
-    left: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
