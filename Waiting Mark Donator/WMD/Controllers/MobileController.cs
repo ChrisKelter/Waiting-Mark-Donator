@@ -22,9 +22,15 @@ public class MobileController : ControllerBase
     }
 
     [HttpGet("categories")]
-    public string[] Get()
+    public Category[] Get()
     {
         return _mobileManager.GetCategories();
+    }
+
+    [HttpGet("categories/{categoryId}/select")]
+    public StatusUpdate SelectCategory(long categoryId)
+    {
+        return _mobileManager.GenerateStatusUpdateForCategoryId(categoryId);
     }
 
     [HttpDelete("cancel")]

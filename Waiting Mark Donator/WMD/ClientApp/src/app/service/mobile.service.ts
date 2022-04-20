@@ -3,6 +3,7 @@ import {AbstractApiService, ApiService} from "./api.service";
 import {HttpParams} from "@angular/common/http";
 import {StatusUpdate} from "../dto/statusUpdate";
 import {Observable} from "rxjs";
+import { Category } from '../dto/category';
 
 @Injectable({
   providedIn: 'root'
@@ -18,9 +19,14 @@ export class MobileService extends AbstractApiService {
     return this.apiService.get<StatusUpdate>(this.endpoint(), params);
   }
 
-  public loadCategories(): Observable<string[]> {
-    return this.apiService.get<string[]>(this.endpoint("/categories"));
+  public loadCategories(): Observable<Category[]> {
+    return this.apiService.get<Category[]>(this.endpoint("/categories"));
   }
+
+  public selectCategory(categoryId: number): Observable<StatusUpdate> {
+    return this.apiService.get<StatusUpdate>(this.endpoint("/categories/" + categoryId + "/select"));
+  }
+
 
   cancel(cancelNumber: string) {
     let params = new HttpParams().set("cancelNumber", cancelNumber);

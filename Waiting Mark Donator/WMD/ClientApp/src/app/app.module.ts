@@ -13,6 +13,7 @@ import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 import {DeleteConfirmDialogComponent} from './component/confirm-dialog/delete-confirm-dialog.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import {CategoryComponent} from "./view/donator/category/category.component";
+import { WaitingmarkComponent } from './view/donator/waitingmark/waitingmark.component';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import {CategoryComponent} from "./view/donator/category/category.component";
     LogoComponent,
     DeleteConfirmDialogComponent,
     CategoryComponent,
+    WaitingmarkComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -30,6 +32,7 @@ import {CategoryComponent} from "./view/donator/category/category.component";
     RouterModule.forRoot([
       {path: 'mobile', component: MobileComponent},
       {path: 'select', component: CategoryComponent},
+      {path: 'waitingmark', component: WaitingmarkComponent},
       {path: '**', component: NotFoundComponent}
     ]),
     BrowserAnimationsModule,
