@@ -1,6 +1,6 @@
 import {Inject, Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
-import {SignalrService} from "./signalr.service";
+import {ClientMethod, SignalrService} from "./signalr.service";
 
 // TODO: refactor and combine common code of signal services into abstract signal service
 
@@ -10,15 +10,15 @@ import {SignalrService} from "./signalr.service";
 export class DonatorSignalrService extends SignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
-    super(baseUrl + 'donatorhub');
+    super(baseUrl + 'hub/donator');
   }
 
   private hubScanned: BehaviorSubject<string> = new BehaviorSubject<string>('');
   public hubScanned$ = this.hubScanned.asObservable();
 
-  protected clientMethods = [
+  protected clientMethods: ClientMethod[] = [
     {
-      methodName: 'Scanned',
+      name: 'Scanned',
       method: (id: string) => this.hubScanned.next(id)
     }
   ];

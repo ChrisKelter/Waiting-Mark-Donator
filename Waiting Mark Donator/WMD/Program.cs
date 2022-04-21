@@ -50,8 +50,9 @@ app.MapFallbackToFile("index.html");
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
-    endpoints.MapHub<TvHub>("/tvhub");
-    endpoints.MapHub<DonatorHub>("/donatorhub");
+    endpoints.MapHub<TvHub>("/hub/tv");
+    endpoints.MapHub<DonatorHub>("/hub/donator");
+    endpoints.MapHub<MobileHub>("/hub/mobile");
 });
 
 

@@ -20,6 +20,7 @@ import {QRCodeModule} from "angularx-qrcode";
 import {ScanComponent} from './view/mobile/scan/scan.component';
 import {DonatorSignalrService} from "./service/signalr/donator-signalr.service";
 import {TvSignalrService} from "./service/signalr/tv-signalr.service";
+import {MobileSignalrService} from "./service/signalr/mobile-signalr.service";
 
 @NgModule({
   declarations: [
@@ -55,11 +56,12 @@ import {TvSignalrService} from "./service/signalr/tv-signalr.service";
     TvSignalrService,
     {
       provide: APP_INITIALIZER,
-      useFactory: (tvSignalrService: TvSignalrService, donatorSignalrService: DonatorSignalrService) => async () => {
+      useFactory: (tvSignalrService: TvSignalrService, donatorSignalrService: DonatorSignalrService, mobileSignalrService: MobileSignalrService) => async () => {
         await tvSignalrService.initiateConnection();
         await donatorSignalrService.initiateConnection();
+        await mobileSignalrService.initiateConnection();
       },
-      deps: [TvSignalrService, DonatorSignalrService],
+      deps: [TvSignalrService, DonatorSignalrService, MobileSignalrService],
       multi: true,
     }
   ],

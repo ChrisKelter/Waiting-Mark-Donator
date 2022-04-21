@@ -7,7 +7,7 @@ import {ActivatedRoute} from "@angular/router";
   styleUrls: ['./not-found.component.css']
 })
 export class NotFoundComponent implements OnInit {
-  randId?: number;
+  markId: string = "";
   url: string;
 
   constructor(activatedRoute: ActivatedRoute, @Inject('BASE_URL') private baseUrl: string) {
@@ -15,11 +15,16 @@ export class NotFoundComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.randId = Math.floor(Math.random() * 100000);
+    this.markId = `${Math.floor(Math.random() * 6)}_${Math.floor(Math.random() * 100000)}`;
   }
 
   async triggerTv() {
     await fetch(this.baseUrl + "api/tv/trigger")
     console.log("TV triggered");
+  }
+
+  async triggerWaitingMark(id: string) {
+    await fetch(this.baseUrl + "api/mobile/trigger/" + id)
+    console.log("mobile triggered", id);
   }
 }

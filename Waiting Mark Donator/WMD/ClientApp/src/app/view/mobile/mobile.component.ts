@@ -37,16 +37,30 @@ export class MobileComponent implements OnInit {
         this.error = "No id provided in route parameter or local storage";
         return;
       }
-      this.mobileService.load(this.id).subscribe(
-        (data: StatusUpdate) => {
-          this.statusUpdate = data;
-        },
-        (error: any) => {
-          console.error(error);
-          this.error = error.message;
-        }
-      );
+      this.loadMark();
     });
+
+    this.mobileService.waitingMarkUpdate$.subscribe(
+      (id: string) => {
+        console.log("MobileComponent: Waiting mark update: " + id);
+        if (this.id === id) {
+          this.loadMark();
+        }
+      }
+    );
+  }
+
+  private loadMark() {
+    if (!this.id) return;
+    this.mobileService.load(this.id).subscribe(
+      (data: StatusUpdate) => {
+        this.statusUpdate = data;
+      },
+      (error: any) => {
+        console.error(error);
+        this.error = error.message;
+      }
+    );
   }
 
   cancel() {

@@ -2,7 +2,7 @@ import {Inject, Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
 import {ActiveQueue} from "../../dto/activeQueue";
 import {WaitingQueue} from "../../dto/waitingQueue";
-import {SignalrService} from "./signalr.service";
+import {ClientMethod, SignalrService} from "./signalr.service";
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {SignalrService} from "./signalr.service";
 export class TvSignalrService extends SignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
-    super(baseUrl + 'tvhub');
+    super(baseUrl + 'hub/tv');
   }
 
   private hubActiveQueue: BehaviorSubject<Array<ActiveQueue>> = new BehaviorSubject<ActiveQueue[]>([]);
@@ -19,11 +19,11 @@ export class TvSignalrService extends SignalrService {
   public hubActiveQueue$ = this.hubActiveQueue.asObservable();
   public hubWaitingQueue$ = this.hubWaitingQueue.asObservable();
 
-  protected clientMethods = [{
-    methodName: "DisplayActiveQueue",
+  protected clientMethods: ClientMethod[] = [{
+    name: "DisplayActiveQueue",
     method: (message: ActiveQueue[]) => this.hubActiveQueue.next(message)
   }, {
-    methodName: "DisplayWaitingQueue",
+    name: "DisplayWaitingQueue",
     method: (message: WaitingQueue[]) => this.hubWaitingQueue.next(message)
   }];
 }

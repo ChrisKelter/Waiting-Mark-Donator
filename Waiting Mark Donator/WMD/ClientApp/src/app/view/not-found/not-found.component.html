@@ -5,7 +5,7 @@
 </h1>
 
 <li>
-  <a routerLink="/mobile" [queryParams]="{id:randId}">Mobile</a>
+  <a routerLink="/mobile" [queryParams]="{id:markId}">Mobile</a>
 </li>
 <li>
   <a routerLink="/select">Anliegen Auswählen</a>
@@ -15,3 +15,7 @@
 </li>
 <hr>
 <button class="btn btn-primary" (click)="triggerTv()">Trigger new Data for TV</button>
+
+<hr>
+<input type="text" [(ngModel)]="markId">
+<button class="btn btn-primary" (click)="triggerWaitingMark(markId)">Trigger new Data for Mark</button>

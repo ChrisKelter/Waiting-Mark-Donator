@@ -1,6 +1,6 @@
 import * as signalR from '@microsoft/signalr';
 
-export type ClientMethod = { methodName: string; method: (...args: any[]) => void };
+export type ClientMethod = { name: string; method: (...args: any[]) => void };
 
 export abstract class SignalrService {
   private readonly hubUrl: string;
@@ -35,6 +35,6 @@ export abstract class SignalrService {
 
 
   private setSignalrClientMethods(): void {
-    this.clientMethods.forEach(m => this.connection?.on(m.methodName, m.method));
+    this.clientMethods.forEach(m => this.connection?.on(m.name, m.method));
   }
 }
