@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {Inject, Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
 import {SignalrService} from "./signalr.service";
 
@@ -8,7 +8,10 @@ import {SignalrService} from "./signalr.service";
   providedIn: 'root'
 })
 export class DonatorSignalrService extends SignalrService {
-  protected hubUrl: string = 'donatorhub';
+
+  constructor(@Inject('BASE_URL') baseUrl: string) {
+    super(baseUrl + 'donatorhub');
+  }
 
   private hubScanned: BehaviorSubject<string> = new BehaviorSubject<string>('');
   public hubScanned$ = this.hubScanned.asObservable();

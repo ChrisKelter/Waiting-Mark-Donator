@@ -1,20 +1,21 @@
-import {Injectable} from '@angular/core';
 import * as signalR from '@microsoft/signalr';
-import {getBaseUrl} from "../../../main";
 
-@Injectable({
-  providedIn: 'root'
-})
+export type ClientMethod = { methodName: string; method: (...args: any[]) => void };
+
 export abstract class SignalrService {
-  protected abstract hubUrl: string;
-  protected abstract clientMethods: { methodName: string; method: (...args: any[]) => void }[];
+  private readonly hubUrl: string;
+  protected abstract clientMethods: ClientMethod[];
 
   private connection?: signalR.HubConnection;
+
+  protected constructor(hubUrl: string) {
+    this.hubUrl = hubUrl;
+  }
 
   public initiateConnection(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
-        .withUrl(getBaseUrl() + this.hubUrl) // the SignalR server url
+        .withUrl(this.hubUrl) // the SignalR server url
         .build();
 
       this.setSignalrClientMethods();

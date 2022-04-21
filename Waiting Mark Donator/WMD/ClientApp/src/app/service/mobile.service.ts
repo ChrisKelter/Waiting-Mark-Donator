@@ -4,6 +4,7 @@ import {HttpParams} from "@angular/common/http";
 import {StatusUpdate} from "../dto/statusUpdate";
 import {Observable} from "rxjs";
 import {Category} from '../dto/category';
+import {DonatorSignalrService} from "./signalr/donator-signalr.service";
 
 @Injectable({
   providedIn: 'root'
@@ -12,8 +13,11 @@ import {Category} from '../dto/category';
 //TODO: refactor split into mobile and donatorservices
 
 export class MobileService extends AbstractApiService {
+  get hubScanned$() {
+    return this.dss.hubScanned$
+  };
 
-  constructor(private apiService: ApiService) {
+  constructor(private apiService: ApiService, private dss: DonatorSignalrService) {
     super("/mobile");
   }
 

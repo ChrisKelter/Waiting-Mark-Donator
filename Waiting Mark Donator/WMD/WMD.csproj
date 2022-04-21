@@ -26,6 +26,8 @@
         <Content Remove="ClientApp\.angular\**"/>
         <None Remove="ClientApp\coverage\**"/>
         <Content Remove="ClientApp\coverage\**"/>
+        <None Remove="ClientApp\dist\**"/>
+        <Content Remove="ClientApp\dist\**"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -35,11 +37,13 @@
     <ItemGroup>
         <Compile Remove="ClientApp\.angular\**"/>
         <Compile Remove="ClientApp\coverage\**"/>
+        <Compile Remove="ClientApp\dist\**"/>
     </ItemGroup>
 
     <ItemGroup>
         <EmbeddedResource Remove="ClientApp\.angular\**"/>
         <EmbeddedResource Remove="ClientApp\coverage\**"/>
+        <EmbeddedResource Remove="ClientApp\dist\**"/>
     </ItemGroup>
 
     <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">

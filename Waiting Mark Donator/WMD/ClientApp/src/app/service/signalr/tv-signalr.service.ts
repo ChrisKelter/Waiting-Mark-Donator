@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {Inject, Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
 import {ActiveQueue} from "../../dto/activeQueue";
 import {WaitingQueue} from "../../dto/waitingQueue";
@@ -8,7 +8,10 @@ import {SignalrService} from "./signalr.service";
   providedIn: 'root'
 })
 export class TvSignalrService extends SignalrService {
-  protected hubUrl: string = "tvhub";
+
+  constructor(@Inject('BASE_URL') baseUrl: string) {
+    super(baseUrl + 'tvhub');
+  }
 
   private hubActiveQueue: BehaviorSubject<Array<ActiveQueue>> = new BehaviorSubject<ActiveQueue[]>([]);
   private hubWaitingQueue: BehaviorSubject<Array<WaitingQueue>> = new BehaviorSubject<WaitingQueue[]>([]);

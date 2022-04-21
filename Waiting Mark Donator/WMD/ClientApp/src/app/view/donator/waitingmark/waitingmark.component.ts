@@ -1,5 +1,5 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import {Component, OnInit} from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
 import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
@@ -7,8 +7,6 @@ import {ConfirmData} from 'src/app/component/confirm-dialog/delete-confirm-dialo
 import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {MobileService} from 'src/app/service/mobile.service';
-import {getBaseUrl} from "../../../../main";
-import {DonatorSignalrService} from "../../../service/signalr/donator-signalr.service";
 
 @Component({
   selector: 'app-waitingmark',
@@ -26,7 +24,7 @@ export class WaitingmarkComponent implements OnInit {
   timeouts: any[] = [];
   faHome = faHome;
 
-  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router, private donatorSignalrService: DonatorSignalrService) {
+  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router, @Inject('BASE_URL') private baseUrl: string) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -35,7 +33,7 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.donatorSignalrService.hubScanned$.subscribe(id => {
+    this.mobileService.hubScanned$.subscribe(id => {
       if (id === this.statusUpdate?.id) {
         // Successfully scanned
         this.navigateToHome();
@@ -118,7 +116,7 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   get qrData() {
-    return getBaseUrl() + 'scan/?id=' + this.statusUpdate?.id;
+    return this.baseUrl + 'scan/?id=' + this.statusUpdate?.id;
   }
 
   navigateToHome() {
