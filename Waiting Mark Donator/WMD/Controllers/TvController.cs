@@ -10,13 +10,13 @@ namespace WMD.Controllers;
 [Route("api/[controller]")]
 public class TvController : ControllerBase
 {
-    private readonly ITvManager _tvManager;
     private readonly IHubContext<TvHub, ITvHub> _hub;
+    private readonly ITvManager _tvManager;
 
-    public TvController(ITvManager tvManager, IHubContext<TvHub, ITvHub> _hub)
+    public TvController(ITvManager tvManager, IHubContext<TvHub, ITvHub> hub)
     {
         _tvManager = tvManager;
-        this._hub = _hub;
+        _hub = hub;
     }
 
     [HttpGet("waiting-queue")]
@@ -35,7 +35,7 @@ public class TvController : ControllerBase
     [HttpGet("trigger")]
     public async Task Trigger()
     {
-        Console.Out.WriteLine("Triggering new waiting and active queue");
+        await Console.Out.WriteLineAsync("Triggering new waiting and active queue");
 
         await _hub.Clients.All.DisplayWaitingQueue(GetWaitingQueue());
         await _hub.Clients.All.DisplayActiveQueue(GetActiveQueue());

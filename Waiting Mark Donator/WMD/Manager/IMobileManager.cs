@@ -4,12 +4,6 @@ namespace WMD.Manager;
 
 public interface IMobileManager
 {
-    StatusUpdate GetStatusUpdate(string id);
-
-    StatusUpdate GenerateStatusUpdateForCategoryId(long id);
-
-    Category[] GetCategories();
-
-    void Cancel(string cancelNumber);
-    void Scanned(string id);
+    Task<StatusUpdate> GetStatusUpdate(string id);
+    Task Scanned(string id);
 }

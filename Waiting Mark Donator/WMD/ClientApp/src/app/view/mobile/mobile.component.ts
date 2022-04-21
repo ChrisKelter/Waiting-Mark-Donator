@@ -8,6 +8,7 @@ import {
   ConfirmData,
   DeleteConfirmDialogComponent
 } from "../../component/confirm-dialog/delete-confirm-dialog.component";
+import {CancelService} from "../../service/cancel.service";
 
 @Component({
   selector: 'app-mobile',
@@ -20,7 +21,7 @@ export class MobileComponent implements OnInit {
   error?: string;
   private id?: string;
 
-  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog) {
+  constructor(private mobileService: MobileService, private cancelService: CancelService, private route: ActivatedRoute, private matDialog: MatDialog) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -62,7 +63,7 @@ export class MobileComponent implements OnInit {
     const ref = this.matDialog.open(DeleteConfirmDialogComponent, dialogConfig);
     ref.afterClosed().subscribe(ok => {
       if (ok) {
-        this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
           () => {
             if (this.statusUpdate) this.statusUpdate.status = "canceled";
             console.info("Canceled");

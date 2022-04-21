@@ -1,6 +1,6 @@
 namespace WMD.Dto;
 
 public record Category(
-    string? name = null,
-    long? id = null
+    long? id = null,
+    string? name = null
 );

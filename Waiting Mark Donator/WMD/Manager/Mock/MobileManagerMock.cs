@@ -1,30 +1,31 @@
+using Microsoft.AspNetCore.SignalR;
 using WMD.Dto;
+using WMD.Hubs;
 
 namespace WMD.Manager.Mock;
 
 public class MobileManagerMock : IMobileManager
 {
-    static Category[] categories =
-    {
-        new Category("Umzug", 0),
-        new Category("Tarif- & Produktberatung", 1),
-        new Category("Rechnungs-erläuterung", 2),
-        new Category("Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan", 3),
-        new Category("Stammdaten-änderung", 4),
-        new Category("Hauseigentümer-wechsel", 5),
-        new Category("Anmeldung Gewerbekunden", 6)
-    };
+    private readonly ICategoryManager _categoryManager;
+    private readonly IHubContext<DonatorHub, IDonatorHub> _hub;
 
-    public StatusUpdate GetStatusUpdate(string id)
+    public MobileManagerMock(ICategoryManager categoryManager, IHubContext<DonatorHub, IDonatorHub> hub)
     {
+        _categoryManager = categoryManager;
+        _hub = hub;
+    }
+
+    public async Task<StatusUpdate> GetStatusUpdate(string id)
+    {
+        var categories = await _categoryManager.Load();
         var seed = id.GetHashCode();
-        Random r = new Random(seed);
+        var r = new Random(seed);
 
         var categoryId = int.TryParse(id.Split('_').FirstOrDefault(""), out var parsed)
-            ? parsed % categories.Length
-            : r.Next(categories.Length);
+            ? parsed % categories.Count
+            : r.Next(categories.Count);
         var waitTime = TimeSpan.FromSeconds(r.Next(60 * 3));
-        return new StatusUpdate(
+        var statusUpdate = new StatusUpdate(
             r.Next(100, 1000).ToString(),
             categories[categoryId].name,
             r.Next(100000, 1000000).ToString(),
@@ -32,26 +33,12 @@ public class MobileManagerMock : IMobileManager
             r.Next(10, 100).ToString(),
             waitTime.Seconds > 30 ? "waiting" : "ready",
             id);
+        return statusUpdate;
     }
 
-    public StatusUpdate GenerateStatusUpdateForCategoryId(long id)
+    public Task Scanned(string id)
     {
-        var markId = $"{id}_{Guid.NewGuid()}";
-        return GetStatusUpdate(markId);
-    }
-
-    public Category[] GetCategories()
-    {
-        return categories;
-    }
-
-    public void Cancel(string cancelNumber)
-    {
-        return;
-    }
-
-    public void Scanned(string id)
-    {
-        return;
+        _hub.Clients.All.Scanned(id);
+        return Task.CompletedTask;
     }
 }
