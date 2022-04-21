@@ -21,6 +21,7 @@ import {ScanComponent} from './view/mobile/scan/scan.component';
 import {DonatorSignalrService} from "./service/signalr/donator-signalr.service";
 import {TvSignalrService} from "./service/signalr/tv-signalr.service";
 import {MobileSignalrService} from "./service/signalr/mobile-signalr.service";
+import {CancelComponent} from "./view/donator/cancel/cancel.component";
 
 @NgModule({
   declarations: [
@@ -31,6 +32,7 @@ import {MobileSignalrService} from "./service/signalr/mobile-signalr.service";
     DeleteConfirmDialogComponent,
     CategoryComponent,
     WaitingmarkComponent,
+    CancelComponent,
     TvComponent,
     ErrorConfirmDialogComponent,
     ScanComponent,
@@ -43,6 +45,7 @@ import {MobileSignalrService} from "./service/signalr/mobile-signalr.service";
       {path: 'mobile', component: MobileComponent},
       {path: 'select', component: CategoryComponent},
       {path: 'waitingmark', component: WaitingmarkComponent},
+      {path: 'cancel', component: CancelComponent},
       {path: 'tv', component: TvComponent},
       {path: 'scan', component: ScanComponent},
       {path: '**', component: NotFoundComponent}
