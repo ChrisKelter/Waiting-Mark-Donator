@@ -38,6 +38,7 @@
         <Compile Remove="ClientApp\.angular\**"/>
         <Compile Remove="ClientApp\coverage\**"/>
         <Compile Remove="ClientApp\dist\**"/>
+        <Compile Remove="Hubs\ITvHub.cs"/>
     </ItemGroup>
 
     <ItemGroup>

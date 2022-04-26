@@ -1,7 +1,5 @@
 import {Inject, Injectable} from '@angular/core';
-import {BehaviorSubject} from "rxjs";
-import {ActiveQueue} from "../../dto/activeQueue";
-import {WaitingQueue} from "../../dto/waitingQueue";
+import {Subject} from "rxjs";
 import {ClientMethod, SignalrService} from "./signalr.service";
 
 @Injectable({
@@ -13,17 +11,17 @@ export class TvSignalrService extends SignalrService {
     super(baseUrl + 'hub/tv');
   }
 
-  private hubActiveQueue: BehaviorSubject<Array<ActiveQueue>> = new BehaviorSubject<ActiveQueue[]>([]);
-  private hubWaitingQueue: BehaviorSubject<Array<WaitingQueue>> = new BehaviorSubject<WaitingQueue[]>([]);
+  private activeQueueUpdate: Subject<void> = new Subject<void>();
+  private waitingQueueUpdate: Subject<void> = new Subject<void>();
 
-  public hubActiveQueue$ = this.hubActiveQueue.asObservable();
-  public hubWaitingQueue$ = this.hubWaitingQueue.asObservable();
+  public activeQueueUpdate$ = this.activeQueueUpdate.asObservable();
+  public waitingQueueUpdate$ = this.waitingQueueUpdate.asObservable();
 
   protected clientMethods: ClientMethod[] = [{
-    name: "DisplayActiveQueue",
-    method: (message: ActiveQueue[]) => this.hubActiveQueue.next(message)
+    name: "UpdateActiveQueue",
+    method: () => this.activeQueueUpdate.next()
   }, {
-    name: "DisplayWaitingQueue",
-    method: (message: WaitingQueue[]) => this.hubWaitingQueue.next(message)
+    name: "UpdateWaitingQueue",
+    method: () => this.waitingQueueUpdate.next()
   }];
 }

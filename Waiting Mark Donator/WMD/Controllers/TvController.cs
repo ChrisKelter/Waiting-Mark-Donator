@@ -36,8 +36,7 @@ public class TvController : ControllerBase
     public async Task Trigger()
     {
         await Console.Out.WriteLineAsync("Triggering new waiting and active queue");
-
-        await _hub.Clients.All.DisplayWaitingQueue(GetWaitingQueue());
-        await _hub.Clients.All.DisplayActiveQueue(GetActiveQueue());
+        await _hub.Clients.All.UpdateWaitingQueue();
+        await _hub.Clients.All.UpdateActiveQueue();
     }
 }
