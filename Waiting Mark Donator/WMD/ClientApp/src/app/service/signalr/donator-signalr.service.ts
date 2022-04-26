@@ -11,6 +11,7 @@ export class DonatorSignalrService extends SignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/donator');
+    this.initiateConnection();
   }
 
   private hubScanned: BehaviorSubject<string> = new BehaviorSubject<string>('');

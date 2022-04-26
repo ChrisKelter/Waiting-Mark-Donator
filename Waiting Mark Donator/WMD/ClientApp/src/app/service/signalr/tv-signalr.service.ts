@@ -9,6 +9,7 @@ export class TvSignalrService extends SignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/tv');
+    this.initiateConnection();
   }
 
   private activeQueueUpdate: Subject<void> = new Subject<void>();

@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {APP_INITIALIZER, NgModule} from '@angular/core';
+import {NgModule} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
@@ -18,9 +18,6 @@ import {WaitingmarkComponent} from './view/donator/waitingmark/waitingmark.compo
 import {ErrorConfirmDialogComponent} from './component/error-confirm-dialog/error-confirm-dialog.component';
 import {QRCodeModule} from "angularx-qrcode";
 import {ScanComponent} from './view/mobile/scan/scan.component';
-import {DonatorSignalrService} from "./service/signalr/donator-signalr.service";
-import {TvSignalrService} from "./service/signalr/tv-signalr.service";
-import {MobileSignalrService} from "./service/signalr/mobile-signalr.service";
 import {CancelComponent} from "./view/donator/cancel/cancel.component";
 
 @NgModule({
@@ -55,19 +52,7 @@ import {CancelComponent} from "./view/donator/cancel/cancel.component";
     MatDialogModule,
     QRCodeModule
   ],
-  providers: [
-    TvSignalrService,
-    {
-      provide: APP_INITIALIZER,
-      useFactory: (tvSignalrService: TvSignalrService, donatorSignalrService: DonatorSignalrService, mobileSignalrService: MobileSignalrService) => async () => {
-        await tvSignalrService.initiateConnection();
-        await donatorSignalrService.initiateConnection();
-        await mobileSignalrService.initiateConnection();
-      },
-      deps: [TvSignalrService, DonatorSignalrService, MobileSignalrService],
-      multi: true,
-    }
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule {
