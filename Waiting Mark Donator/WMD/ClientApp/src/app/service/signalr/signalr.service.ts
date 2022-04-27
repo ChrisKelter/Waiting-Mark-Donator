@@ -1,10 +1,13 @@
 import * as signalR from '@microsoft/signalr';
+import {Subject} from "rxjs";
 
 export type ClientMethod = { name: string; method: (...args: any[]) => void };
 
 export abstract class SignalrService {
-  private readonly hubUrl: string;
   protected abstract clientMethods: ClientMethod[];
+  private readonly hubUrl: string;
+  private _connectionId = new Subject<string>();
+  public readonly connectionId$ = this._connectionId.asObservable();
 
   private connection?: signalR.HubConnection;
 
@@ -12,7 +15,7 @@ export abstract class SignalrService {
     this.hubUrl = hubUrl;
   }
 
-  public initiateConnection(): Promise<void> {
+  protected initiateConnection(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.connection = new signalR.HubConnectionBuilder()
         .withUrl(this.hubUrl) // the SignalR server url
@@ -23,7 +26,9 @@ export abstract class SignalrService {
       this.connection
         .start()
         .then(() => {
-          console.info(`SignalR connection to ${this.hubUrl} success! connectionId: ${this.connection?.connectionId}`);
+          let id = this.connection?.connectionId;
+          console.info(`SignalR connection to ${this.hubUrl} success! connectionId: ${id}`);
+          this._connectionId.next(id!);
           resolve();
         })
         .catch((error) => {

@@ -2,8 +2,6 @@ import {Inject, Injectable} from '@angular/core';
 import {BehaviorSubject} from "rxjs";
 import {ClientMethod, SignalrService} from "./signalr.service";
 
-// TODO: refactor and combine common code of signal services into abstract signal service
-
 @Injectable({
   providedIn: 'root'
 })

@@ -4,6 +4,7 @@ import {HttpParams} from "@angular/common/http";
 import {StatusUpdate} from "../dto/statusUpdate";
 import {Observable} from "rxjs";
 import {MobileSignalrService} from "./signalr/mobile-signalr.service";
+import {map, mergeAll} from "rxjs/operators";
 
 @Injectable({
   providedIn: 'root'
@@ -27,4 +28,12 @@ export class MobileService extends AbstractApiService {
   public scanned(id: string) {
     return this.apiService.post(this.endpoint(`/scanned/${id}`), {});
   }
+
+  public joinGroup(id: string) {
+    return this.signalrService.connectionId$.pipe(
+      map((connectionId: string) => this.apiService.post(this.endpoint(`/join-group/${id}/${connectionId}`), {})),
+      mergeAll()
+    );
+  }
+
 }

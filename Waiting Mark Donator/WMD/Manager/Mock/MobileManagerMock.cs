@@ -7,12 +7,12 @@ namespace WMD.Manager.Mock;
 public class MobileManagerMock : IMobileManager
 {
     private readonly ICategoryManager _categoryManager;
-    private readonly IHubContext<DonatorHub, IDonatorHub> _hub;
+    private readonly IHubContext<DonatorHub, IDonatorHub> _donatorHub;
 
-    public MobileManagerMock(ICategoryManager categoryManager, IHubContext<DonatorHub, IDonatorHub> hub)
+    public MobileManagerMock(ICategoryManager categoryManager, IHubContext<DonatorHub, IDonatorHub> donatorHub)
     {
         _categoryManager = categoryManager;
-        _hub = hub;
+        _donatorHub = donatorHub;
     }
 
     public async Task<StatusUpdate> GetStatusUpdate(string id)
@@ -37,9 +37,8 @@ public class MobileManagerMock : IMobileManager
         return statusUpdate;
     }
 
-    public Task Scanned(string id)
+    public async Task Scanned(string markId)
     {
-        _hub.Clients.All.Scanned(id);
-        return Task.CompletedTask;
+        await _donatorHub.Clients.All.Scanned(markId);
     }
 }

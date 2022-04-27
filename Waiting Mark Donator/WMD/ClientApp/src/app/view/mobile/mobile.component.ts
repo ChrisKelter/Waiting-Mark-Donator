@@ -37,6 +37,10 @@ export class MobileComponent implements OnInit {
         this.error = "No id provided in route parameter or local storage";
         return;
       }
+      this.mobileService.joinGroup(this.id).subscribe(() => {
+      }, error => {
+        console.error(error);
+      });
       this.loadMark();
     });
 
@@ -46,19 +50,6 @@ export class MobileComponent implements OnInit {
         if (this.id === id) {
           this.loadMark();
         }
-      }
-    );
-  }
-
-  private loadMark() {
-    if (!this.id) return;
-    this.mobileService.load(this.id).subscribe(
-      (data: StatusUpdate) => {
-        this.statusUpdate = data;
-      },
-      (error: any) => {
-        console.error(error);
-        this.error = error.message;
       }
     );
   }
@@ -89,5 +80,18 @@ export class MobileComponent implements OnInit {
         );
       }
     });
+  }
+
+  private loadMark() {
+    if (!this.id) return;
+    this.mobileService.load(this.id).subscribe(
+      (data: StatusUpdate) => {
+        this.statusUpdate = data;
+      },
+      (error: any) => {
+        console.error(error);
+        this.error = error.message;
+      }
+    );
   }
 }
