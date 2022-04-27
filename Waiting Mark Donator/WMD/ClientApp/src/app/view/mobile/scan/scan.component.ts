@@ -16,7 +16,7 @@ export class ScanComponent implements OnInit {
   ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe(params => {
       if (params.id) {
-        this.mobileService.scanned(params.id).subscribe(data => {
+        this.mobileService.scanned(params.id).subscribe(() => {
           localStorage.setItem('id', params.id);
           this.router.navigate(['/mobile'], {queryParams: {id: params.id}, replaceUrl: true});
         }, error => {
@@ -25,6 +25,7 @@ export class ScanComponent implements OnInit {
         });
       } else {
         console.log("No id in param");
+        this.error = "No id parameter";
       }
     });
   }
