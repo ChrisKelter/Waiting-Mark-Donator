@@ -1,11 +1,11 @@
 import {Inject, Injectable} from '@angular/core';
-import {BehaviorSubject} from "rxjs";
+import {BehaviorSubject, Observable} from "rxjs";
 import {ClientMethod, SignalrService} from "./signalr.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class DonatorSignalrService extends SignalrService {
+export class DonatorSignalrService extends SignalrService implements IDonatorSignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/donator');
@@ -13,7 +13,7 @@ export class DonatorSignalrService extends SignalrService {
   }
 
   private hubScanned: BehaviorSubject<string> = new BehaviorSubject<string>('');
-  public hubScanned$ = this.hubScanned.asObservable();
+  public readonly hubScanned$ = this.hubScanned.asObservable();
 
   protected clientMethods: ClientMethod[] = [
     {
@@ -21,4 +21,8 @@ export class DonatorSignalrService extends SignalrService {
       method: (id: string) => this.hubScanned.next(id)
     }
   ];
+}
+
+export interface IDonatorSignalrService {
+  readonly hubScanned$: Observable<string>;
 }

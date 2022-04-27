@@ -1,11 +1,11 @@
 import {Inject, Injectable} from '@angular/core';
 import {ClientMethod, SignalrService} from "./signalr.service";
-import {BehaviorSubject} from "rxjs";
+import {BehaviorSubject, Observable} from "rxjs";
 
 @Injectable({
   providedIn: 'root'
 })
-export class MobileSignalrService extends SignalrService {
+export class MobileSignalrService extends SignalrService implements IMobileSignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + "hub/mobile");
@@ -13,7 +13,7 @@ export class MobileSignalrService extends SignalrService {
   }
 
   private waitingMarkUpdate: BehaviorSubject<string> = new BehaviorSubject<string>('');
-  public waitingMarkUpdate$ = this.waitingMarkUpdate.asObservable();
+  public readonly waitingMarkUpdate$ = this.waitingMarkUpdate.asObservable();
 
 
   protected clientMethods: ClientMethod[] = [
@@ -24,4 +24,8 @@ export class MobileSignalrService extends SignalrService {
       }
     },
   ];
+}
+
+export interface IMobileSignalrService {
+  readonly waitingMarkUpdate$: Observable<string>;
 }

@@ -1,11 +1,11 @@
 import {Inject, Injectable} from '@angular/core';
-import {Subject} from "rxjs";
+import {Observable, Subject} from "rxjs";
 import {ClientMethod, SignalrService} from "./signalr.service";
 
 @Injectable({
   providedIn: 'root'
 })
-export class TvSignalrService extends SignalrService {
+export class TvSignalrService extends SignalrService implements ITvSignalrService {
 
   constructor(@Inject('BASE_URL') baseUrl: string) {
     super(baseUrl + 'hub/tv');
@@ -15,8 +15,8 @@ export class TvSignalrService extends SignalrService {
   private activeQueueUpdate: Subject<void> = new Subject<void>();
   private waitingQueueUpdate: Subject<void> = new Subject<void>();
 
-  public activeQueueUpdate$ = this.activeQueueUpdate.asObservable();
-  public waitingQueueUpdate$ = this.waitingQueueUpdate.asObservable();
+  public readonly activeQueueUpdate$ = this.activeQueueUpdate.asObservable();
+  public readonly waitingQueueUpdate$ = this.waitingQueueUpdate.asObservable();
 
   protected clientMethods: ClientMethod[] = [{
     name: "UpdateActiveQueue",
@@ -25,4 +25,9 @@ export class TvSignalrService extends SignalrService {
     name: "UpdateWaitingQueue",
     method: () => this.waitingQueueUpdate.next()
   }];
+}
+
+export interface ITvSignalrService {
+  readonly activeQueueUpdate$: Observable<void>;
+  readonly waitingQueueUpdate$: Observable<void>;
 }
