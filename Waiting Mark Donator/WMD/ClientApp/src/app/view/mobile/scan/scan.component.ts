@@ -8,6 +8,7 @@ import {MobileService} from "../../../service/mobile.service";
   styleUrls: ['./scan.component.css']
 })
 export class ScanComponent implements OnInit {
+  error?: any = null;
 
   constructor(private activatedRoute: ActivatedRoute, private mobileService: MobileService, private router: Router) {
   }
@@ -20,6 +21,7 @@ export class ScanComponent implements OnInit {
           this.router.navigate(['/mobile'], {queryParams: {id: params.id}, replaceUrl: true});
         }, error => {
           console.log(error);
+          this.error = error?.error ?? error?.message ?? JSON.stringify(error);
         });
       } else {
         console.log("No id in param");

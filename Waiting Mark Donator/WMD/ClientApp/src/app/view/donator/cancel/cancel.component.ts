@@ -17,6 +17,7 @@ export class CancelComponent {
   faHome = faHome;
   showSuccess = false;
   showError = false;
+  loading: boolean = false;
   private homeTimeoutId?: any;
 
   constructor(private cancelService: CancelService, private router: Router) {
@@ -27,14 +28,17 @@ export class CancelComponent {
   doCancel(number: string) {
     this.showError = false;
     this.showSuccess = false;
+    this.loading = true;
     this.cancelService.cancel(number).subscribe(
       success => {
         this.showSuccess = true
         this.homeTimeoutId = setTimeout(() => this.navigateToHome(), 10 * 1000)
+        this.loading = false;
       },
       error => {
         this.showError = true;
         console.log(error);
+        this.loading = false;
       }
     );
   }

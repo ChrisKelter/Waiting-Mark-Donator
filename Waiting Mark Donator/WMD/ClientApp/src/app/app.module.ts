@@ -19,6 +19,7 @@ import {ErrorConfirmDialogComponent} from './component/error-confirm-dialog/erro
 import {QRCodeModule} from "angularx-qrcode";
 import {ScanComponent} from './view/mobile/scan/scan.component';
 import {CancelComponent} from "./view/donator/cancel/cancel.component";
+import {SpinnerComponent} from './component/spinner/spinner.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import {CancelComponent} from "./view/donator/cancel/cancel.component";
     TvComponent,
     ErrorConfirmDialogComponent,
     ScanComponent,
+    SpinnerComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
