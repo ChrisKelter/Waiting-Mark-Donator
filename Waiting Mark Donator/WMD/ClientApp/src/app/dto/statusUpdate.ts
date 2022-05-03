@@ -5,6 +5,7 @@ export class StatusUpdate {
   waitingTime?: number;
   roomNumber?: string;
   status?: string;
+  id?: string;
 
   get waitingTimeDate(): Date | undefined {
     console.info(this)

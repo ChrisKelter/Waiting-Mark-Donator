@@ -2,7 +2,6 @@ import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/
 import {WaitingQueue} from "../../dto/waitingQueue";
 import {ActiveQueue} from "../../dto/activeQueue";
 import {TvService} from "../../service/tv.service";
-import {RecursiveAstVisitor} from "@angular/compiler";
 
 @Component({
   selector: 'app-tv',
@@ -17,7 +16,7 @@ export class TvComponent implements OnInit, AfterViewInit {
   waitingQueue: WaitingQueue[] = []
   waitingQueueVisible: WaitingQueue[] = []
   activeQueue: ActiveQueue[] = []
-  activeQueueVisable: ActiveQueue[] = []
+  activeQueueVisible: ActiveQueue[] = []
 
   waitingQueuePosition: number = 0;
   activeQueuePosition: number = 0;
@@ -44,6 +43,8 @@ export class TvComponent implements OnInit, AfterViewInit {
     this.tvService.getWaitingQueue().subscribe(
       success => {
         this.waitingQueue = success;
+        this.waitingQueuePosition = 0;
+        this.iterateOverWaitingQueue();
       },
       error => {
         console.error(error)
@@ -53,6 +54,8 @@ export class TvComponent implements OnInit, AfterViewInit {
     this.tvService.getActiveQueue().subscribe(
       success => {
         this.activeQueue = success
+        this.activeQueuePosition = 0;
+        this.iterateOverActiveQueue();
       },
       error => {
         console.error(error)
@@ -71,7 +74,7 @@ export class TvComponent implements OnInit, AfterViewInit {
 
   private iterateOverActiveQueue(): void {
     const lastElementPosition = this.activeQueuePosition + this.maxQueueItems;
-    this.activeQueueVisable = this.activeQueue.slice(this.activeQueuePosition, lastElementPosition);
+    this.activeQueueVisible = this.activeQueue.slice(this.activeQueuePosition, lastElementPosition);
     this.activeQueuePosition = this.activeQueuePosition + this.maxQueueItems;
     if (this.activeQueuePosition >= this.activeQueue.length) {
       this.activeQueuePosition = 0;

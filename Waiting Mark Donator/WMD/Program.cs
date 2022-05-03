@@ -16,11 +16,13 @@ builder.Services.AddCors(options =>
 
 
 // Add services to the container.
+builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
+builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
+builder.Services.AddScoped<IDonatorManager, DonatorManagerMock>();
+builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 
 builder.Services.AddControllersWithViews();
-
-builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 
 // add signalr
 builder.Services.AddSignalR();
@@ -48,7 +50,9 @@ app.MapFallbackToFile("index.html");
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
-    endpoints.MapHub<TvHub>("/tvhub");
+    endpoints.MapHub<TvHub>("/hub/tv");
+    endpoints.MapHub<DonatorHub>("/hub/donator");
+    endpoints.MapHub<MobileHub>("/hub/mobile");
 });
 
 

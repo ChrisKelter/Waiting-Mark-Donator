@@ -1,0 +1,11 @@
+<div class="h-100 row align-items-center justify-content-center">
+  <app-spinner *ngIf="!error" class="w-50"></app-spinner>
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    <div class="display-3">Die Marke konnte leider nicht gefunden werden! Bitte versuchen Sie das Scannen erneut!</div>
+    <details class="pt-2">
+      <summary>Fehlermeldung</summary>
+      <code>{{error}}</code>
+    </details>
+  </div>
+</div>
+

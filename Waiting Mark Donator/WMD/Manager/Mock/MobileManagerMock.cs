@@ -1,59 +1,44 @@
+using Microsoft.AspNetCore.SignalR;
 using WMD.Dto;
+using WMD.Hubs;
 
 namespace WMD.Manager.Mock;
 
 public class MobileManagerMock : IMobileManager
 {
-    static Category[] categories =
-    {
-        new Category("Umzug",0),
-        new Category("Tarif- & Produktberatung",1),
-        new Category("Rechnungs-erläuterung",2),
-        new Category("Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan",3),
-        new Category("Stammdaten-änderung",4),
-        new Category("Hauseigentümer-wechsel",5),
-        new Category("Anmeldung Gewerbekunden",6)
-    };
+    private readonly ICategoryManager _categoryManager;
+    private readonly IHubContext<DonatorHub, IDonatorHub> _donatorHub;
 
-    public StatusUpdate GetStatusUpdate(string id)
+    public MobileManagerMock(ICategoryManager categoryManager, IHubContext<DonatorHub, IDonatorHub> donatorHub)
     {
+        _categoryManager = categoryManager;
+        _donatorHub = donatorHub;
+    }
+
+    public async Task<StatusUpdate> GetStatusUpdate(string id)
+    {
+        var waitTime = TimeSpan.FromSeconds(new Random().Next(60 * 3));
+
+        var categories = await _categoryManager.Load();
         var seed = id.GetHashCode();
-        Random r = new Random(seed);
+        var r = new Random(seed);
 
-        var waitTime = TimeSpan.FromSeconds(r.Next(60 * 3));
-        return new StatusUpdate(
+        var categoryId = int.TryParse(id.Split('_').FirstOrDefault(""), out var parsed)
+            ? parsed % categories.Count
+            : r.Next(categories.Count);
+        var statusUpdate = new StatusUpdate(
             r.Next(100, 1000).ToString(),
-            categories[r.Next(categories.Length)].name,
+            categories[categoryId].name,
             r.Next(100000, 1000000).ToString(),
             (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
             r.Next(10, 100).ToString(),
-            waitTime.Seconds > 30 ? "waiting" : "ready");
+            waitTime.Seconds > 10 ? "waiting" : "ready",
+            id);
+        return statusUpdate;
     }
 
-    public StatusUpdate GenerateStatusUpdateForCategoryId(long id){
-        var seed = id.GetHashCode();
-        Random r = new Random(seed);
-
-        var waitTime = TimeSpan.FromSeconds(r.Next(60 * 3));
-        return new StatusUpdate(
-            r.Next(100, 1000).ToString(),
-            categories[id].name,
-            r.Next(100000, 1000000).ToString(),
-            (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
-            r.Next(10, 100).ToString(),
-            waitTime.Seconds > 30 ? "waiting" : "ready");
-    }
-
-    public Category[] GetCategories()
+    public async Task Scanned(string markId)
     {
-        return categories;
-    }
-
-    public void Cancel(string cancelNumber)
-    {
-        if (int.Parse(cancelNumber) % 2 == 0)
-        {
-            throw new Exception("Cancel failed");
-        }
+        await _donatorHub.Clients.All.Scanned(markId);
     }
 }

@@ -8,6 +8,7 @@ import {
   ConfirmData,
   DeleteConfirmDialogComponent
 } from "../../component/confirm-dialog/delete-confirm-dialog.component";
+import {CancelService} from "../../service/cancel.service";
 
 @Component({
   selector: 'app-mobile',
@@ -20,7 +21,7 @@ export class MobileComponent implements OnInit {
   error?: string;
   private id?: string;
 
-  constructor(private mobileService: MobileService, private route: ActivatedRoute, private matDialog: MatDialog) {
+  constructor(private mobileService: MobileService, private cancelService: CancelService, private route: ActivatedRoute, private matDialog: MatDialog) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -30,22 +31,27 @@ export class MobileComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
-      this.id = params['id'];
+      this.id = params['id'] ?? localStorage.getItem('id');
 
       if (this.id == null) {
-        this.error = "No id provided in route parameter.";
+        this.error = "No id provided in route parameter or local storage";
         return;
       }
-      this.mobileService.load(this.id).subscribe(
-        (data: StatusUpdate) => {
-          this.statusUpdate = data;
-        },
-        (error: any) => {
-          console.error(error);
-          this.error = error.message;
-        }
-      );
+      this.mobileService.joinGroup(this.id).subscribe(() => {
+      }, error => {
+        console.error(error);
+      });
+      this.loadMark();
     });
+
+    this.mobileService.waitingMarkUpdate$.subscribe(
+      (id: string) => {
+        console.log("MobileComponent: Waiting mark update: " + id);
+        if (this.id === id) {
+          this.loadMark();
+        }
+      }
+    );
   }
 
   cancel() {
@@ -62,7 +68,7 @@ export class MobileComponent implements OnInit {
     const ref = this.matDialog.open(DeleteConfirmDialogComponent, dialogConfig);
     ref.afterClosed().subscribe(ok => {
       if (ok) {
-        this.mobileService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
           () => {
             if (this.statusUpdate) this.statusUpdate.status = "canceled";
             console.info("Canceled");
@@ -74,5 +80,18 @@ export class MobileComponent implements OnInit {
         );
       }
     });
+  }
+
+  private loadMark() {
+    if (!this.id) return;
+    this.mobileService.load(this.id).subscribe(
+      (data: StatusUpdate) => {
+        this.statusUpdate = data;
+      },
+      (error: any) => {
+        console.error(error);
+        this.error = error.message;
+      }
+    );
   }
 }

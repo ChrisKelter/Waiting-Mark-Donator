@@ -25,7 +25,7 @@ public class TvManagerMock : ITvManager
 
     public IList<ActiveQueue> GetActiveQueues()
     {
-        var n = _r.Next(100);
+        var n = _r.Next(10);
         return Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList();
     }
 

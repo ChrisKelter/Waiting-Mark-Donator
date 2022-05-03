@@ -14,7 +14,9 @@ declare const require: {
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting()
+  platformBrowserDynamicTesting([
+    {provide: 'BASE_URL', useValue: ''},
+  ])
 );
 // Then we find all the tests.
 const context = require.context('./', true, /\.spec\.ts$/);

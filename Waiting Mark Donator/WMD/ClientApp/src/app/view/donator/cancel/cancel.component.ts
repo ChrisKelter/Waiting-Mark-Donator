@@ -1,7 +1,7 @@
 import {Component, ElementRef, ViewChild} from '@angular/core';
-import {MobileService} from "../../../service/mobile.service";
 import {Router} from "@angular/router";
 import {faDeleteLeft, faHome} from "@fortawesome/free-solid-svg-icons";
+import {CancelService} from "../../../service/cancel.service";
 
 
 @Component({
@@ -17,9 +17,10 @@ export class CancelComponent {
   faHome = faHome;
   showSuccess = false;
   showError = false;
+  loading: boolean = false;
   private homeTimeoutId?: any;
 
-  constructor(private mobileService: MobileService, private router: Router) {
+  constructor(private cancelService: CancelService, private router: Router) {
 
   }
 
@@ -27,14 +28,17 @@ export class CancelComponent {
   doCancel(number: string) {
     this.showError = false;
     this.showSuccess = false;
-    this.mobileService.cancel(number).subscribe(
+    this.loading = true;
+    this.cancelService.cancel(number).subscribe(
       success => {
         this.showSuccess = true
         this.homeTimeoutId = setTimeout(() => this.navigateToHome(), 10 * 1000)
+        this.loading = false;
       },
       error => {
         this.showError = true;
         console.log(error);
+        this.loading = false;
       }
     );
   }

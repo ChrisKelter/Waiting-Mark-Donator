@@ -9,7 +9,6 @@ describe('ApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [{provide: 'BASE_URL', useValue: ''}]
     });
     service = TestBed.inject(ApiService);
   });

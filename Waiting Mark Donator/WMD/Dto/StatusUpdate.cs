@@ -6,5 +6,6 @@ public record StatusUpdate(
     string? CancelNumber = null,
     long? WaitingTime = null,
     string? RoomNumber = null,
-    string? Status = null
+    string? Status = null,
+    string? Id = null
 );

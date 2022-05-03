@@ -47,7 +47,9 @@
             [disabled]="cancelInput.value.length>=NUM_DIGITS">{{0}}</button>
 
     <button type="submit" class="btn btn-danger btn-digit"
-            [disabled]="cancelInput.value.length!==NUM_DIGITS">OK
+            [disabled]="cancelInput.value.length!==NUM_DIGITS">
+      <span class="spinner-border" role="status" aria-hidden="true" [hidden]="!loading"></span>
+      OK
     </button>
   </div>
 </form>
