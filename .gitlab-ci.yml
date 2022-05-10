@@ -80,12 +80,12 @@ publish:
   <<: *dotnet_configuration
   needs: ["node:test", "dotnet:test"]
   script:
-    - 'dotnet publish -c Production -o ./publish'
+    - 'dotnet publish -c Release -o ./publish'
   artifacts:
     paths:
         - "$DOTNET_PROJECT_PATH/.publish/"
 
-deploy_staging:
+staging:
   stage: deploy
   needs: ["publish"]
   dependencies: ["publish"]
