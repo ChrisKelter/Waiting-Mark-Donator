@@ -83,7 +83,7 @@ publish:
     - 'dotnet publish -c Release -o ./publish'
   artifacts:
     paths:
-        - "$DOTNET_PROJECT_PATH/.publish/"
+        - "$DOTNET_PROJECT_PATH/publish/"
 
 staging:
   stage: deploy
