@@ -88,13 +88,22 @@ deploy:
   stage: deploy
   needs: ["publish"]
   dependencies: ["publish"]
+
+  before_script:
+   - mkdir -p ~/.ssh
+   - echo "${DEPLOY_SSH_KEY}" > ~/.ssh/id_rsa
+   - chmod 700 ~/.ssh/id_rsa
+   - eval "$(ssh-agent -s)"
+   - ssh-add ~/.ssh/id_rsa
+   - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
   script:
     # stop dotnet server
-    - ssh wmd@waitingmark.tech -i $DEPLOY_SSH_KEY -f 'pkill WMD --signal 9'
+    - ssh wmd@waitingmark.tech -f 'pkill WMD --signal 9'
     # push files to server
-    - rsync -az -e "ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
+    - rsync -az -e "ssh -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
     # start dotnet server
-    - ssh wmd@waitingmark.tech -i .$DEPLOY_SSH_KEY -f 'sh -c "( (nohup ~/publish/WMD 2>&1 >output.txt </dev/null) & )"'
+    - ssh wmd@waitingmark.tech -f 'sh -c "( (nohup ~/publish/WMD 2>&1 >output.txt </dev/null) & )"'
 
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
