@@ -90,11 +90,11 @@ deploy:
   dependencies: ["publish"]
   script:
     # stop dotnet server
-    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -XS wmd quit"
+    - ssh wmd@waitingmark.tech -i $DEPLOY_SSH_KEY -f 'pkill WMD --signal 9'
     # push files to server
     - rsync -az -e "ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
     # start dotnet server
-    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -dmS wmd publish/WMD"
+    - ssh wmd@waitingmark.tech -i .$DEPLOY_SSH_KEY -f 'sh -c "( (nohup ~/publish/WMD 2>&1 >output.txt </dev/null) & )"'
 
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
