@@ -41,13 +41,13 @@ variables:
     - 'cd "$NODE_PROJECT_PATH"'
     - 'npm ci --cache .npm --prefer-offline'
 
-dotnet:build:
+.dotnet:build:
   <<: *dotnet_configuration
   stage: build
   script:
     - 'dotnet build --no-restore'
 
-dotnet:test:
+.dotnet:test:
   <<: *dotnet_configuration
   stage: test
   needs: [ "dotnet:build" ]
@@ -58,13 +58,13 @@ dotnet:test:
     reports:
       cobertura: "$DOTNET_PROJECT_PATH/Test/coverage.cobertura.xml"
 
-node:lint:
+.node:lint:
   <<: *node_configuration
   stage: build
   script:
     - 'npm run lint'
 
-node:test:
+.node:test:
   <<: *node_configuration
   stage: test
   needs: [ "node:lint" ]
@@ -78,7 +78,6 @@ node:test:
 publish:
   stage: publish
   <<: *dotnet_configuration
-  needs: ["node:test", "dotnet:test"]
   script:
     - 'dotnet publish -c Release -o ./publish'
   artifacts:
@@ -91,7 +90,7 @@ deploy:
   dependencies: ["publish"]
   script:
     # stop dotnet server
-    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -x wmd"
+    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -XS wmd quit"
     # push files to server
     - rsync -az -e "ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
     # start dotnet server
