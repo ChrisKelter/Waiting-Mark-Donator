@@ -90,7 +90,13 @@ staging:
   needs: ["publish"]
   dependencies: ["publish"]
   script:
+    # stop dotnet server
+    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -x wmd"
+    # push files to server
     - rsync -az -e "ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
+    # start dotnet server
+    - ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no wmd@waitingmark.tech -f "screen -dmS wmd publish/WMD"
+
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
     - when: manual
