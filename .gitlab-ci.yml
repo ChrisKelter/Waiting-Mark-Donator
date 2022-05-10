@@ -69,6 +69,29 @@ node:test:
     reports:
       cobertura: "$NODE_PROJECT_PATH/coverage.cobertura.xml"
 
+publish:
+  <<: *dotnet_configuration
+  stage: deploy
+  script:
+    - 'dotnet publish -c Production -o ./publish'
+  artifacts:
+    paths:
+        - "$DOTNET_PROJECT_PATH/.publish/"
+
+deploy_staging:
+  stage: deploy
+  needs: ["publish"]
+  dependencies: ["publish"]
+  script:
+    - rsync -az -e "ssh -i $DEPLOY_SSH_KEY -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+    - when: manual
+  environment:
+    name: staging
+    url: https://waitingmark.tech
+
+
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .docker:
   only:
