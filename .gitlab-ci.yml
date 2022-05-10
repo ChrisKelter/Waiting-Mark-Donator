@@ -85,7 +85,7 @@ publish:
     paths:
         - "$DOTNET_PROJECT_PATH/publish/"
 
-staging:
+deploy:
   stage: deploy
   needs: ["publish"]
   dependencies: ["publish"]
