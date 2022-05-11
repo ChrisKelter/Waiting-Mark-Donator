@@ -29,4 +29,7 @@ RUN apt-get update && \
     wget -q --continue -P /chromedriver "http://chromedriver.storage.googleapis.com/$CHROMEDRIVER_VERSION/chromedriver_linux64.zip" && \
     unzip /chromedriver/chromedriver* -d /usr/local/bin/
 
+ # install ssh and rsync for deployment
+ RUN apt-get update && apt-get install -y rsync ssh && rm -rf /var/lib/apt/lists/*
+ 
 ENV DOTNET_USE_POLLING_FILE_WATCHER=true
