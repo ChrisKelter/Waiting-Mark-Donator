@@ -1,3 +1,9 @@
+stages:
+  - build
+  - test
+  - publish
+  - deploy
+
 image: $CI_REGISTRY_IMAGE
 variables:
   GIT_DEPTH: 1
@@ -41,7 +47,7 @@ dotnet:build:
   script:
     - 'dotnet build --no-restore'
 
-dotnet:tests:
+dotnet:test:
   <<: *dotnet_configuration
   stage: test
   needs: [ "dotnet:build" ]
@@ -71,6 +77,44 @@ node:test:
   artifacts:
     reports:
       cobertura: "$NODE_PROJECT_PATH/coverage.cobertura.xml"
+
+publish:
+  stage: publish
+  <<: *dotnet_configuration
+  script:
+    - 'dotnet publish -c Release -o ./publish'
+  artifacts:
+    paths:
+        - "$DOTNET_PROJECT_PATH/publish/"
+
+deploy:
+  stage: deploy
+  needs: ["publish"]
+  dependencies: ["publish"]
+
+  before_script:
+   - mkdir -p ~/.ssh
+   - echo "${DEPLOY_SSH_KEY}" > ~/.ssh/id_rsa
+   - chmod 700 ~/.ssh/id_rsa
+   - eval "$(ssh-agent -s)"
+   - ssh-add ~/.ssh/id_rsa
+   - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
+  script:
+    # stop dotnet server
+    - ssh wmd@waitingmark.tech -f 'pkill WMD --signal 9'
+    # push files to server
+    - rsync -az -e "ssh -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
+    # start dotnet server
+    - ssh wmd@waitingmark.tech -f 'sh -c "( (nohup ~/publish/WMD 2>&1 >output.txt </dev/null) & )"'
+
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+    - when: manual
+  environment:
+    name: staging
+    url: https://waitingmark.tech
+
 
 # doesn't work in uibk gitlab because the firewall is blocking apt-get
 .docker:
