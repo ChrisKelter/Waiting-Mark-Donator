@@ -1,8 +1,8 @@
 stages:
   - build
   - test
-  - publish
-  - deploy
+# - publish
+# - deploy
 
 image: $CI_REGISTRY_IMAGE
 variables:
@@ -75,7 +75,8 @@ node:test:
     reports:
       cobertura: "$NODE_PROJECT_PATH/coverage.cobertura.xml"
 
-publish:
+# useless because we can't deploy anyway
+.publish:
   stage: publish
   <<: *dotnet_configuration
   script:
@@ -84,7 +85,8 @@ publish:
     paths:
         - "$DOTNET_PROJECT_PATH/publish/"
 
-deploy:
+# cant use because of firewall :(
+.deploy:
   stage: deploy
   needs: ["publish"]
   dependencies: ["publish"]
