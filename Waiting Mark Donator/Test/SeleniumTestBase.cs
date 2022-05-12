@@ -23,9 +23,9 @@ public abstract class SeleniumTestBase
         _scope = _factory.Services.CreateScope();
         _angularClient = new AngularClient();
         _angularClient.Start().Wait();
-        
+
         TestContext.Error.WriteLine(_factory.CreateClient().BaseAddress);
-        
+
         SetupWebDriver();
     }
 
@@ -50,7 +50,7 @@ public abstract class SeleniumTestBase
         // in CI we only need a headless browser and we have to specify the path of the selenium driver
         if (Environment.GetEnvironmentVariable("CI") == "true")
         {
-            const string driverPath = "/usr/lib/chromium/";
+            const string driverPath = "/usr/local/bin";
             const string driverExecutableFileName = "chromedriver";
             var service = ChromeDriverService.CreateDefaultService(driverPath, driverExecutableFileName);
 
@@ -58,6 +58,10 @@ public abstract class SeleniumTestBase
             chromeOptions.AddArgument("headless"); // no gui
             chromeOptions.AddArgument("no-sandbox"); // allow running as root
             chromeOptions.AddArgument("ignore-certificate-errors"); // don't have to install the dotnet test certificate
+
+            // prevent chrome from crashing
+            chromeOptions.AddArgument("single-process");
+            chromeOptions.AddArgument("disable-gpu");
 
             // longer timeout, because university gitlab sometimes takes a while to launch chrome and chromedriver
             Driver = new ChromeDriver(service, chromeOptions, TimeSpan.FromSeconds(30));

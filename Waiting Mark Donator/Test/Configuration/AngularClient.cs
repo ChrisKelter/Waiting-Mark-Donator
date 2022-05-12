@@ -11,7 +11,7 @@ namespace Test.Configuration;
 public class AngularClient : IDisposable
 {
     private Process? _process;
-    
+
     public Task Start()
     {
         StopAllNodeTasks();
@@ -20,7 +20,7 @@ public class AngularClient : IDisposable
         var completionSource = new TaskCompletionSource();
 
         var npmCommand = DetermineNpmCommand();
-        
+
         _process = Process.Start(new ProcessStartInfo(npmCommand)
         {
             Arguments = "start",
@@ -38,6 +38,8 @@ public class AngularClient : IDisposable
 
             _process.ErrorDataReceived += (_, eventArgs) =>
             {
+                TestContext.Error.WriteLine($"[AngularClient] {eventArgs.Data}");
+
                 if (eventArgs.Data?.Contains("ERR", StringComparison.InvariantCultureIgnoreCase) ?? false)
                 {
                     TestContext.Error.WriteLine($"[AngularClient] Starting failed: {eventArgs.Data}");
@@ -46,7 +48,7 @@ public class AngularClient : IDisposable
             };
             _process.OutputDataReceived += (_, eventArgs) =>
             {
-                // TestContext.Error.WriteLine($"[AngularClient] {eventArgs.Data}");
+                TestContext.Error.WriteLine($"[AngularClient] {eventArgs.Data}");
                 if (eventArgs.Data?.Contains("open your browser") ?? false)
                 {
                     TestContext.Error.WriteLine("[AngularClient] Running");
@@ -59,7 +61,7 @@ public class AngularClient : IDisposable
 
         return completionSource.Task;
     }
-        
+
     public void Dispose()
     {
         TestContext.Error.WriteLine("Disposing Angular client");
@@ -72,7 +74,8 @@ public class AngularClient : IDisposable
                 _process.Kill(true);
                 _process.Dispose();
             }
-        }catch{}
+        }
+        catch { }
     }
 
     ~AngularClient()
@@ -92,7 +95,7 @@ public class AngularClient : IDisposable
         if (environmentPath is not null)
         {
             var paths = environmentPath.Split(';');
-            var npmCommand =paths.Select(x => Path.Combine(x, "npm.cmd"))
+            var npmCommand = paths.Select(x => Path.Combine(x, "npm.cmd"))
                 .Where(File.Exists)
                 .FirstOrDefault();
 
@@ -101,7 +104,7 @@ public class AngularClient : IDisposable
 
         return "npm";
     }
-    
+
     public static void StopAllNodeTasks()
     {
         var nodeProcesses = Process.GetProcessesByName("node");
@@ -110,5 +113,4 @@ public class AngularClient : IDisposable
             nodeProcess.Kill(true);
         }
     }
-
 }

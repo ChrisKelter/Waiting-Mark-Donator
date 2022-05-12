@@ -17,10 +17,16 @@ RUN apt-get update && apt-get install -y \
 # update npm to version 8
 RUN npm i -g npm@next-8   
 
-# install chrome for karma tests
-RUN apt-get update && apt-get install -y fonts-liberation
-RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add -
-RUN sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list'
-RUN apt update && apt install -y google-chrome-stable
- 
+# install chrome and chromedriver for karma and selenium tests
+RUN apt-get update && \
+    apt-get install -y gnupg wget curl unzip fonts-liberation && \
+    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+    echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list && \
+    apt-get update -y && \
+    apt-get install -y google-chrome-stable && \
+    CHROME_VERSION=$(google-chrome --product-version | grep -o "[^\.]*\.[^\.]*\.[^\.]*") && \
+    CHROMEDRIVER_VERSION=$(curl -s "https://chromedriver.storage.googleapis.com/LATEST_RELEASE_$CHROME_VERSION") && \
+    wget -q --continue -P /chromedriver "http://chromedriver.storage.googleapis.com/$CHROMEDRIVER_VERSION/chromedriver_linux64.zip" && \
+    unzip /chromedriver/chromedriver* -d /usr/local/bin/
+
 ENV DOTNET_USE_POLLING_FILE_WATCHER=true
