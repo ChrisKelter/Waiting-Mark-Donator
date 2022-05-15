@@ -8,7 +8,6 @@ import { ErrorConfirmDialogComponent } from 'src/app/component/error-confirm-dia
 import { StatusUpdate } from 'src/app/dto/statusUpdate';
 import { DonatorService } from "../../../service/donator.service";
 import { CancelService } from "../../../service/cancel.service";
-import { time } from 'console';
 
 @Component({
   selector: 'app-waitingmark',
@@ -59,9 +58,10 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
         (data: StatusUpdate) => {
           this.statusUpdate = data;
           console.info(this.qrData);
-          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 3 * 60 * 1000;
+          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 2 * 60 * 1000;
           this.timeouts.push(setTimeout(() => {
             this.navigateToHome();
+            this.dialogRef?.close();
           }, timeout));
           this.counter = timeout / 1000;
           this.doTimer(this.timeouts[this.timeouts.length-1]);
@@ -79,7 +79,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
       () => {
         if (this.statusUpdate) this.statusUpdate.status = "canceled";
         console.info("Canceled");
-        const timeout = 5 * 1000;
+        const timeout = 30 * 1000;
         this.timeouts.push(setTimeout(() => {
           this.navigateToHome();
         }, timeout));
@@ -139,7 +139,6 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   }
 
   async doTimer(timer : any) {
-    let dialogOpened = false;
     let dialogExtended = false;
 
     while (this.counter > 0) {
@@ -152,30 +151,35 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
           confirm: `Verstanden`
         };
     
-        const dialogConfig = new MatDialogConfig();
-        dialogConfig.data = data;
-        if (!dialogOpened && this.statusUpdate?.status === 'waiting'){
-          dialogOpened = true;
+        if (!this.dialogRef && this.statusUpdate?.status === 'waiting'){
+          const dialogConfig = new MatDialogConfig();
+          dialogConfig.data = data;
           this.dialogRef = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
           this.dialogRef.afterClosed().subscribe(ok => {
             if (ok) {
-              this.counter = 100;
               clearTimeout(timer);
               let timeout = 30 * 1000
               this.timeouts.push(setTimeout(() => {
                 this.navigateToHome();
               }, timeout));
               this.counter = timeout / 1000;
-              this.doTimer(this.timeouts[this.timeouts.length-1]);
               dialogExtended = true;
+              this.dialogRef = undefined;
+              this.doTimer(this.timeouts[this.timeouts.length-1]);
             }
           });
         }
+        if (dialogExtended) {
+          return;}
         if (this.dialogRef && this.dialogRef.componentInstance) {
           this.dialogRef.componentInstance.data = data;
+          if (this.counter == 0){
+            this.dialogRef.close();
+            this.navigateToHome();
+          }
         }
+
       }
-      if(dialogExtended) break;
     }
   }
 
