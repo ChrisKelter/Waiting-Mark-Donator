@@ -1,20 +1,20 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import {Component, Inject, OnInit} from '@angular/core';
-import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
-import {ActivatedRoute, Router} from '@angular/router';
-import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
-import {ConfirmData} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
-import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
-import {StatusUpdate} from 'src/app/dto/statusUpdate';
-import {DonatorService} from "../../../service/donator.service";
-import {CancelService} from "../../../service/cancel.service";
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { faCamera, faHome, faPrint, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { ConfirmData } from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
+import { ErrorConfirmDialogComponent } from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
+import { StatusUpdate } from 'src/app/dto/statusUpdate';
+import { DonatorService } from "../../../service/donator.service";
+import { CancelService } from "../../../service/cancel.service";
 
 @Component({
   selector: 'app-waitingmark',
   templateUrl: './waitingmark.component.html',
   styleUrls: ['./waitingmark.component.css']
 })
-export class WaitingmarkComponent implements OnInit {
+export class WaitingmarkComponent implements OnInit, OnDestroy {
 
   statusUpdate?: StatusUpdate;
   faTimes = faTimes;
@@ -75,9 +75,9 @@ export class WaitingmarkComponent implements OnInit {
       () => {
         if (this.statusUpdate) this.statusUpdate.status = "canceled";
         console.info("Canceled");
-        setTimeout(() => {
+        this.timeouts.push(setTimeout(() => {
           this.navigateToHome();
-        }, 5000);
+        }, 5 * 1000));
       },
       (error: any) => {
         console.error(error);
@@ -123,5 +123,9 @@ export class WaitingmarkComponent implements OnInit {
   navigateToHome() {
     this.timeouts.forEach(timeout => clearTimeout(timeout));
     this.router.navigate(['select']);
+  }
+
+  ngOnDestroy(): void {
+    this.timeouts.forEach(timer => clearTimeout(timer));
   }
 }
