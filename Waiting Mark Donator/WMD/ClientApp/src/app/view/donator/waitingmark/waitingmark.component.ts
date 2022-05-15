@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { faCamera, faHome, faPrint, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { ConfirmData } from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
@@ -8,6 +8,7 @@ import { ErrorConfirmDialogComponent } from 'src/app/component/error-confirm-dia
 import { StatusUpdate } from 'src/app/dto/statusUpdate';
 import { DonatorService } from "../../../service/donator.service";
 import { CancelService } from "../../../service/cancel.service";
+import { time } from 'console';
 
 @Component({
   selector: 'app-waitingmark',
@@ -24,6 +25,8 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   timeouts: any[] = [];
   faHome = faHome;
   private id?: number;
+  private counter = 10;
+  private dialogRef: MatDialogRef<ErrorConfirmDialogComponent> | undefined
 
   constructor(private donatorService: DonatorService, private cancelService: CancelService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router, @Inject('BASE_URL') private baseUrl: string) {
   }
@@ -60,7 +63,8 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
           this.timeouts.push(setTimeout(() => {
             this.navigateToHome();
           }, timeout));
-
+          this.counter = timeout / 1000;
+          this.doTimer(this.timeouts[this.timeouts.length-1]);
         },
         (error: any) => {
           console.error(error);
@@ -75,9 +79,12 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
       () => {
         if (this.statusUpdate) this.statusUpdate.status = "canceled";
         console.info("Canceled");
+        const timeout = 5 * 1000;
         this.timeouts.push(setTimeout(() => {
           this.navigateToHome();
-        }, 5 * 1000));
+        }, timeout));
+        this.counter = timeout / 1000;
+        this.doTimer(this.timeouts[this.timeouts.length-1]);
       },
       (error: any) => {
         console.error(error);
@@ -87,6 +94,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   }
 
   pictureTaken() {
+    if (this.statusUpdate) this.statusUpdate.status = "exited";
     this.navigateToHome();
   }
 
@@ -121,8 +129,54 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   }
 
   navigateToHome() {
-    this.timeouts.forEach(timeout => clearTimeout(timeout));
     this.router.navigate(['select']);
+  }
+
+  delay(delay: number) {
+    return new Promise(r => {
+      setTimeout(r, delay);
+    })
+  }
+
+  async doTimer(timer : any) {
+    let dialogOpened = false;
+    let dialogExtended = false;
+
+    while (this.counter > 0) {
+      await this.delay(1000);
+      this.counter = this.counter - 1;
+      if (this.counter < 10) {
+        let data: ConfirmData = {
+          title: 'Inaktivität',
+          text: `In ` + this.counter + ' Sekunden schließt sich diese Seite automatisch, wenn Sie mehr Zeit brauchen, dann klicken Sie auf "Verstanden"',
+          confirm: `Verstanden`
+        };
+    
+        const dialogConfig = new MatDialogConfig();
+        dialogConfig.data = data;
+        if (!dialogOpened && this.statusUpdate?.status === 'waiting'){
+          dialogOpened = true;
+          this.dialogRef = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
+          this.dialogRef.afterClosed().subscribe(ok => {
+            if (ok) {
+              this.counter = 100;
+              clearTimeout(timer);
+              let timeout = 30 * 1000
+              this.timeouts.push(setTimeout(() => {
+                this.navigateToHome();
+              }, timeout));
+              this.counter = timeout / 1000;
+              this.doTimer(this.timeouts[this.timeouts.length-1]);
+              dialogExtended = true;
+            }
+          });
+        }
+        if (this.dialogRef && this.dialogRef.componentInstance) {
+          this.dialogRef.componentInstance.data = data;
+        }
+      }
+      if(dialogExtended) break;
+    }
   }
 
   ngOnDestroy(): void {
