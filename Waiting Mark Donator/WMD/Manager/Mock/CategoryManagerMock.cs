@@ -8,10 +8,10 @@ public class CategoryManagerMock : ICategoryManager
     {
         new(0, "Umzug"),
         new(1, "Tarif- & Produktberatung"),
-        new(2, "Rechnungs-erläuterung"),
+        new(2, "Rechnungserläuterung"),
         new(3, "Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan"),
-        new(4, "Stammdaten-änderung"),
-        new(5, "Hauseigentümer-wechsel"),
+        new(4, "Stammdatenänderung"),
+        new(5, "Hauseigentümerwechsel"),
         new(6, "Anmeldung Gewerbekunden")
     };
 
