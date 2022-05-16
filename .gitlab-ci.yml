@@ -46,6 +46,7 @@ dotnet:tests:
   stage: test
   needs: [ "dotnet:build" ]
   script:
+    - 'dotnet dev-certs https --trust'
     - 'dotnet test --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura'
   coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
   artifacts:

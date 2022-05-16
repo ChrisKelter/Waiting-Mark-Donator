@@ -20,7 +20,7 @@
 
   <ng-container *ngIf="statusUpdate">
     <ng-container *ngIf="statusUpdate.status === 'canceled'">
-      <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
+      <div class="text-center display-2 waitingmark_title" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
 
       <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
@@ -36,7 +36,7 @@
 
     <ng-container *ngIf="statusUpdate.status === 'waiting'">
       <div class="row justify-content-center">
-        <div class="col-11 display-5 p-2"><b>{{statusUpdate.waitingCategory}}</b>
+        <div class="col-11 display-5 p-2"><b class="waitingmark_title">{{statusUpdate.waitingCategory}}</b>
           <p></p>
           <div class="display-6 p-2">QR-Code scannen, Marke fotografieren oder Wartemarke hier ausdrucken</div>
         </div>
@@ -84,7 +84,7 @@
     </ng-container>
 
     <ng-container *ngIf="statusUpdate.status === 'ready'">
-      <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+      <div class="text-center display-2 waitingmark_title">{{statusUpdate.waitingCategory}}</div>
       <div class="alert alert-success" role="alert">
         <div class="text-center display-3">Sie sind schon an der Reihe! Gehen Sie direkt zu</div>
         <div class="text-center display-1">Raum: {{statusUpdate.roomNumber}}</div>
