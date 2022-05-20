@@ -20,6 +20,7 @@ import {QRCodeModule} from "angularx-qrcode";
 import {ScanComponent} from './view/mobile/scan/scan.component';
 import {CancelComponent} from "./view/donator/cancel/cancel.component";
 import {SpinnerComponent} from './component/spinner/spinner.component';
+import {LanguageSwitcherComponent} from './component/language-switcher/language-switcher.component';
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import {SpinnerComponent} from './component/spinner/spinner.component';
     ErrorConfirmDialogComponent,
     ScanComponent,
     SpinnerComponent,
+    LanguageSwitcherComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
