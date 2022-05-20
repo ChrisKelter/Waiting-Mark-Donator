@@ -1,7 +1,7 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
 import {FormsModule} from '@angular/forms';
-import {HttpClientModule} from '@angular/common/http';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
 
 import {AppComponent} from './app.component';
@@ -21,6 +21,9 @@ import {ScanComponent} from './view/mobile/scan/scan.component';
 import {CancelComponent} from "./view/donator/cancel/cancel.component";
 import {SpinnerComponent} from './component/spinner/spinner.component';
 import {LanguageSwitcherComponent} from './component/language-switcher/language-switcher.component';
+import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
+import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+
 
 @NgModule({
   declarations: [
@@ -51,6 +54,15 @@ import {LanguageSwitcherComponent} from './component/language-switcher/language-
       {path: 'scan', component: ScanComponent},
       {path: '**', component: NotFoundComponent}
     ]),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory(http: HttpClient) {
+          return new TranslateHttpLoader(http);
+        },
+        deps: [HttpClient]
+      }
+    }),
     BrowserAnimationsModule,
     FontAwesomeModule,
     MatDialogModule,
