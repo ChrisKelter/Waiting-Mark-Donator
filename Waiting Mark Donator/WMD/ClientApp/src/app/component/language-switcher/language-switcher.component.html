@@ -1,3 +1,4 @@
-<button *ngFor="let lang of languages" class="btn btn-outline-info lang-button" (click)="changeLanguage(lang.code)">
+<button *ngFor="let lang of languages" class="btn btn-outline-success lang-button" (click)="changeLanguage(lang.code)"
+        [class.btn-success]="lang.code === currentLang">
   {{lang.flag}}
 </button>

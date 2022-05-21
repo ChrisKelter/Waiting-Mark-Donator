@@ -19,6 +19,10 @@ export class LanguageSwitcherComponent {
     flag: '🇩🇪'
   }];
 
+  get currentLang(): string {
+    return this.translate.currentLang;
+  };
+
   changeLanguage(language: string) {
     this.translate.use(language);
   }

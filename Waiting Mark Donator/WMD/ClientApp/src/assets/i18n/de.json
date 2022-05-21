@@ -1,7 +1,7 @@
 {
   "Your_request": "Ihr Anliegen",
   "Cancel": "Stornieren",
-  "cancel_description": "Geben Sie bitte ihre Stornierungsnummer ein und bestätigen Sie die Eingabe",
+  "cancel_description": "Geben Sie bitte ihre Stornierungsnummer ein",
   "cancel_confirm": "Sind Sie sicher, dass Sie ihre Wartemarke NR {{number}} für '{{category}}' stornieren möchten?",
   "cancel_success": "Ihre Wartemarke wurde erfolgreich storniert",
   "invalid_number!": "Falsche Nummer!",

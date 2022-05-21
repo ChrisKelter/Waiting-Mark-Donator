@@ -1,5 +1,4 @@
 <main>
-
   <div *ngIf="!statusUpdate && !error" class="d-flex align-items-center justify-content-center vh-100">
     <div style="width: max(50vw,50vh);">
       <app-spinner></app-spinner>
@@ -28,7 +27,6 @@
       <div class="alert alert-warning" role="alert">
         <div class="display-3">{{'cancel_success'|translate}}</div>
       </div>
-      <div class="spacer"></div>
       <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
         <fa-icon [icon]="faHome"></fa-icon>
         {{'back_to_home'|translate}}
