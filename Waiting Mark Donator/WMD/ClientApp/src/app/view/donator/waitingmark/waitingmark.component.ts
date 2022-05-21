@@ -1,13 +1,14 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { faCamera, faHome, faPrint, faTimes } from '@fortawesome/free-solid-svg-icons';
-import { ConfirmData } from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
-import { ErrorConfirmDialogComponent } from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
-import { StatusUpdate } from 'src/app/dto/statusUpdate';
-import { DonatorService } from "../../../service/donator.service";
-import { CancelService } from "../../../service/cancel.service";
+import {Component, Inject, OnDestroy, OnInit} from '@angular/core';
+import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
+import {ActivatedRoute, Router} from '@angular/router';
+import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
+import {ConfirmData} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
+import {ErrorConfirmDialogComponent} from 'src/app/component/error-confirm-dialog/error-confirm-dialog.component';
+import {StatusUpdate} from 'src/app/dto/statusUpdate';
+import {DonatorService} from "../../../service/donator.service";
+import {CancelService} from "../../../service/cancel.service";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-waitingmark',
@@ -27,7 +28,14 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   private counter = 10;
   private dialogRef: MatDialogRef<ErrorConfirmDialogComponent> | undefined
 
-  constructor(private donatorService: DonatorService, private cancelService: CancelService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router, @Inject('BASE_URL') private baseUrl: string) {
+  constructor(
+    private donatorService: DonatorService,
+    private cancelService: CancelService,
+    private route: ActivatedRoute,
+    private matDialog: MatDialog,
+    private router: Router,
+    private translate: TranslateService,
+    @Inject('BASE_URL') private baseUrl: string) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -64,7 +72,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
             this.dialogRef?.close();
           }, timeout));
           this.counter = timeout / 1000;
-          this.doTimer(this.timeouts[this.timeouts.length-1]);
+          this.doTimer(this.timeouts[this.timeouts.length - 1]);
         },
         (error: any) => {
           console.error(error);
@@ -84,7 +92,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
           this.navigateToHome();
         }, timeout));
         this.counter = timeout / 1000;
-        this.doTimer(this.timeouts[this.timeouts.length-1]);
+        this.doTimer(this.timeouts[this.timeouts.length - 1]);
       },
       (error: any) => {
         console.error(error);
@@ -102,9 +110,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     // TODO: call printer and wait for print to finish
 
     const data: ConfirmData = {
-      title: 'Fehler',
-      text: `Der Drucker hat kein Papier mehr. Das Servicepersonal wurde bereits kontaktiert`,
-      confirm: `Verstanden`
+      text: "printer_paper_error",
     };
 
     const dialogConfig = new MatDialogConfig();
@@ -138,7 +144,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     })
   }
 
-  async doTimer(timer : any) {
+  async doTimer(timer: any) {
     let dialogExtended = false;
 
     while (this.counter > 0) {
@@ -150,8 +156,8 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
           text: `In ` + this.counter + ' Sekunden schließt sich diese Seite automatisch, wenn Sie mehr Zeit brauchen, dann klicken Sie auf "Verstanden"',
           confirm: `Verstanden`
         };
-    
-        if (!this.dialogRef && this.statusUpdate?.status === 'waiting'){
+
+        if (!this.dialogRef && this.statusUpdate?.status === 'waiting') {
           const dialogConfig = new MatDialogConfig();
           dialogConfig.data = data;
           this.dialogRef = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
@@ -165,15 +171,16 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
               this.counter = timeout / 1000;
               dialogExtended = true;
               this.dialogRef = undefined;
-              this.doTimer(this.timeouts[this.timeouts.length-1]);
+              this.doTimer(this.timeouts[this.timeouts.length - 1]);
             }
           });
         }
         if (dialogExtended) {
-          return;}
+          return;
+        }
         if (this.dialogRef && this.dialogRef.componentInstance) {
           this.dialogRef.componentInstance.data = data;
-          if (this.counter == 0){
+          if (this.counter == 0) {
             this.dialogRef.close();
             this.navigateToHome();
           }

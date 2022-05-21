@@ -1,9 +1,9 @@
-<h1 mat-dialog-title>{{data.title}}</h1>
-<mat-dialog-content>{{data.text}}</mat-dialog-content>
+<h1 mat-dialog-title *ngIf="data.title">{{data.title|translate}}</h1>
+<mat-dialog-content>{{data.text|translate}}</mat-dialog-content>
 <mat-dialog-actions class="justify-content-end">
   <button [mat-dialog-close]="false" class="btn btn-secondary m-2"
-          id="deny-button">{{data.deny ? data.deny : 'Abbrechen'}}</button>
+          id="deny-button">{{(data.deny ? data.deny : 'Abort')|translate}}</button>
   <button [mat-dialog-close]="true" class="btn btn-danger " id="confirm-button">
     <fa-icon [icon]="faTrash"></fa-icon>
-    {{data.confirm ? data.confirm : 'Löschen'}}</button>
+    {{(data.confirm ? data.confirm : 'Delete')|translate}}</button>
 </mat-dialog-actions>

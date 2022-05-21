@@ -8,11 +8,11 @@
 </div>
 <div class="d-flex flex-row" id="content" #content>
   <div class="w-50 p-2">
-    <h1 #waiting_header>Warteschlange</h1>
+    <h1 #waiting_header>{{'queue'|translate}}</h1>
     <ul class="list-group">
       <li #waiting_item class="list-group-item d-flex justify-content-between align-items-center list-group-item-dark">
         <h1><span class="badge bg-primary">#</span></h1>
-        <h3>Wartezeit</h3>
+        <h3>{{'waiting_time'|translate}}</h3>
       </li>
       <li *ngFor="let wait of waitingQueueVisible" class="list-group-item d-flex justify-content-between align-items-center">
         <h1><span class="badge bg-primary">{{wait.waitingNumber}}</span></h1>
@@ -21,11 +21,11 @@
     </ul>
   </div>
   <div class="w-50 p-2">
-    <h1 #active_header>Bereit</h1>
+    <h1 #active_header>{{'ready'|translate}}</h1>
     <ul class="list-group">
       <li #active_item class="list-group-item d-flex justify-content-between align-items-center list-group-item-dark">
         <h1><span class="badge bg-success">#</span></h1>
-        <h3>Schlange</h3>
+        <h3>{{'room'|translate}}</h3>
       </li>
       <li *ngFor="let active of activeQueueVisible"
           class="list-group-item d-flex justify-content-between align-items-center">

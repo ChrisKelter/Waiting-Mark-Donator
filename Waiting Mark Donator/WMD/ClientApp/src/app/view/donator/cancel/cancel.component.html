@@ -1,5 +1,5 @@
 <div class="row justify-content-center">
-  <div class="col-7 display-3 p-2">Stornieren</div>
+  <div class="col-7 display-3 p-2">{{'Cancel'|translate}}</div>
   <div class="col-4">
     <app-logo class="p-2 align-self-end"></app-logo>
   </div>
@@ -8,7 +8,7 @@
   </div>
 </div>
 
-<p class="display-6">Geben Sie bitte ihre Abbruchnummer ein und bestätigen Sie die Eingabe</p>
+<p class="display-6">{{'cancel_description'|translate}}</p>
 <form id="cancelForm" (ngSubmit)="doCancel(cancelInput.value)" style="margin: 1rem 8rem;">
   <div class="row">
     <div class="col-4 spacer"></div>
@@ -19,16 +19,16 @@
            placeholder="123456789">
     <div *ngIf="!showError" class="col-3 spacer"></div>
     <div *ngIf="showError" class="col-3 alert alert-danger" role="alert" style="font-size: 1.1rem; margin-left: 1rem">
-      Falsche Nummer!
+      {{'invalid_number!'|translate}}
     </div>
   </div>
   <ng-container *ngIf="showSuccess">
     <div class="alert alert-success" role="alert">
-      <div class="display-6">Wartemarke wurde erfolgreich storniert</div>
+      <div class="display-6">{{'cancel_success'|translate}}</div>
     </div>
     <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
       <fa-icon [icon]="faHome"></fa-icon>
-      Zurück zur Startseite
+      {{'back_to_home'|translate}}
     </button>
   </ng-container>
 
@@ -41,7 +41,7 @@
     <button type="button" class="btn btn-primary btn-digit" (click)="deleteDigit()"
             [disabled]="cancelInput.value.length<1">
       <fa-icon [icon]="faDeleteLeft"></fa-icon>
-      Delete
+      {{'delete'|translate}}
     </button>
     <button type="button" class="btn btn-primary btn-digit" (click)="enterDigit(0)"
             [disabled]="cancelInput.value.length>=NUM_DIGITS">{{0}}</button>
@@ -49,7 +49,7 @@
     <button type="submit" class="btn btn-danger btn-digit"
             [disabled]="cancelInput.value.length!==NUM_DIGITS">
       <span class="spinner-border" role="status" aria-hidden="true" [hidden]="!loading"></span>
-      OK
+      {{"OK"|translate}}
     </button>
   </div>
 </form>

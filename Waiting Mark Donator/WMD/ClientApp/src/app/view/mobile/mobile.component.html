@@ -7,9 +7,9 @@
 
   <ng-container *ngIf="error">
     <div class="alert alert-danger" role="alert">
-      <div class="display-3">Wartemarke konnte nicht gefunden werden!</div>
+      <div class="display-3">{{'mark_not_found'|translate}}</div>
       <details class="pt-2">
-        <summary>Fehlermeldung</summary>
+        <summary>{{'error_message'|translate}}</summary>
         <code>{{error}}</code>
       </details>
     </div>
@@ -23,7 +23,7 @@
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
     <div class="alert alert-warning" role="alert">
-      <div class="display-3">Wartemarke wurde erfolgreich storniert</div>
+      <div class="display-3">{{'cancel_success'|translate}}</div>
     </div>
     <div class="spacer"></div>
   </ng-container>
@@ -33,16 +33,16 @@
 
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
-    <div class="text-center display-3"><span>Ungefähre Wartezeit bis </span>
+    <div class="text-center display-3"><span>{{'estimated_time_until'|translate}}</span>
       <wbr>
-      <span>{{waitingTimeDate | date :'H:mm'}} Uhr</span></div>
+      <span>{{waitingTimeDate | date :'H:mm'}}</span></div>
     <div>
-      <div class="text-center display-5 mb-2" style="white-space: nowrap">Abbruchnummer:
+      <div class="text-center display-5 mb-2" style="white-space: nowrap">{{'cancel_number'|translate}}
         <wbr>
         {{statusUpdate.cancelNumber}}</div>
       <button (click)="cancel()" class="btn btn-danger w-100" id="cancelButton" type="button">
         <fa-icon [icon]="faTrash"></fa-icon>
-        Stornieren
+        {{'Cancel'|translate}}
       </button>
     </div>
   </ng-container>
@@ -50,8 +50,8 @@
   <ng-container *ngIf="statusUpdate && statusUpdate.status === 'ready'">
     <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
     <div class="alert alert-success" role="alert">
-      <div class="text-center display-3">Sie sind an der Reihe</div>
-      <div class="text-center display-1">Raum: {{statusUpdate.roomNumber}}</div>
+      <div class="text-center display-3">{{'your_turn'|translate}}</div>
+      <div class="text-center display-1">{{'room'|translate}} {{statusUpdate.roomNumber}}</div>
       <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
     </div>
     <div></div>
