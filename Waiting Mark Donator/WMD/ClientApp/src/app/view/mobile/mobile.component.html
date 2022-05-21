@@ -18,7 +18,8 @@
 
 
   <ng-container *ngIf="statusUpdate && statusUpdate.status === 'canceled'">
-    <div class="text-center display-2" style="word-wrap: anywhere">{{statusUpdate.waitingCategory}}</div>
+    <div class="text-center display-2"
+         style="word-wrap: anywhere">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
 
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
@@ -29,7 +30,7 @@
   </ng-container>
 
   <ng-container *ngIf="statusUpdate && statusUpdate.status === 'waiting'">
-    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+    <div class="text-center display-2">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
 
     <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
 
@@ -48,7 +49,7 @@
   </ng-container>
 
   <ng-container *ngIf="statusUpdate && statusUpdate.status === 'ready'">
-    <div class="text-center display-2">{{statusUpdate.waitingCategory}}</div>
+    <div class="text-center display-2">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
     <div class="alert alert-success" role="alert">
       <div class="text-center display-3">{{'your_turn'|translate}}</div>
       <div class="text-center display-1">{{'room'|translate}} {{statusUpdate.roomNumber}}</div>

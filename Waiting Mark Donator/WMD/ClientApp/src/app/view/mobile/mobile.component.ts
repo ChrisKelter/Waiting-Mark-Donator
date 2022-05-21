@@ -26,7 +26,7 @@ export class MobileComponent implements OnInit {
               private cancelService: CancelService,
               private route: ActivatedRoute,
               private matDialog: MatDialog,
-              private translate: TranslateService) {
+              public translate: TranslateService) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -64,7 +64,7 @@ export class MobileComponent implements OnInit {
       title: 'Cancel',
       text: this.translate.instant("cancel_confirm", {
         number: this.statusUpdate?.waitingNumber,
-        category: this.statusUpdate?.waitingCategory
+        category: this.statusUpdate?.waitingCategory?.localized(this.translate)
       }),
       deny: `no`,
       confirm: `Cancel`

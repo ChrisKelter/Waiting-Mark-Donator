@@ -34,7 +34,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private matDialog: MatDialog,
     private router: Router,
-    private translate: TranslateService,
+    public translate: TranslateService,
     @Inject('BASE_URL') private baseUrl: string) {
   }
 

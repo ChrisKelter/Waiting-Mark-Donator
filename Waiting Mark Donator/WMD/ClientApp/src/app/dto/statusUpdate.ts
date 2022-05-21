@@ -1,11 +1,19 @@
+import {Translatable} from "./Translatable";
+
 export class StatusUpdate {
   waitingNumber?: string;
-  waitingCategory?: string;
+  waitingCategory?: Translatable;
   cancelNumber?: string;
   waitingTime?: number;
   roomNumber?: string;
   status?: string;
   id?: string;
+
+  constructor(statusUpdateJson: any) {
+    console.log("StatusUpdate constructor", statusUpdateJson);
+    Object.assign(this, statusUpdateJson);
+    this.waitingCategory = new Translatable(statusUpdateJson.waitingCategory);
+  }
 
   get waitingTimeDate(): Date | undefined {
     console.info(this)

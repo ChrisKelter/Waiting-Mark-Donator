@@ -13,5 +13,6 @@ export class AppComponent {
     // Register translation languages
     translate.addLangs(['de', 'en']);
     translate.setDefaultLang('de');
+    translate.use(translate.getBrowserLang()!);
   }
 }

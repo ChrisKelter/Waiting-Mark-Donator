@@ -9,7 +9,7 @@
     </div>
     <button (click)="navigateToCategory(category.id!)" *ngFor="let category of categories"
             type="button" class="btn btn-success big-button hyphens">
-      {{category?.name}}
+      {{category?.name?.localized(translate)}}
     </button>
     <!--  Cancel button always on right side  -->
     <div *ngIf="(categories?.length||0)%2===0" class="spacer big-button"></div>
