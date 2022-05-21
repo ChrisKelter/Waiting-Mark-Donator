@@ -1,3 +1,4 @@
+using WMD.Filter;
 using WMD.Hubs;
 using WMD.Manager;
 using WMD.Manager.Mock;
@@ -22,7 +23,10 @@ builder.Services.AddScoped<IDonatorManager, DonatorManagerMock>();
 builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<LoggingFilter>();
+});
 
 // add signalr
 builder.Services.AddSignalR();
