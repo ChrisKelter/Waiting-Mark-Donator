@@ -4,6 +4,7 @@ import {CancelComponent} from './cancel.component';
 import {ApiService} from "../../../service/api.service";
 import {MockApiService} from "../../../spec/mocks/mock-api.service";
 import {RouterTestingModule} from "@angular/router/testing";
+import {TranslateModule} from "@ngx-translate/core";
 
 describe('CancelComponent', () => {
   let component: CancelComponent;
@@ -11,8 +12,8 @@ describe('CancelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ CancelComponent ],
-      imports: [RouterTestingModule],
+      declarations: [CancelComponent],
+      imports: [RouterTestingModule, TranslateModule.forRoot()],
       providers: [
         {provide: ApiService, useClass: MockApiService},
       ]

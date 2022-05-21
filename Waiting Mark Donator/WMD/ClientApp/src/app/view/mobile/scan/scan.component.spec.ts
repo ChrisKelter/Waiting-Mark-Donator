@@ -4,6 +4,7 @@ import {ScanComponent} from './scan.component';
 import {RouterTestingModule} from "@angular/router/testing";
 import {ApiService} from "../../../service/api.service";
 import {MockApiService} from "../../../spec/mocks/mock-api.service";
+import {TranslateModule} from "@ngx-translate/core";
 
 describe('ScanComponent', () => {
   let component: ScanComponent;
@@ -12,7 +13,7 @@ describe('ScanComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ScanComponent],
-      imports: [RouterTestingModule],
+      imports: [RouterTestingModule, TranslateModule.forRoot()],
       providers: [
         {provide: ApiService, useClass: MockApiService},
       ]
