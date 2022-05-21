@@ -2,6 +2,7 @@
   "Your_request": "Ihr Anliegen",
   "Cancel": "Stornieren",
   "cancel_description": "Geben Sie bitte ihre Stornierungsnummer ein und bestätigen Sie die Eingabe",
+  "cancel_confirm": "Sind Sie sicher, dass Sie ihre Wartemarke NR {{number}} für '{{category}}' stornieren möchten?",
   "cancel_success": "Ihre Wartemarke wurde erfolgreich storniert",
   "invalid_number!": "Falsche Nummer!",
   "back_to_home": "Zurück zur Startseite",
@@ -26,5 +27,9 @@
   "waiting_time": "Wartezeit",
   "ready": "Bereit",
   "delete": "Löschen",
-  "printer_paper_error": "Der Drucker hat kein Papier mehr. Das Servicepersonal wurde bereits kontaktiert"
+  "printer_paper_error": "Der Drucker hat kein Papier mehr. Das Servicepersonal wurde bereits kontaktiert",
+  "inactivity": "Inaktivität",
+  "inactivity_warning": "In {{seconds}} Sekunden schließt sich diese Seite automatisch, wenn Sie mehr Zeit brauchen, dann klicken Sie auf 'Verlängern'",
+  "extend": "Verlängern",
+  "no": "Nein"
 }

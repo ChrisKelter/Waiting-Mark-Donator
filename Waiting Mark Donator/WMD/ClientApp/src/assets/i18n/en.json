@@ -2,6 +2,7 @@
   "Your_request": "Your request",
   "Cancel": "Cancel",
   "cancel_description": "Please enter your cancel number",
+  "cancel_confirm": "Are you sure you want to cancel your Waiting Mark {{number}} for '{{category}}'?",
   "cancel_success": "Your waiting mark was cancelled successfully",
   "invalid_number!": "Invalid number!",
   "back_to_home": "Back to home",
@@ -26,5 +27,9 @@
   "waiting_time": "Waiting time",
   "ready": "Ready",
   "delete": "Delete",
-  "printer_paper_error": "The printer ran out of paper. The staff is already informed."
+  "printer_paper_error": "The printer ran out of paper. The staff is already informed.",
+  "inactivity": "Inactivity",
+  "inactivity_warning": "This page closes in {{seconds}} seconds. To extend your time click 'Extend'",
+  "extend": "Extend",
+  "no": "No"
 }

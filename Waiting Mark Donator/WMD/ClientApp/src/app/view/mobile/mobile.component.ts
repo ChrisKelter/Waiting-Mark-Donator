@@ -9,6 +9,7 @@ import {
   DeleteConfirmDialogComponent
 } from "../../component/confirm-dialog/delete-confirm-dialog.component";
 import {CancelService} from "../../service/cancel.service";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-mobile',
@@ -21,7 +22,11 @@ export class MobileComponent implements OnInit {
   error?: string;
   private id?: string;
 
-  constructor(private mobileService: MobileService, private cancelService: CancelService, private route: ActivatedRoute, private matDialog: MatDialog) {
+  constructor(private mobileService: MobileService,
+              private cancelService: CancelService,
+              private route: ActivatedRoute,
+              private matDialog: MatDialog,
+              private translate: TranslateService) {
   }
 
   get waitingTimeDate(): Date | undefined {
@@ -56,10 +61,13 @@ export class MobileComponent implements OnInit {
 
   cancel() {
     const data: ConfirmData = {
-      title: 'Wartemarke stornieren',
-      text: `Sind Sie sicher, dass Sie ihre Wartemarke NR ${this.statusUpdate?.waitingNumber} für '${this.statusUpdate?.waitingCategory}' stornieren möchten?`,
-      deny: `Nein`,
-      confirm: `Stornieren`
+      title: 'Cancel',
+      text: this.translate.instant("cancel_confirm", {
+        number: this.statusUpdate?.waitingNumber,
+        category: this.statusUpdate?.waitingCategory
+      }),
+      deny: `no`,
+      confirm: `Cancel`
     };
 
     const dialogConfig = new MatDialogConfig();

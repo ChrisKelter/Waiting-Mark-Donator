@@ -151,10 +151,11 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
       await this.delay(1000);
       this.counter = this.counter - 1;
       if (this.counter < 10) {
+
         let data: ConfirmData = {
-          title: 'Inaktivität',
-          text: `In ` + this.counter + ' Sekunden schließt sich diese Seite automatisch, wenn Sie mehr Zeit brauchen, dann klicken Sie auf "Verstanden"',
-          confirm: `Verstanden`
+          title: 'inactivity',
+          text: this.translate.instant('inactivity_warning', {seconds: this.counter}),
+          confirm: 'extend'
         };
 
         if (!this.dialogRef && this.statusUpdate?.status === 'waiting') {
