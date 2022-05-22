@@ -1,6 +1,7 @@
 from flask import Flask
 from flask import request, jsonify
-import Bonprinter
+from Bonprinter import Usb, Exceptions
+from Bonprinter.Usb import Exceptions
 
 app = Flask(__name__)
 @app.route('/')
