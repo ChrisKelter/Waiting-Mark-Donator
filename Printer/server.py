@@ -1,7 +1,16 @@
 from flask import Flask
 from flask import request, jsonify
-from Bonprinter import Usb, Exceptions
-from Bonprinter.Usb import Exceptions
+from flask import abort
+from enum import IntEnum
+# import Bonprinter functonlaity
+from Bonprinter.Usb import printMark
+from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
+
+class ErrorCode(IntEnum):
+    PAPER_EMPTY = 520
+    PRINTER_OFFLINE = 521
+    PRINTER_NOT_FOUND = 522
+
 
 app = Flask(__name__)
 @app.route('/')
@@ -9,9 +18,21 @@ def info_page():
     return 'The printer service is currently running...'
 @app.route('/print', methods=['POST'])
 def print():
-    data = request.form
-    category = data.get('category')
-    estimatedTime = data.get('estimatedTime')
-    waitingmark = data.get('waitingmark')
-    cancelationNr = data.get('cancelationNr')
+    content_type = request.headers.get('Content-Type')
+    if (content_type == 'application/json'):
+        data = request.get_json()
+        try:
+            printMark(category=data['category'], estimatedTime=data['estimatedTime'], waitingmark=data['waitingmark'], cancelationNr=data['cancelationNr'])
+            return "successfully printed", 200
+        except PaperEmptyError:
+            return "Printer has no paper!", int(ErrorCode.PAPER_EMPTY)
+        except PrinterOfflineError:
+            return "Printer is offline", int(ErrorCode.PRINTER_OFFLINE)
+        except PrinterNotFoundError:
+            return "printer not found or not plugged in", int(ErrorCode.PRINTER_NOT_FOUND)
+        except Exception:
+            return "Unexpcted error!", 500
+        
+    else:
+        return 'Content-Type not supported!', 406
 

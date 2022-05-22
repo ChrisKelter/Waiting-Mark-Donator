@@ -3,21 +3,18 @@ from .Exceptions import PaperEmptyError, PrinterNotFoundError, PrinterOfflineErr
 from escpos.exceptions import USBNotFoundError
 
 
-def printBon(category, estimatedTime, waitingmark, cancelationNr):
+def printMark(category, estimatedTime, waitingmark, cancelationNr):
     Printer = None
     try:
         Printer = printer.Usb(0x0416, 0x5011, 0)
         if not Printer.is_online():
-            raise PrinterOfflineError()
-            print("ERROR: printer is offline")
-            return
+            raise PrinterOfflineError
         
         if Printer.paper_status() == 1:
-            print("paper is getting empty")
+            print("Paper is enarly empty")
         
         if Printer.paper_status() == 0:
-            print("ERROR: paper is empty")
-            raise PaperEmptyError()
+            raise PaperEmptyError
         
 
         # START PRINTING:
@@ -44,11 +41,11 @@ def printBon(category, estimatedTime, waitingmark, cancelationNr):
     except USBNotFoundError:
         if(Printer != None):
             Printer.close()
-        print("ERROR: can not print")
         raise PrinterNotFoundError
 
     except (PaperEmptyError, PrinterOfflineError) as e:
         if(Printer != None):
             Printer.close()
-        print("ERROR: error during printing")
         raise # re raises the previous exception
+    except Exception:
+        raise
