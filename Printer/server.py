@@ -16,6 +16,7 @@ app = Flask(__name__)
 @app.route('/')
 def info_page():
     return 'The printer service is currently running...'
+    
 @app.route('/print', methods=['POST'])
 def print():
     content_type = request.headers.get('Content-Type')
@@ -36,3 +37,6 @@ def print():
     else:
         return 'Content-Type not supported!', 406
 
+
+if __name__=="__main__":
+    app.run()

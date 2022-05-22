@@ -1,3 +1,4 @@
 .idea
 .vscode
 /Printer/env/
+/Printer/Pipfile.lock
