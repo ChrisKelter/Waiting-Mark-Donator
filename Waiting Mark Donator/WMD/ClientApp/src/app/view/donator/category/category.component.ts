@@ -25,8 +25,8 @@ export class CategoryComponent implements OnInit {
     this.donatorService.loadCategories().subscribe(
       (data: Category[]) => {
         this.categories = data.sort((a, b) => {
-            const aName = a.name?.localized(this.translate)!;
-            const bName = b.name?.localized(this.translate)!;
+            const aName = a.name?.translated("de")!;
+            const bName = b.name?.translated("de")!;
             return aName.localeCompare(bName);
           }
         );

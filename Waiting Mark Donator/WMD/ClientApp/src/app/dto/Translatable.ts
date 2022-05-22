@@ -19,11 +19,14 @@ export class Translatable {
       return undefined;
     }
 
-    const translated = this.value.get(lang);
-    if (!translated) {
-      console.error("No translation for language", lang, this);
-    }
-
-    return translated;
+    return this.translated(lang);
   };
+
+  translated(language: string): string | undefined {
+    const translated = this.value.get(language);
+    if (!translated) {
+      console.error("No translation for language", language, this);
+    }
+    return translated;
+  }
 }
