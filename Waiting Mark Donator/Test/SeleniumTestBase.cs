@@ -59,6 +59,8 @@ public abstract class SeleniumTestBase
             chromeOptions.AddArgument("no-sandbox"); // allow running as root
             chromeOptions.AddArgument("ignore-certificate-errors"); // don't have to install the dotnet test certificate
 
+            chromeOptions.AddUserProfilePreference("intl.accept_languages", "de");
+
             // prevent chrome from crashing
             chromeOptions.AddArgument("single-process");
             chromeOptions.AddArgument("disable-gpu");
@@ -70,6 +72,7 @@ public abstract class SeleniumTestBase
         {
             var chromeOptions = new ChromeOptions();
             chromeOptions.AddArgument("allow-insecure-localhost");
+            chromeOptions.AddUserProfilePreference("intl.accept_languages", "de");
             Driver = new ChromeDriver(chromeOptions);
         }
     }

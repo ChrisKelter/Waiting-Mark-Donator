@@ -9,9 +9,9 @@ public class CategoryTest : SeleniumTestBase
 
     public CategoryTest()
     {
-        _selectUrl = RootUrl +  "/select";
+        _selectUrl = RootUrl + "/select";
     }
-    
+
     [Test]
     public void SelectFirstElement()
     {
@@ -22,7 +22,6 @@ public class CategoryTest : SeleniumTestBase
 
         var waitingMarkPage = new WaitingMarkPage(Driver, RootUrl);
         waitingMarkPage.WaitForTitleDisplayed();
-        Assert.IsTrue(waitingMarkPage.CheckTitle("Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan"));
+        Assert.AreEqual("Änderung der Zahlweise (SEPA Mandat)/Abschlagsplan", waitingMarkPage.GetTitle());
     }
-
 }
