@@ -13,7 +13,7 @@ export class LanguageSwitcherComponent {
 
   languages: { code: string, flag: string }[] = [{
     code: 'en',
-    flag: '🇺🇸'
+    flag: '🇬🇧'
   }, {
     code: 'de',
     flag: '🇩🇪'
