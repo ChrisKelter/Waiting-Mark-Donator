@@ -111,9 +111,6 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   }
 
   printWaitingMark() {
-    // TODO: call printer and wait for print to finish
-
-
     let request = new PrintRequest(
       this.statusUpdate?.waitingCategory?.localized(this.translate)!,
       formatDate(this.statusUpdate?.waitingTime!, "H:mm", this.translate.currentLang),
@@ -126,10 +123,9 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
         console.log("successfully printed");
         this.navigateToHome();
       },
-      (error: any) => {
+      (error: Error) => {
         console.error(error)
-        // TODO: error handling
-        this.showError();
+        this.showError(error.message);
       }
     )
   }
@@ -195,9 +191,9 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     this.timeouts.forEach(timer => clearTimeout(timer));
   }
 
-  private showError() {
+  private showError(message: string) {
     const data: ConfirmData = {
-      text: "printer_paper_error",
+      text: message,
     };
 
     const dialogConfig = new MatDialogConfig();
