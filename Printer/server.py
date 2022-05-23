@@ -48,8 +48,8 @@ def printCups():
         data = request.get_json()
         try:
             createBon(category=data['category'], estimatedTime=data['estimatedTime'], waitingmark=data['waitingmark'], cancelationNr=data['cancelationNr'])
-            printMarkCups(".pdf")
-            os.unlink(".pdf")
+            printMarkCups("bon.pdf")
+            os.unlink("bon.pdf")
             return "successfully printed", 200
         except Exception:
             return "Unexpcted error!", 500
