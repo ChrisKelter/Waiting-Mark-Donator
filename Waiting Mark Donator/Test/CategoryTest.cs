@@ -22,6 +22,6 @@ public class CategoryTest : SeleniumTestBase
 
         var waitingMarkPage = new WaitingMarkPage(Driver, RootUrl);
         waitingMarkPage.WaitForTitleDisplayed();
-        Assert.AreEqual("Change of payment method (SEPA mandate)/schedule of payments", waitingMarkPage.GetTitle());
+        Assert.AreEqual("Change of payment method (SEPA)", waitingMarkPage.GetTitle());
     }
 }
