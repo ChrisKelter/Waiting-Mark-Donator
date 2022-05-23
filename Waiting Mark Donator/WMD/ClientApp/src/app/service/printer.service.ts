@@ -18,7 +18,7 @@ export class PrinterService {
 
   loadConfiguration(): PrinterConfiguration {
     return new PrinterConfiguration(
-      localStorage.getItem(USE_CUPS_KEY) == 'true',
+      localStorage.getItem(USE_CUPS_KEY) == 'true' ?? true,
       localStorage.getItem(PRINTER_HOST_KEY) ?? 'localhost:5000');
   }
 
