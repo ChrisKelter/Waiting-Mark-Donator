@@ -5,6 +5,7 @@ import {faTrash} from '@fortawesome/free-solid-svg-icons';
 import {Category} from 'src/app/dto/category';
 import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {DonatorService} from "../../../service/donator.service";
+import {TranslateService} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-category',
@@ -16,14 +17,19 @@ export class CategoryComponent implements OnInit {
   error?: string;
   faTrash = faTrash;
 
-  constructor(private donatorService: DonatorService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router) {
+  constructor(private donatorService: DonatorService, private route: ActivatedRoute, private matDialog: MatDialog, private router: Router
+    , public translate: TranslateService) {
   }
 
   ngOnInit(): void {
-
     this.donatorService.loadCategories().subscribe(
       (data: Category[]) => {
-        this.categories = data.sort((a, b) => a.name!.localeCompare(b.name!));
+        this.categories = data.sort((a, b) => {
+            const aName = a.name?.translated("de")!;
+            const bName = b.name?.translated("de")!;
+            return aName.localeCompare(bName);
+          }
+        );
       },
       (error: any) => {
         console.error(error);

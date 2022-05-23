@@ -6,13 +6,23 @@ public class CategoryManagerMock : ICategoryManager
 {
     private static readonly Category[] Categories =
     {
-        new(0, "Umzug"),
-        new(1, "Tarif- & Produktberatung"),
-        new(2, "Rechnungserläuterung"),
-        new(3, "Änderung der Zahlweise (SEPA Mandat) /Abschlagsplan"),
-        new(4, "Stammdatenänderung"),
-        new(5, "Hauseigentümerwechsel"),
-        new(6, "Anmeldung Gewerbekunden")
+        new(0, new Dictionary<string, string> { { "de", "Umzug" }, { "en", "Relocation" } }),
+        new(1,
+            new Dictionary<string, string>
+                { { "de", "Tarif & Produktberatung" }, { "en", "Tariff & product advice" } }),
+        new(2, new Dictionary<string, string> { { "de", "Rechnungserläuterung" }, { "en", "Explanation of invoice" } }),
+        new(3,
+            new Dictionary<string, string>
+            {
+                { "de", "Änderung der Zahlweise (SEPA Mandat)/Abschlagsplan" },
+                { "en", "Change of payment method (SEPA mandate)/schedule of payments" }
+            }),
+        new(4, new Dictionary<string, string> { { "de", "Stammdatenänderung" }, { "en", "Change of personal Data" } }),
+        new(5,
+            new Dictionary<string, string> { { "de", "Hauseigentümerwechsel" }, { "en", "Change of homeownership" } }),
+        new(6,
+            new Dictionary<string, string>
+                { { "de", "Anmeldung Gewerbekunden" }, { "en", "Registration commercial customers" } })
     };
 
     public Task<List<Category>> Load()

@@ -22,7 +22,9 @@ export class MobileService extends AbstractApiService {
 
   public load(id: string): Observable<StatusUpdate> {
     let params = new HttpParams().set("id", id);
-    return this.apiService.get<StatusUpdate>(this.endpoint(), params);
+    return this.apiService.get<StatusUpdate>(this.endpoint(), params).pipe(
+      map((statusUpdate) => new StatusUpdate(statusUpdate))
+    );
   }
 
   public scanned(id: string) {

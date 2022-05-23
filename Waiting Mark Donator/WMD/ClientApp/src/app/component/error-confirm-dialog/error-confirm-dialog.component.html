@@ -3,10 +3,10 @@
         <div class="col-4">
             <fa-icon size="6x" [icon]="faExclamationTriangle"></fa-icon>
         </div>
-        <div class="col-8"> {{data.text}} </div>
+        <div class="col-8"> {{data.text|translate}} </div>
     </div>
 </mat-dialog-content>
 <mat-dialog-actions class="justify-content-end">
-    <button [mat-dialog-close]="true" class="btn btn-danger " id="confirm-button">
-        {{data.confirm ? data.confirm : 'Verstanden'}}</button>
+  <button [mat-dialog-close]="true" class="btn btn-danger " id="confirm-button">
+    {{(data.confirm ? data.confirm : 'OK')|translate}}</button>
 </mat-dialog-actions>
