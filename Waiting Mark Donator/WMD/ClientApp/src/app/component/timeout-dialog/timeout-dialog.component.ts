@@ -13,10 +13,16 @@ import {Observable, Subject, Subscription} from "rxjs";
 export class TimeoutDialogComponent implements OnInit, OnDestroy {
   public waitForDialogTimeout = 10; // in seconds (wait until dialog will be displayed)
   public timeoutId?: ReturnType<typeof setTimeout>;
+  public intervalId?: ReturnType<typeof setInterval>;
+  public timeoutProgress: number = 0;
+
   private dialogRef?: MatDialogRef<ErrorConfirmDialogComponent>;
   private resetSubscription?: Subscription;
 
+  // tell the parent that a timeout occured
   @Output() timeout = new EventEmitter<boolean>();
+
+  // parent told us to reset the timer
   @Input() reset?: Observable<number>;
 
 
@@ -25,6 +31,7 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.resetSubscription?.unsubscribe();
     clearTimeout(this.timeoutId);
+    clearInterval(this.intervalId);
   }
 
   ngOnInit(): void {
@@ -34,17 +41,37 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Waits given seconds until a dialog will be displayed that the view will be reset due to inactivity
+   * @param seconds to wait
+   */
   private waitForDialog(seconds: number): void {
     this.timeoutId = setTimeout(() => {
       this.displayDialog(10);
     }, 1000 * seconds);
+
+    // interval for progress
+    this.timeoutProgress = 0;
+    this.intervalId = setInterval(() => {
+      this.timeoutProgress += (1 / seconds) * 100;
+      console.log(this.timeoutProgress)
+      if (this.timeoutProgress >= 100) {
+        clearInterval(this.intervalId);
+      }
+    }, 1000);
   }
 
+  /**
+   * Displays the dialog which says that the view will be reset due to inactivity in the given seconds and
+   * the user has given seconds time to extend to stay at the view
+   * @param seconds until the view will be reset
+   */
   private displayDialog(seconds: number): void {
     const data: ConfirmData = {
       title: 'inactivity',
       text: this.translate.instant('inactivity_warning', {seconds: seconds}),
-      confirm: 'extend'};
+      confirm: 'extend'
+    };
 
     const dialogConfig = new MatDialogConfig();
     dialogConfig.data = data;
@@ -53,7 +80,7 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
     this.dialogRef.afterClosed().subscribe(extendTime => {
       // just if really pressed on extend button do:
       if (extendTime) {
-        // after dialog has been closed by user clear timeout and restart with waitForDialog
+        // after dialog has been closed by user clear timeout and interval and restart with waitForDialog
         this.resetTimer();
       }
     });
@@ -61,6 +88,10 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
     this.updateDialog(seconds);
   }
 
+  /**
+   * Updates the text displayed in the view
+   * @param seconds which will be updated in the view
+   */
   private updateDialog(seconds: number): void {
     if (seconds >= 0) {
       this.timeoutId = setTimeout(() => {
@@ -76,8 +107,12 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Resets the timer for waiting to display the view to tell the user that he/she is inactive
+   */
   private resetTimer(): void {
     clearTimeout(this.timeoutId);
+    clearInterval(this.intervalId);
     this.waitForDialog(this.waitForDialogTimeout);
   }
 }
