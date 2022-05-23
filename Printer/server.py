@@ -2,6 +2,7 @@ from flask import Flask
 from flask import request, jsonify
 from flask import abort
 from enum import IntEnum
+from flask_cors import CORS
 # import Bonprinter functonlaity
 from Bonprinter.Usb import printMark
 from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
@@ -17,6 +18,8 @@ class ErrorCode(IntEnum):
 
 
 app = Flask(__name__)
+CORS(app)
+
 @app.route('/')
 def info_page():
     return 'The printer service is currently running...'
