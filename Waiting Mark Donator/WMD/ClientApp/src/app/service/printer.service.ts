@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
-import {Observable} from "rxjs";
+import {Observable, of} from "rxjs";
 import {PrinterConfiguration} from "../dto/printerConfiguration";
 import {PrintRequest} from "../dto/printRequest";
 import {catchError} from "rxjs/operators";
@@ -30,14 +30,17 @@ export class PrinterService {
     localStorage.setItem(PRINTER_HOST_KEY, configuration.host);
   }
 
-  print(printData: PrintRequest): Observable<Object> {
+  print(printData: PrintRequest): Observable<void> {
     const configuration = this.loadConfiguration();
     const endpoint = configuration.useCups ? 'printCups' : 'print'
     const url = `${configuration.host}/${endpoint}`;
-    return this.http.post(url, printData).pipe(
-      catchError(err => {
-        this.notifyError(err.statusCode);
-        switch (err.statusCode) {
+    return this.http.post<void>(url, printData).pipe(
+      catchError((err) => {
+        if (err.status == 200) {
+          return of(void 0);
+        }
+        this.notifyError(err.status);
+        switch (err.status) {
           case ErrorCode.PAPER_EMPTY:
             throw new Error('PAPER_EMPTY');
           case ErrorCode.PRINTER_OFFLINE:
@@ -52,6 +55,7 @@ export class PrinterService {
   }
 
   private notifyError(errorCode: string) {
+    console.warn("TODO: notify backend about printer error", errorCode);
     // TODO: notify backend about printer error
     const body = {
       errorCode,
