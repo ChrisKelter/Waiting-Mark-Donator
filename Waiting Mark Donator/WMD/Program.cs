@@ -1,3 +1,6 @@
+using System.IdentityModel.Tokens.Jwt;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using WMD.Filter;
 using WMD.Hubs;
 using WMD.Manager;
@@ -22,6 +25,8 @@ builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
 builder.Services.AddScoped<IDonatorManager, DonatorManagerMock>();
 builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
+builder.Services.AddScoped<IAuthManager, AuthManager>();
+builder.Services.AddSingleton<IKeyManager, KeyManager>();
 
 builder.Services.AddControllersWithViews(options =>
 {
@@ -30,6 +35,30 @@ builder.Services.AddControllersWithViews(options =>
 
 // add signalr
 builder.Services.AddSignalR();
+
+// add authentication with JWT
+JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+        {
+            var serviceProvider = builder.Services.BuildServiceProvider();
+            var keyManager = serviceProvider.GetRequiredService<IKeyManager>();
+            var config = serviceProvider.GetRequiredService<IConfiguration>();
+            var signingKey = keyManager.LoadPrivateKey();
+
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                IssuerSigningKey = signingKey,
+                RequireExpirationTime = false,
+                ValidAudiences = config.GetSection("ValidAudience").Get<List<string>>(),
+                ValidIssuer = config["ValidIssuer"],
+                NameClaimType = "sub",
+                ValidateAudience = true,
+                ValidateIssuer = true,
+                ValidateIssuerSigningKey = true,
+            };
+        }
+    );
 
 var app = builder.Build();
 
@@ -44,7 +73,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
-
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllerRoute(
     "default",
@@ -62,6 +92,9 @@ app.UseEndpoints(endpoints =>
     endpoints.MapHub<MobileHub>("/hub/mobile");
 });
 
+// generate keys if the don't exist yet
+var keyManager = app.Services.GetRequiredService<IKeyManager>();
+keyManager.GenerateIfNeeded();
 
 app.Run();
 

@@ -13,9 +13,10 @@ public class LoggingFilter : IActionFilter
 
     public void OnActionExecuting(ActionExecutingContext context)
     {
+        var identityName = context.HttpContext.User.Identity?.Name ?? "Unauthenticated";
         var method = context.ActionDescriptor.DisplayName;
         var arguments = context.ActionArguments;
-        _logger.LogInformation("[{}] {}", method, arguments);
+        _logger.LogInformation("<{}> [{}] {}", identityName, method, arguments);
     }
 
     public void OnActionExecuted(ActionExecutedContext context)
