@@ -1,0 +1,19 @@
+<main>
+  <div class="row justify-content-center">
+    <form (ngSubmit)="save()" *ngIf="configuration">
+      <div>
+        <label for="host">Printer Host</label>
+        <input type="text" class="form-control" name="host" id="host" placeholder="Enter host of printer"
+               [(ngModel)]="configuration.host">
+      </div>
+
+      <div>
+        <input type="checkbox" class="custom-control-input" name="useCups" id="useCups"
+               [(ngModel)]="configuration.useCups">
+        <label class="custom-control-label" for="useCups">Use CUPS</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Speichern</button>
+    </form>
+  </div>
+</main>

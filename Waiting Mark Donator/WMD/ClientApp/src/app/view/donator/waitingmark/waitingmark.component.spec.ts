@@ -6,6 +6,7 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {ApiService} from 'src/app/service/api.service';
 import {MockApiService} from 'src/app/spec/mocks/mock-api.service';
 import {TranslateModule} from "@ngx-translate/core";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
 
 describe('WaitingmarkComponent', () => {
   let component: WaitingmarkComponent;
@@ -14,7 +15,7 @@ describe('WaitingmarkComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [WaitingmarkComponent],
-      imports: [RouterTestingModule, MatDialogModule, TranslateModule.forRoot()],
+      imports: [RouterTestingModule, MatDialogModule, TranslateModule.forRoot(), HttpClientTestingModule],
       providers: [
         {provide: ApiService, useClass: MockApiService},
       ]

@@ -23,6 +23,7 @@ import {SpinnerComponent} from './component/spinner/spinner.component';
 import {LanguageSwitcherComponent} from './component/language-switcher/language-switcher.component';
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import {PrinterSettingsComponent} from "./view/printer-settings/printer-settings.component";
 
 
 @NgModule({
@@ -40,6 +41,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
     ScanComponent,
     SpinnerComponent,
     LanguageSwitcherComponent,
+    PrinterSettingsComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),
@@ -52,6 +54,7 @@ import {TranslateHttpLoader} from "@ngx-translate/http-loader";
       {path: 'cancel', component: CancelComponent},
       {path: 'tv', component: TvComponent},
       {path: 'scan', component: ScanComponent},
+      {path: 'config', component: PrinterSettingsComponent},
       {path: '**', component: NotFoundComponent}
     ]),
     TranslateModule.forRoot({
