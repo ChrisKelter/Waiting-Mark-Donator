@@ -5,6 +5,10 @@ from enum import IntEnum
 # import Bonprinter functonlaity
 from Bonprinter.Usb import printMark
 from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
+# import Cups printer functionality
+from Bonprinter.Pdf import createBon
+from Bonprinter.Cups import printMarkCups
+import os
 
 class ErrorCode(IntEnum):
     PAPER_EMPTY = 520
@@ -18,7 +22,7 @@ def info_page():
     return 'The printer service is currently running...'
     
 @app.route('/print', methods=['POST'])
-def print():
+def printThermal():
     content_type = request.headers.get('Content-Type')
     if (content_type == 'application/json'):
         data = request.get_json()
@@ -31,6 +35,22 @@ def print():
             return "Printer is offline", int(ErrorCode.PRINTER_OFFLINE)
         except PrinterNotFoundError:
             return "printer not found or not plugged in", int(ErrorCode.PRINTER_NOT_FOUND)
+        except Exception:
+            return "Unexpcted error!", 500
+        
+    else:
+        return 'Content-Type not supported!', 406
+
+@app.route('/printCups', methods=['POST'])
+def printCups():
+    content_type = request.headers.get('Content-Type')
+    if (content_type == 'application/json'):
+        data = request.get_json()
+        try:
+            createBon(category=data['category'], estimatedTime=data['estimatedTime'], waitingmark=data['waitingmark'], cancelationNr=data['cancelationNr'])
+            printMarkCups(".pdf")
+            os.unlink(".pdf")
+            return "successfully printed", 200
         except Exception:
             return "Unexpcted error!", 500
         

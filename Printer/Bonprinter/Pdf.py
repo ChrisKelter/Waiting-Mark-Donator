@@ -2,14 +2,12 @@ from fpdf import FPDF
   
 
 def createBon(category, estimatedTime, waitingmark, cancelationNr):
-    # save FPDF() class into a 
     # variable pdf
     pdf = FPDF()
     # Add a page
     pdf.add_page()
     
     # set style and size of font 
-    # that you want in the pdf
     pdf.set_font("Arial", size = 15)
     
     # create a cell
@@ -25,4 +23,4 @@ def createBon(category, estimatedTime, waitingmark, cancelationNr):
     pdf.cell(200, 10, txt = "Abbruchcode: "+str(cancelationNr), ln = 2, align = 'l')
     
     # save the pdf with name .pdf
-    pdf.output(str(waitingmark)+".pdf")
+    pdf.output("bon.pdf")

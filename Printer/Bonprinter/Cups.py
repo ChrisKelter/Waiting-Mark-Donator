@@ -1,6 +1,6 @@
 import cups
 
-def printMark(filePath):
+def printMarkCups(filePath):
     conn = cups.Connection()
     printers = conn.getPrinters()
     printer_name = printers.keys()[0]
