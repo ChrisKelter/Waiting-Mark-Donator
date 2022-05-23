@@ -1,6 +1,6 @@
 <main>
   <div class="row justify-content-center">
-    <form (ngSubmit)="save()" *ngIf="configuration">
+    <form (ngSubmit)="saveConfig()" *ngIf="configuration">
       <div>
         <label for="host">Printer Host</label>
         <input type="text" class="form-control" name="host" id="host" placeholder="Enter host of printer"
@@ -15,5 +15,28 @@
 
       <button type="submit" class="btn btn-primary">Speichern</button>
     </form>
+
+    <hr>
+    <form (ngSubmit)="login(deviceName.value, password.value)" *ngIf="!isAuthenticated">
+      <div>
+        <label for="host">Device Name</label>
+        <input type="text" class="form-control" name="deviceName" id="deviceName" #deviceName
+               placeholder="Enter device name" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" class="form-control" name="password" id="password" #password required>
+      </div>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <form (ngSubmit)="logout()" *ngIf="isAuthenticated">
+      <button type="submit" class="btn btn-danger">Logout</button>
+    </form>
+    <div class="alert alert-danger" role="alert" *ngIf="error">
+      {{error}}
+    </div>
+    <div class="alert alert-success" role="alert" *ngIf="success">
+      {{success}}
+    </div>
   </div>
 </main>
