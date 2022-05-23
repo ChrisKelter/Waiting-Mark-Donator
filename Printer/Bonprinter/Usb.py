@@ -10,8 +10,9 @@ def printMark(category, estimatedTime, waitingmark, cancelationNr):
         if not Printer.is_online():
             raise PrinterOfflineError
         
+        # paper is almost empty
         if Printer.paper_status() == 1:
-            print("Paper is enarly empty")
+            print("paper is almost empty")
         
         if Printer.paper_status() == 0:
             raise PaperEmptyError
