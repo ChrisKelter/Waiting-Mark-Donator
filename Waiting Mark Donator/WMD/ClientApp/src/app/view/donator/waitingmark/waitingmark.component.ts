@@ -123,36 +123,15 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
 
     this.printerService.print(request).subscribe(
       () => {
-        console.log("success")
+        console.log("successfully printed");
+        this.navigateToHome();
       },
       (error: any) => {
         console.error(error)
+        // TODO: error handling
+        this.showError();
       }
     )
-    /*
-        const data: ConfirmData = {
-          text: "printer_paper_error",
-        };
-
-        const dialogConfig = new MatDialogConfig();
-        dialogConfig.data = data;
-
-        const ref = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
-        ref.afterClosed().subscribe(ok => {
-          if (ok) {
-            this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
-              () => {
-                if (this.statusUpdate) this.statusUpdate.status = "canceled";
-                console.info("Canceled");
-                this.navigateToHome();
-              },
-              (error: any) => {
-                console.error(error);
-                this.error = error.message;
-              }
-            );
-          }
-        });*/
   }
 
   navigateToHome() {
@@ -214,5 +193,31 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.timeouts.forEach(timer => clearTimeout(timer));
+  }
+
+  private showError() {
+    const data: ConfirmData = {
+      text: "printer_paper_error",
+    };
+
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = data;
+
+    const ref = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
+    ref.afterClosed().subscribe(ok => {
+      if (ok) {
+        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+          () => {
+            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            console.info("Canceled");
+            this.navigateToHome();
+          },
+          (error: any) => {
+            console.error(error);
+            this.error = error.message;
+          }
+        );
+      }
+    })
   }
 }

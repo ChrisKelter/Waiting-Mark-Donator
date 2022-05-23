@@ -1,6 +1,7 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PrinterSettingsComponent} from './printer-settings.component';
+import {HttpClientTestingModule} from "@angular/common/http/testing";
 
 describe('PrinterSettingsComponent', () => {
   let component: PrinterSettingsComponent;
@@ -8,6 +9,7 @@ describe('PrinterSettingsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [PrinterSettingsComponent]
     })
       .compileComponents();
