@@ -1,14 +1,17 @@
 <main>
 
   <div class="row justify-content-center">
-    <div class="col-6 display-3 p-2">Ihr Anliegen</div>
-    <div class="col-2"></div>
+    <div class="col-4 display-3 p-2">{{'Your_request'|translate}}</div>
+    <div class="col-4 p-2 text-end">
+      <app-language-switcher></app-language-switcher>
+    </div>
+
     <div class="col-4">
       <app-logo class="p-2 align-self-end"></app-logo>
     </div>
     <button (click)="navigateToCategory(category.id!)" *ngFor="let category of categories"
             type="button" class="btn btn-success big-button hyphens">
-      {{category?.name}}
+      {{category?.name?.localized(translate)}}
     </button>
     <!--  Cancel button always on right side  -->
     <div *ngIf="(categories?.length||0)%2===0" class="spacer big-button"></div>
@@ -16,7 +19,7 @@
     <button (click)="navigateToCancel()" class="btn btn-danger big-button" id="cancelButton" style="font-size: 2em"
             type="button">
       <fa-icon [icon]="faTrash"></fa-icon>
-      Stornieren
+      {{'Cancel'|translate}}
     </button>
   </div>
 </main>

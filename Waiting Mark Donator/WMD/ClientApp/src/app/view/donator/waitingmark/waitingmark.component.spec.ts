@@ -1,10 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { WaitingmarkComponent } from './waitingmark.component';
-import { RouterTestingModule } from '@angular/router/testing';
-import { MatDialogModule } from '@angular/material/dialog';
-import { ApiService } from 'src/app/service/api.service';
-import { MockApiService } from 'src/app/spec/mocks/mock-api.service';
+import {WaitingmarkComponent} from './waitingmark.component';
+import {RouterTestingModule} from '@angular/router/testing';
+import {MatDialogModule} from '@angular/material/dialog';
+import {ApiService} from 'src/app/service/api.service';
+import {MockApiService} from 'src/app/spec/mocks/mock-api.service';
+import {TranslateModule} from "@ngx-translate/core";
 
 describe('WaitingmarkComponent', () => {
   let component: WaitingmarkComponent;
@@ -12,8 +13,8 @@ describe('WaitingmarkComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ WaitingmarkComponent ],
-      imports: [RouterTestingModule, MatDialogModule],
+      declarations: [WaitingmarkComponent],
+      imports: [RouterTestingModule, MatDialogModule, TranslateModule.forRoot()],
       providers: [
         {provide: ApiService, useClass: MockApiService},
       ]

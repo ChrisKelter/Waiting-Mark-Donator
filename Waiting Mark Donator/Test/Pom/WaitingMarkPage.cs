@@ -1,5 +1,4 @@
-﻿using System;
-using OpenQA.Selenium;
+﻿using OpenQA.Selenium;
 
 namespace Test.Pom;
 
@@ -12,13 +11,12 @@ public class WaitingMarkPage : Pom
     {
         WaitForElementDisplayed(_waitingmarkTitleBy);
         _waitingmarkTitle = _driver.FindElement(_waitingmarkTitleBy);
-
     }
-    
+
     public void WaitForTitleDisplayed() => WaitForElementDisplayed(_waitingmarkTitleBy);
 
-    public bool CheckTitle(string title)
+    public string GetTitle()
     {
-        return _waitingmarkTitle.Text == title;
+        return _waitingmarkTitle.Text;
     }
 }
