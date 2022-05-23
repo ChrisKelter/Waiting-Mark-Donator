@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "9539d1024706cc1e0fa4f0334e9ff93623721d8e60308454d721dd09fd917add"
+            "sha256": "7f048b0c314559964b6601955a43b26a88c190f09af12855d59b8409b1ad128e"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -51,6 +51,15 @@
             ],
             "index": "pypi",
             "version": "==2.1.2"
+        },
+        "fpdf": {
+            "hashes": [
+                "sha256:0a94eb783ee933e32a44ad949a1aa6c3ca6fb35b608db53f8b216aec52fc1fb5",
+                "sha256:125840783289e7d12552b1e86ab692c37322e7a65b96a99e0ea86cca041b6779",
+                "sha256:9542f6ad0791d673955da954a0cf3554a0affac79deab87bee06b9b4d4e60990"
+            ],
+            "index": "pypi",
+            "version": "==1.7.2"
         },
         "importlib-metadata": {
             "hashes": [
@@ -161,6 +170,13 @@
                 "sha256:ffde4c6fabb52891d81606411cbfaf77756e3b561b566efd270b3ed3791fde4e"
             ],
             "version": "==9.1.1"
+        },
+        "pycups": {
+            "hashes": [
+                "sha256:57434ce5f62548eb12949ca8217f066f4eeb21a5d6ab8b13471dce350e380c90"
+            ],
+            "index": "pypi",
+            "version": "==2.0.1"
         },
         "pyserial": {
             "hashes": [

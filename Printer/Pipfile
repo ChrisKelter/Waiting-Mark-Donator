@@ -6,6 +6,8 @@ name = "pypi"
 [packages]
 flask = "*"
 python-escpos = "*"
+fpdf = "*"
+pycups = "*"
 
 [dev-packages]
 
