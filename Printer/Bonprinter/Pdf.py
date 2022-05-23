@@ -19,8 +19,8 @@ def createBon(category, estimatedTime, waitingmark, cancelationNr):
 
     # add another cell
     pdf.set_font("Arial", size = 10)
-    pdf.cell(200, 10, txt = "Vermutete Wartezeit: "+str(estimatedTime), ln = 2, align = 'l')
-    pdf.cell(200, 10, txt = "Abbruchcode: "+str(cancelationNr), ln = 2, align = 'l')
+    pdf.cell(200, 10, txt = estimatedTime, ln = 2, align = 'l')
+    pdf.cell(200, 10, txt = cancelationNr, ln = 2, align = 'l')
     
     # save the pdf with name .pdf
     pdf.output("bon.pdf")

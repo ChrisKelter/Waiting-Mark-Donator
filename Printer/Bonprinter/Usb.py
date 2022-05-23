@@ -30,8 +30,9 @@ def printMark(category, estimatedTime, waitingmark, cancelationNr):
         Printer.set(align="LEFT", width=1, height=1)
         Printer.text("\n\n")
 
-        Printer.text("Vermutete Wartezeit: ", estimatedTime, "\n")
-        Printer.text("Abbruchcode: ", cancelationNr)
+        Printer.text(estimatedTime)
+        Printer.text("\n")
+        Printer.text(cancelationNr)
 
         Printer.text("\n\n\n")
         Printer.cut()
