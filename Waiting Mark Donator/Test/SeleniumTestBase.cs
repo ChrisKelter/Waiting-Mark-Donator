@@ -47,7 +47,7 @@ public abstract class SeleniumTestBase
 
     private void SetupWebDriver()
     {
-        var language = "de_DE";
+        var language = "en";
         // in CI we only need a headless browser and we have to specify the path of the selenium driver
         if (Environment.GetEnvironmentVariable("CI") == "true")
         {
