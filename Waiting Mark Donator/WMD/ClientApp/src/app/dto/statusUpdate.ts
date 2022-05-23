@@ -10,13 +10,11 @@ export class StatusUpdate {
   id?: string;
 
   constructor(statusUpdateJson: any) {
-    console.log("StatusUpdate constructor", statusUpdateJson);
     Object.assign(this, statusUpdateJson);
     this.waitingCategory = new Translatable(statusUpdateJson.waitingCategory);
   }
 
   get waitingTimeDate(): Date | undefined {
-    console.info(this)
     if (this.waitingTime) {
       // multiplied by 1000 so that the argument is in milliseconds, not seconds.
       let date = new Date(this.waitingTime * 1000);
