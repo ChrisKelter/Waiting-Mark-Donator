@@ -25,6 +25,9 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
   // parent told us to reset the timer
   @Input() reset?: Observable<number>;
 
+  // if true the progress bar will be displayed
+  @Input() displayProgress: boolean = false;
+
 
   constructor(public translate: TranslateService, private dialog: MatDialog) { }
 
