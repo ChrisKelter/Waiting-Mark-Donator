@@ -9,7 +9,9 @@ import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {DonatorService} from "../../../service/donator.service";
 import {CancelService} from "../../../service/cancel.service";
 import {TranslateService} from "@ngx-translate/core";
-import {PrinterService, PrintRequest} from "../../../service/printer.service";
+import {PrinterService} from "../../../service/printer.service";
+import {formatDate} from "@angular/common";
+import {PrintRequest} from "../../../dto/printRequest";
 
 @Component({
   selector: 'app-waitingmark',
@@ -114,7 +116,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
 
     let request = new PrintRequest(
       this.statusUpdate?.waitingCategory?.localized(this.translate)!,
-      this.waitingTimeDate?.toLocaleDateString()!,
+      formatDate(this.statusUpdate?.waitingTime!, "H:mm", this.translate.currentLang),
       this.statusUpdate?.waitingNumber!,
       this.statusUpdate?.cancelNumber!
     );

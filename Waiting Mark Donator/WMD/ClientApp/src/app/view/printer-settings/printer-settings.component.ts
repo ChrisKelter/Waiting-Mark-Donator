@@ -1,5 +1,6 @@
 import {Component, OnInit} from '@angular/core';
-import {PrinterConfiguration, PrinterService} from "../../service/printer.service";
+import {PrinterService} from "../../service/printer.service";
+import {PrinterConfiguration} from "../../dto/printerConfiguration";
 
 
 @Component({
