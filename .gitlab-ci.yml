@@ -47,6 +47,7 @@ dotnet:tests:
   needs: [ "dotnet:build" ]
   script:
     - './WMD/keygen.sh'
+    - 'mkdir -p Test/bin/Debug/net6.0 && cp -aRf WMD/keys "$_"'
     - 'dotnet dev-certs https --trust'
     - 'dotnet test --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura'
   coverage: '/\|\s*WMD\s*\|\s*\d*\.\d*%/'
