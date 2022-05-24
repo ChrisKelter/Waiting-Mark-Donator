@@ -20,7 +20,7 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
   private resetSubscription?: Subscription;
 
   // tell the parent that a timeout occured
-  @Output() timeout = new EventEmitter<boolean>();
+  @Output() timeoutEvent = new EventEmitter<boolean>();
 
   // parent told us to reset the timer
   @Input() reset?: Observable<number>;
@@ -106,7 +106,7 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
       }, 1000);
     } else {
       this.dialogRef?.close();
-      this.timeout.emit(true);
+      this.timeoutEvent.emit(true);
     }
   }
 
