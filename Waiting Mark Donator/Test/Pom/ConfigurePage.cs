@@ -18,7 +18,10 @@ public class ConfigurePage : Pom
     public void Login(string deviceName, string password)
     {
         NullableElement(_deviceName)!.SendKeys(deviceName);
+
+        Console.Error.WriteLine("entered device name");
         NullableElement(_password)!.SendKeys(password);
+        Console.Error.WriteLine("password");
         NullableElement(_loginButton)!.Click();
         WaitForElementDisplayed(_logoutButton);
         Console.Error.WriteLine("successfully logged in");
