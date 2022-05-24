@@ -1,4 +1,5 @@
-﻿using OpenQA.Selenium;
+﻿using System;
+using OpenQA.Selenium;
 
 namespace Test.Pom;
 
@@ -20,5 +21,7 @@ public class ConfigurePage : Pom
         NullableElement(_password)!.SendKeys(password);
         NullableElement(_loginButton)!.Click();
         WaitForElementDisplayed(_logoutButton);
+        Console.Error.WriteLine("successfully logged in");
+        Console.Out.WriteLine("out: successfully logged in");
     }
 }
