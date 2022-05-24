@@ -13,7 +13,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="DotNetSeleniumExtras.PageObjects.Core" Version="4.0.1" />
+        <PackageReference Include="DotNetSeleniumExtras.PageObjects.Core" Version="4.0.1"/>
         <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0"/>
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5"/>
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="6.0.5"/>
@@ -32,10 +32,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\WMD\WMD.csproj"/>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="keys"/>
     </ItemGroup>
 
 </Project>

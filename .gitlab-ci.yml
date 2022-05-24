@@ -46,7 +46,7 @@ dotnet:tests:
   stage: test
   needs: [ "dotnet:build" ]
   script:
-    - '(cd WMD && keygen.sh)'
+    - '(cd WMD && ./keygen.sh)'
     - 'mkdir -p Test/bin/Debug/net6.0 && cp -aRf WMD/keys "$_"'
     - 'dotnet dev-certs https --trust'
     - 'dotnet test --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura'
