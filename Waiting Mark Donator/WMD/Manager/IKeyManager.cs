@@ -26,6 +26,11 @@ public class KeyManager : IKeyManager
     public async Task<RsaSecurityKey> LoadPrivateKey()
     {
         var rsa = RSA.Create();
+        if (!File.Exists(_privateKeyFile))
+        {
+            Console.Error.WriteLine(_privateKeyFile + " does not exist");
+        }
+
         var privateKeyContent = await File.ReadAllTextAsync(_privateKeyFile);
         rsa.ImportFromPem(privateKeyContent);
         return new RsaSecurityKey(rsa);
