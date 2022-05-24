@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TimeoutDialogComponent } from './timeout-dialog.component';
 import {TranslateModule} from "@ngx-translate/core";
+import {MatDialogModule} from "@angular/material/dialog";
 
 describe('TimeoutDialogComponent', () => {
   let component: TimeoutDialogComponent;
@@ -10,7 +11,7 @@ describe('TimeoutDialogComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ TimeoutDialogComponent ],
-      imports: [TranslateModule.forRoot()]
+      imports: [TranslateModule.forRoot(), MatDialogModule]
     })
     .compileComponents();
   });
