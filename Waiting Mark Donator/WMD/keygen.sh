@@ -2,7 +2,7 @@
 
 set -ex
 
-keydir= ${1:-keys} 
+keydir=${1:-"keys"} 
 mkdir -p "$keydir"
 cd "$keydir"
 echo "*">.gitignore
