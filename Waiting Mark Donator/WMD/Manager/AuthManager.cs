@@ -13,8 +13,8 @@ public interface IAuthManager
 public class AuthManager : IAuthManager
 {
     private readonly IConfiguration _config;
-    private readonly IKeyManager _keyManager;
     private readonly PasswordHasher<string> _hasher = new();
+    private readonly IKeyManager _keyManager;
 
     public AuthManager(IConfiguration config, IKeyManager keyManager)
     {
@@ -34,7 +34,7 @@ public class AuthManager : IAuthManager
         var signingCredentials = await _keyManager.GetSigningCredentials();
 
         var token = new JwtSecurityToken(
-            issuer: issuer,
+            issuer,
             signingCredentials: signingCredentials,
             claims: claims
         );
@@ -46,7 +46,6 @@ public class AuthManager : IAuthManager
     {
         var validPasswordHash = _config.GetValue<string>("HashedAuthPassword") ??
                                 throw new MissingFieldException("HashedAuthPassword not configured");
-        // return password == validPasswordHash;
         var result = _hasher.VerifyHashedPassword(username, validPasswordHash, password);
         return result == Success;
     }

@@ -44,7 +44,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             var serviceProvider = builder.Services.BuildServiceProvider();
             var keyManager = serviceProvider.GetRequiredService<IKeyManager>();
             var config = serviceProvider.GetRequiredService<IConfiguration>();
-            var signingKey = keyManager.LoadPrivateKey();
+            var signingKey = keyManager.LoadPrivateKey().Result;
 
             options.TokenValidationParameters = new TokenValidationParameters
             {
@@ -92,9 +92,6 @@ app.UseEndpoints(endpoints =>
     endpoints.MapHub<MobileHub>("/hub/mobile");
 });
 
-// generate keys if the don't exist yet
-var keyManager = app.Services.GetRequiredService<IKeyManager>();
-keyManager.GenerateIfNeeded();
 
 app.Run();
 

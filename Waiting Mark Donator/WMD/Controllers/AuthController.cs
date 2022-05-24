@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WMD.Dto;
 using WMD.Manager;
-using static WMD.Manager.IKeyManager;
 
 namespace WMD.Controllers;
 
@@ -9,8 +8,8 @@ namespace WMD.Controllers;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
-    private IKeyManager _keyManager;
     private readonly IAuthManager _authManager;
+    private readonly IKeyManager _keyManager;
 
     public AuthController(IKeyManager keyManager, IAuthManager authManager)
     {
@@ -26,6 +25,6 @@ public class AuthController : ControllerBase
         return new TokenResponse(authToken);
     }
 
-    [HttpGet("jwks.json")]
-    public Task<JsonWebKeys> Jwks() => _keyManager.Jwks();
+    [HttpGet("public.pem")]
+    public Task<string> PublicKey() => _keyManager.GetPublicKey();
 }

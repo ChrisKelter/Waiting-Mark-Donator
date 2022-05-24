@@ -23,6 +23,7 @@ export class PrinterSettingsComponent implements OnInit {
 
   ngOnInit(): void {
     this.configuration = this.printService.loadConfiguration();
+    this.isAuthenticated = this.authService.isAuthenticated();
   }
 
   saveConfig() {
