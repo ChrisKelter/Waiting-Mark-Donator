@@ -28,7 +28,7 @@ public class KeyManager : IKeyManager
         var rsa = RSA.Create();
         if (!File.Exists(_privateKeyFile))
         {
-            Console.Error.WriteLine(_privateKeyFile + " does not exist");
+            await Console.Error.WriteLineAsync(_privateKeyFile + " does not exist");
         }
 
         var privateKeyContent = await File.ReadAllTextAsync(_privateKeyFile);
