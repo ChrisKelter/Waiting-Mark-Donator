@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -15,7 +16,15 @@ public abstract class Pom
         _driver = driver;
 
         new WebDriverWait(driver, SeleniumTestBase.DefaultTimeOut)
-            .Until(webDriver => webDriver.Url.StartsWith(_url));
+            .Until(webDriver =>
+            {
+                Console.Error.WriteLine("Waiting for page to load");
+                Console.Error.WriteLine(webDriver.Url);
+                Console.Error.WriteLine(_url);
+                Console.Error.WriteLine(webDriver.Url.StartsWith(_url));
+
+                return webDriver.Url.StartsWith(_url);
+            });
 
         WaitForReadyState();
     }

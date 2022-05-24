@@ -27,10 +27,10 @@
         <label for="password">Password</label>
         <input type="password" class="form-control" name="password" id="password" #password required>
       </div>
-      <button type="submit" class="btn btn-primary">Login</button>
+      <button type="submit" class="btn btn-primary" id="loginButton">Login</button>
     </form>
     <form (ngSubmit)="logout()" *ngIf="isAuthenticated">
-      <button type="submit" class="btn btn-danger">Logout</button>
+      <button type="submit" class="btn btn-danger" id="logoutButton">Logout</button>
     </form>
     <div class="alert alert-danger" role="alert" *ngIf="error">
       {{error}}

@@ -5,11 +5,15 @@ namespace Test;
 
 public class CategoryTest : SeleniumTestBase
 {
-    private readonly string _selectUrl;
+    private readonly string _selectUrl = RootUrl + "/select";
+    private readonly string _configUrl = RootUrl + "/config";
 
-    public CategoryTest()
+    [SetUp]
+    public void Setup()
     {
-        _selectUrl = RootUrl + "/select";
+        Driver.Navigate().GoToUrl(_configUrl);
+        var configPage = new ConfigurePage(Driver, RootUrl);
+        configPage.Login("selenium-test-device", "Passwd1!");
     }
 
     [Test]
