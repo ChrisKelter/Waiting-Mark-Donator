@@ -9,11 +9,15 @@ import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {DonatorService} from "../../../service/donator.service";
 import {CancelService} from "../../../service/cancel.service";
 import {TranslateService} from "@ngx-translate/core";
+import {PrinterService} from "../../../service/printer.service";
+import {DatePipe} from "@angular/common";
+import {PrintRequest} from "../../../dto/printRequest";
 
 @Component({
   selector: 'app-waitingmark',
   templateUrl: './waitingmark.component.html',
-  styleUrls: ['./waitingmark.component.css']
+  styleUrls: ['./waitingmark.component.css'],
+  providers: [DatePipe]
 })
 export class WaitingmarkComponent implements OnInit, OnDestroy {
 
@@ -27,6 +31,7 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   private id?: number;
   private counter = 10;
   private dialogRef: MatDialogRef<ErrorConfirmDialogComponent> | undefined
+  isPrinting = false;
 
   constructor(
     private donatorService: DonatorService,
@@ -35,13 +40,11 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     private matDialog: MatDialog,
     private router: Router,
     public translate: TranslateService,
+    private printerService: PrinterService,
+    private datePipe: DatePipe,
     @Inject('BASE_URL') private baseUrl: string) {
   }
 
-  get waitingTimeDate(): Date | undefined {
-    if (!this.statusUpdate?.waitingTime) return undefined;
-    return new Date(this.statusUpdate?.waitingTime * 1000);
-  }
 
   get qrData() {
     return this.baseUrl + 'scan/?id=' + this.statusUpdate?.id;
@@ -107,31 +110,21 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   }
 
   printWaitingMark() {
-    // TODO: call printer and wait for print to finish
+    let request = PrintRequest.fromStatusUpdate(this.statusUpdate!, this.translate, this.datePipe);
+    this.isPrinting = true;
 
-    const data: ConfirmData = {
-      text: "printer_paper_error",
-    };
-
-    const dialogConfig = new MatDialogConfig();
-    dialogConfig.data = data;
-
-    const ref = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
-    ref.afterClosed().subscribe(ok => {
-      if (ok) {
-        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
-          () => {
-            if (this.statusUpdate) this.statusUpdate.status = "canceled";
-            console.info("Canceled");
-            this.navigateToHome();
-          },
-          (error: any) => {
-            console.error(error);
-            this.error = error.message;
-          }
-        );
+    this.printerService.print(request).subscribe(
+      () => {
+        console.log("successfully printed");
+        this.isPrinting = false;
+        this.navigateToHome();
+      },
+      (error: Error) => {
+        console.error(error)
+        this.isPrinting = false;
+        this.showError(error.message);
       }
-    });
+    )
   }
 
   navigateToHome() {
@@ -193,5 +186,31 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.timeouts.forEach(timer => clearTimeout(timer));
+  }
+
+  private showError(message: string) {
+    const data: ConfirmData = {
+      text: message,
+    };
+
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.data = data;
+
+    const ref = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
+    ref.afterClosed().subscribe(ok => {
+      if (ok) {
+        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+          () => {
+            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            console.info("Canceled");
+            this.navigateToHome();
+          },
+          (error: any) => {
+            console.error(error);
+            this.error = error.message;
+          }
+        );
+      }
+    })
   }
 }

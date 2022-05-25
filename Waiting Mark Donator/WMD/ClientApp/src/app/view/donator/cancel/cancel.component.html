@@ -6,8 +6,10 @@
   <div class="col-4 text-end">
     <app-logo class="p-2 align-self-end"></app-logo>
   </div>
-  <div class="col-1  display-3 p-2">
-    <button class="btn btn-danger" (click)="navigateToHome()">X</button>
+  <div class="col-1 display-3 p-2">
+    <button (click)="navigateToHome()" class="btn btn-link" id="backButton" type="button">
+      <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red);"></fa-icon>
+    </button>
   </div>
 </div>
 

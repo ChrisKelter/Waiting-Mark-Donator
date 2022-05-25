@@ -22,3 +22,7 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+html, body {
+  overscroll-behavior-x: none;
+}
