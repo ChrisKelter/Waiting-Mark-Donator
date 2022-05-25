@@ -10,7 +10,6 @@ export class StatusUpdate {
   id?: string;
 
   constructor(statusUpdateJson: any) {
-    console.log("StatusUpdate constructor", statusUpdateJson);
     Object.assign(this, statusUpdateJson);
     this.waitingCategory = new Translatable(statusUpdateJson.waitingCategory);
   }

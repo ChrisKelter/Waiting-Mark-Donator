@@ -3,7 +3,7 @@ import {ConfirmData} from "../confirm-dialog/delete-confirm-dialog.component";
 import {TranslateService} from "@ngx-translate/core";
 import {MatDialog, MatDialogConfig, MatDialogRef} from "@angular/material/dialog";
 import {ErrorConfirmDialogComponent} from "../error-confirm-dialog/error-confirm-dialog.component";
-import {Observable, Subject, Subscription} from "rxjs";
+import {Observable, Subscription} from "rxjs";
 
 @Component({
   selector: 'app-timeout-dialog',
@@ -54,10 +54,11 @@ export class TimeoutDialogComponent implements OnInit, OnDestroy {
     }, 1000 * seconds);
 
     // interval for progress
-    this.timeoutProgress = 0;
+    const progressPerSecond = (1 / seconds) * 100;
+    this.timeoutProgress = progressPerSecond;
+
     this.intervalId = setInterval(() => {
-      this.timeoutProgress += (1 / seconds) * 100;
-      console.log(this.timeoutProgress)
+      this.timeoutProgress += progressPerSecond;
       if (this.timeoutProgress >= 100) {
         clearInterval(this.intervalId);
       }
