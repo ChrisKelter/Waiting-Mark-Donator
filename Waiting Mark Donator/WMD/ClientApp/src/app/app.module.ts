@@ -23,6 +23,7 @@ import {SpinnerComponent} from './component/spinner/spinner.component';
 import {LanguageSwitcherComponent} from './component/language-switcher/language-switcher.component';
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
+import { TimeoutDialogComponent } from './component/timeout-dialog/timeout-dialog.component';
 import {PrinterSettingsComponent} from "./view/printer-settings/printer-settings.component";
 
 
@@ -42,6 +43,7 @@ import {PrinterSettingsComponent} from "./view/printer-settings/printer-settings
     SpinnerComponent,
     LanguageSwitcherComponent,
     PrinterSettingsComponent,
+    TimeoutDialogComponent,
   ],
   imports: [
     BrowserModule.withServerTransition({appId: 'ng-cli-universal'}),

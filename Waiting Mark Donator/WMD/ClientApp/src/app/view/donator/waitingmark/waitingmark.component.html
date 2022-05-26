@@ -1,4 +1,6 @@
 <main>
+  <app-timeout-dialog (timeoutEvent)="navigateToHome()" [reset]="resetTimeoutDialog.asObservable()" [displayProgress]="true"></app-timeout-dialog>
+  <br>
   <div *ngIf="!statusUpdate && !error" class="d-flex align-items-center justify-content-center vh-100">
     <div style="width: max(50vw,50vh);">
       <app-spinner></app-spinner>

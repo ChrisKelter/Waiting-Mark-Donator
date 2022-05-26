@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/no-empty-lifecycle-method */
-import {Component, Inject, OnDestroy, OnInit} from '@angular/core';
-import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
+import {Component, Inject, OnInit} from '@angular/core';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
 import {faCamera, faHome, faPrint, faTimes} from '@fortawesome/free-solid-svg-icons';
 import {ConfirmData} from 'src/app/component/confirm-dialog/delete-confirm-dialog.component';
@@ -9,6 +9,7 @@ import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {DonatorService} from "../../../service/donator.service";
 import {CancelService} from "../../../service/cancel.service";
 import {TranslateService} from "@ngx-translate/core";
+import {Subject} from "rxjs";
 import {PrinterService} from "../../../service/printer.service";
 import {DatePipe} from "@angular/common";
 import {PrintRequest} from "../../../dto/printRequest";
@@ -19,7 +20,8 @@ import {PrintRequest} from "../../../dto/printRequest";
   styleUrls: ['./waitingmark.component.css'],
   providers: [DatePipe]
 })
-export class WaitingmarkComponent implements OnInit, OnDestroy {
+export class WaitingmarkComponent implements OnInit {
+  resetTimeoutDialog: Subject<number> = new Subject<number>();
 
   statusUpdate?: StatusUpdate;
   faTimes = faTimes;
@@ -29,8 +31,6 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
   timeouts: any[] = [];
   faHome = faHome;
   private id?: number;
-  private counter = 10;
-  private dialogRef: MatDialogRef<ErrorConfirmDialogComponent> | undefined
   isPrinting = false;
 
   constructor(
@@ -68,14 +68,8 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
       this.donatorService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
-          console.info(this.qrData);
-          const timeout = this.statusUpdate.status === 'ready' ? 20 * 1000 : 2 * 60 * 1000;
-          this.timeouts.push(setTimeout(() => {
-            this.navigateToHome();
-            this.dialogRef?.close();
-          }, timeout));
-          this.counter = timeout / 1000;
-          this.doTimer(this.timeouts[this.timeouts.length - 1]);
+          const timeout = this.statusUpdate.status === 'ready' ? 20 : 2 * 60;
+          this.resetTimeoutDialog.next(timeout);
         },
         (error: any) => {
           console.error(error);
@@ -89,13 +83,8 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
     this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
       () => {
         if (this.statusUpdate) this.statusUpdate.status = "canceled";
-        console.info("Canceled");
-        const timeout = 30 * 1000;
-        this.timeouts.push(setTimeout(() => {
-          this.navigateToHome();
-        }, timeout));
-        this.counter = timeout / 1000;
-        this.doTimer(this.timeouts[this.timeouts.length - 1]);
+        // display timout dialog after 20 seconds
+        this.resetTimeoutDialog.next(20);
       },
       (error: any) => {
         console.error(error);
@@ -129,63 +118,6 @@ export class WaitingmarkComponent implements OnInit, OnDestroy {
 
   navigateToHome() {
     this.router.navigate(['select']);
-  }
-
-  delay(delay: number) {
-    return new Promise(r => {
-      setTimeout(r, delay);
-    })
-  }
-
-  async doTimer(timer: any) {
-    let dialogExtended = false;
-
-    while (this.counter > 0) {
-      await this.delay(1000);
-      this.counter = this.counter - 1;
-      if (this.counter < 10) {
-
-        let data: ConfirmData = {
-          title: 'inactivity',
-          text: this.translate.instant('inactivity_warning', {seconds: this.counter}),
-          confirm: 'extend'
-        };
-
-        if (!this.dialogRef && this.statusUpdate?.status === 'waiting') {
-          const dialogConfig = new MatDialogConfig();
-          dialogConfig.data = data;
-          this.dialogRef = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
-          this.dialogRef.afterClosed().subscribe(ok => {
-            if (ok) {
-              clearTimeout(timer);
-              let timeout = 30 * 1000
-              this.timeouts.push(setTimeout(() => {
-                this.navigateToHome();
-              }, timeout));
-              this.counter = timeout / 1000;
-              dialogExtended = true;
-              this.dialogRef = undefined;
-              this.doTimer(this.timeouts[this.timeouts.length - 1]);
-            }
-          });
-        }
-        if (dialogExtended) {
-          return;
-        }
-        if (this.dialogRef && this.dialogRef.componentInstance) {
-          this.dialogRef.componentInstance.data = data;
-          if (this.counter == 0) {
-            this.dialogRef.close();
-            this.navigateToHome();
-          }
-        }
-
-      }
-    }
-  }
-
-  ngOnDestroy(): void {
-    this.timeouts.forEach(timer => clearTimeout(timer));
   }
 
   private showError(message: string) {
