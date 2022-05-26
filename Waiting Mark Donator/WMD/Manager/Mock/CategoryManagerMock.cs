@@ -14,8 +14,8 @@ public class CategoryManagerMock : ICategoryManager
         new(3,
             new Dictionary<string, string>
             {
-                { "de", "Änderung der Zahlweise (SEPA Mandat)/Abschlagsplan" },
-                { "en", "Change of payment method (SEPA mandate)/schedule of payments" }
+                { "de", "Änderung der Zahlweise (SEPA)" },
+                { "en", "Change of payment method (SEPA)" }
             }),
         new(4, new Dictionary<string, string> { { "de", "Stammdatenänderung" }, { "en", "Change of personal Data" } }),
         new(5,

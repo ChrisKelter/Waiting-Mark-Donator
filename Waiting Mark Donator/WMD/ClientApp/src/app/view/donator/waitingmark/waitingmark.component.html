@@ -41,12 +41,12 @@
           <div class="display-6 p-2">{{'waiting_mark_component_description'|translate}}</div>
         </div>
         <div class="col-1 display-3 p-2">
-          <button (click)="cancel()" class=" btn btn-link" id="cancelButton" type="button">
+          <button (click)="cancel()" class="btn btn-link" id="cancelButton" type="button">
             <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red)"></fa-icon>
           </button>
         </div>
         <div class="col-6 text-center">
-          <qrcode [qrdata]="qrData"></qrcode>
+          <qrcode [qrdata]="qrData" [width]="300"></qrcode>
         </div>
         <div class="col-6 text-center display-6">
           <p class="">{{'wait_nr'|translate}}: <b>{{statusUpdate.waitingNumber}}</b></p>
@@ -64,9 +64,10 @@
           </div>
         </div>
         <div class="col-5">
-          <button (click)="printWaitingMark()" class=" btn btn-primary big-button" id="printButton" type="button"
+          <button (click)="printWaitingMark()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%"
+                  id="printButton" type="button"
                   [disabled]="isPrinting">
-            <fa-icon class="btnimg" size="4x" [icon]="faPrint"></fa-icon>
+            <fa-icon [icon]="faPrint"></fa-icon>
             <span> {{'print'|translate}}</span>
           </button>
         </div>
@@ -74,10 +75,11 @@
         <div class="col-1"></div>
         <div class="col-5">
 
-          <button (click)="pictureTaken()" class=" btn btn-success big-button" id="pictureTakenButton"
+          <button (click)="pictureTaken()" class="btn btn-success" style="font-size: 2.3rem; width: 100%"
+                  id="pictureTakenButton"
                   [disabled]="isPrinting"
                   type="button">
-            <fa-icon class="btnimg" size="4x" [icon]="faCamera"></fa-icon>
+            <fa-icon [icon]="faCamera"></fa-icon>
             <span> {{'picture_taken'|translate}}</span>
           </button>
         </div>
