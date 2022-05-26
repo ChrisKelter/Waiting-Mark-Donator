@@ -1,6 +1,6 @@
 import {Component, ElementRef, ViewChild} from '@angular/core';
 import {Router} from "@angular/router";
-import {faDeleteLeft, faHome} from "@fortawesome/free-solid-svg-icons";
+import {faDeleteLeft, faHome, faTimes} from "@fortawesome/free-solid-svg-icons";
 import {CancelService} from "../../../service/cancel.service";
 
 
@@ -15,6 +15,7 @@ export class CancelComponent {
   NUM_DIGITS = 9;
   faDeleteLeft = faDeleteLeft;
   faHome = faHome;
+  faTimes = faTimes;
   showSuccess = false;
   showError = false;
   loading: boolean = false;

@@ -44,7 +44,7 @@
         </div>
         <div class="col-1 display-3 p-2">
           <button (click)="cancel()" class="btn btn-link" id="cancelButton" type="button">
-            <fa-icon size="6x" [icon]="faTimes" style="color: red !important;"></fa-icon>
+            <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red)"></fa-icon>
           </button>
         </div>
         <div class="col-6 text-center">
@@ -58,7 +58,7 @@
           </p>
           <p><span>{{'waiting_time'|translate}}: </span>
             <wbr>
-            <span> <b>{{'approx'|translate}}{{waitingTimeDate | date :'H:mm'}}</b> </span>
+            <span> <b>{{'approx'|translate}}{{statusUpdate.waitingTime | date :'H:mm'}}</b> </span>
           </p>
           <div>
 
@@ -66,7 +66,9 @@
           </div>
         </div>
         <div class="col-5">
-          <button (click)="printWaitingMark()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%"  id="printButton" type="button">
+          <button (click)="printWaitingMark()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%"
+                  id="printButton" type="button"
+                  [disabled]="isPrinting">
             <fa-icon [icon]="faPrint"></fa-icon>
             <span> {{'print'|translate}}</span>
           </button>
@@ -75,7 +77,9 @@
         <div class="col-1"></div>
         <div class="col-5">
 
-          <button (click)="pictureTaken()" class="btn btn-success" style="font-size: 2.3rem; width: 100%"  id="pictureTakenButton"
+          <button (click)="pictureTaken()" class="btn btn-success" style="font-size: 2.3rem; width: 100%"
+                  id="pictureTakenButton"
+                  [disabled]="isPrinting"
                   type="button">
             <fa-icon [icon]="faCamera"></fa-icon>
             <span> {{'picture_taken'|translate}}</span>

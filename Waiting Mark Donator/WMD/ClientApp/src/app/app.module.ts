@@ -24,6 +24,7 @@ import {LanguageSwitcherComponent} from './component/language-switcher/language-
 import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {TranslateHttpLoader} from "@ngx-translate/http-loader";
 import { TimeoutDialogComponent } from './component/timeout-dialog/timeout-dialog.component';
+import {PrinterSettingsComponent} from "./view/printer-settings/printer-settings.component";
 
 
 @NgModule({
@@ -41,6 +42,7 @@ import { TimeoutDialogComponent } from './component/timeout-dialog/timeout-dialo
     ScanComponent,
     SpinnerComponent,
     LanguageSwitcherComponent,
+    PrinterSettingsComponent,
     TimeoutDialogComponent,
   ],
   imports: [
@@ -54,6 +56,7 @@ import { TimeoutDialogComponent } from './component/timeout-dialog/timeout-dialo
       {path: 'cancel', component: CancelComponent},
       {path: 'tv', component: TvComponent},
       {path: 'scan', component: ScanComponent},
+      {path: 'config', component: PrinterSettingsComponent},
       {path: '**', component: NotFoundComponent}
     ]),
     TranslateModule.forRoot({

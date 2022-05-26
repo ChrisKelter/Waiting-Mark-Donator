@@ -10,11 +10,15 @@ import {DonatorService} from "../../../service/donator.service";
 import {CancelService} from "../../../service/cancel.service";
 import {TranslateService} from "@ngx-translate/core";
 import {Subject} from "rxjs";
+import {PrinterService} from "../../../service/printer.service";
+import {DatePipe} from "@angular/common";
+import {PrintRequest} from "../../../dto/printRequest";
 
 @Component({
   selector: 'app-waitingmark',
   templateUrl: './waitingmark.component.html',
-  styleUrls: ['./waitingmark.component.css']
+  styleUrls: ['./waitingmark.component.css'],
+  providers: [DatePipe]
 })
 export class WaitingmarkComponent implements OnInit {
   resetTimeoutDialog: Subject<number> = new Subject<number>();
@@ -27,6 +31,9 @@ export class WaitingmarkComponent implements OnInit {
   timeouts: any[] = [];
   faHome = faHome;
   private id?: number;
+  private counter = 10;
+  private dialogRef: MatDialogRef<ErrorConfirmDialogComponent> | undefined
+  isPrinting = false;
 
   constructor(
     private donatorService: DonatorService,
@@ -35,13 +42,11 @@ export class WaitingmarkComponent implements OnInit {
     private matDialog: MatDialog,
     private router: Router,
     public translate: TranslateService,
+    private printerService: PrinterService,
+    private datePipe: DatePipe,
     @Inject('BASE_URL') private baseUrl: string) {
   }
 
-  get waitingTimeDate(): Date | undefined {
-    if (!this.statusUpdate?.waitingTime) return undefined;
-    return new Date(this.statusUpdate?.waitingTime * 1000);
-  }
 
   get qrData() {
     return this.baseUrl + 'scan/?id=' + this.statusUpdate?.id;
@@ -96,10 +101,87 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   printWaitingMark() {
-    // TODO: call printer and wait for print to finish
+    let request = PrintRequest.fromStatusUpdate(this.statusUpdate!, this.translate, this.datePipe);
+    this.isPrinting = true;
 
+    this.printerService.print(request).subscribe(
+      () => {
+        console.log("successfully printed");
+        this.isPrinting = false;
+        this.navigateToHome();
+      },
+      (error: Error) => {
+        console.error(error)
+        this.isPrinting = false;
+        this.showError(error.message);
+      }
+    )
+  }
+
+  navigateToHome() {
+    this.router.navigate(['select']);
+  }
+
+  delay(delay: number) {
+    return new Promise(r => {
+      setTimeout(r, delay);
+    })
+  }
+
+  async doTimer(timer: any) {
+    let dialogExtended = false;
+
+    while (this.counter > 0) {
+      await this.delay(1000);
+      this.counter = this.counter - 1;
+      if (this.counter < 10) {
+
+        let data: ConfirmData = {
+          title: 'inactivity',
+          text: this.translate.instant('inactivity_warning', {seconds: this.counter}),
+          confirm: 'extend'
+        };
+
+        if (!this.dialogRef && this.statusUpdate?.status === 'waiting') {
+          const dialogConfig = new MatDialogConfig();
+          dialogConfig.data = data;
+          this.dialogRef = this.matDialog.open(ErrorConfirmDialogComponent, dialogConfig);
+          this.dialogRef.afterClosed().subscribe(ok => {
+            if (ok) {
+              clearTimeout(timer);
+              let timeout = 30 * 1000
+              this.timeouts.push(setTimeout(() => {
+                this.navigateToHome();
+              }, timeout));
+              this.counter = timeout / 1000;
+              dialogExtended = true;
+              this.dialogRef = undefined;
+              this.doTimer(this.timeouts[this.timeouts.length - 1]);
+            }
+          });
+        }
+        if (dialogExtended) {
+          return;
+        }
+        if (this.dialogRef && this.dialogRef.componentInstance) {
+          this.dialogRef.componentInstance.data = data;
+          if (this.counter == 0) {
+            this.dialogRef.close();
+            this.navigateToHome();
+          }
+        }
+
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.timeouts.forEach(timer => clearTimeout(timer));
+  }
+
+  private showError(message: string) {
     const data: ConfirmData = {
-      text: "printer_paper_error",
+      text: message,
     };
 
     const dialogConfig = new MatDialogConfig();
@@ -120,10 +202,6 @@ export class WaitingmarkComponent implements OnInit {
           }
         );
       }
-    });
-  }
-
-  navigateToHome() {
-    this.router.navigate(['select']);
+    })
   }
 }
