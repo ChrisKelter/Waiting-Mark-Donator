@@ -41,17 +41,15 @@ JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
         {
-            var serviceProvider = builder.Services.BuildServiceProvider();
-            var keyManager = serviceProvider.GetRequiredService<IKeyManager>();
-            var config = serviceProvider.GetRequiredService<IConfiguration>();
-            var signingKey = keyManager.LoadPrivateKey().Result;
-
+            var signingKey = new KeyManager(builder.Configuration).LoadPrivateKey().Result;
+            var validAudiences = new List<string> { builder.Configuration["ValidAudience"] };
+            var validIssuer = builder.Configuration["ValidIssuer"];
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 IssuerSigningKey = signingKey,
                 RequireExpirationTime = false,
-                ValidAudiences = config.GetSection("ValidAudience").Get<List<string>>(),
-                ValidIssuer = config["ValidIssuer"],
+                ValidAudiences = validAudiences,
+                ValidIssuer = validIssuer,
                 NameClaimType = "sub",
                 ValidateAudience = true,
                 ValidateIssuer = true,

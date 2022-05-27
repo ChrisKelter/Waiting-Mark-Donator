@@ -27,7 +27,7 @@ public class AuthManager : IAuthManager
         var correct = CheckPassword(subject, password);
         if (!correct) return null;
 
-        var issuer = _config.GetValue<string>("Jwt:Issuer");
+        var issuer = _config["Jwt:Issuer"];
         var audiences = _config.GetSection("Jwt:Audience").Get<List<string>>()
             .Select(a => new Claim("aud", a));
         var claims = new[] { new Claim("sub", subject) }.Concat(audiences);
