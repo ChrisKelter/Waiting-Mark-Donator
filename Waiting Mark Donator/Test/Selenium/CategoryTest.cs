@@ -1,7 +1,9 @@
 ﻿using NUnit.Framework;
 using Test.Pom;
+using Test.Selenium.Configuration;
+using Test.Selenium.Pom;
 
-namespace Test;
+namespace Test.Selenium;
 
 public class CategoryTest : SeleniumTestBase
 {

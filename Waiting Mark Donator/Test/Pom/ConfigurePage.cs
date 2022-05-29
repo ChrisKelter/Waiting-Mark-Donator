@@ -2,7 +2,7 @@
 
 namespace Test.Pom;
 
-public class ConfigurePage : Pom
+public class ConfigurePage : Selenium.Pom.Pom
 {
     private readonly By _deviceName = By.Id("deviceName");
     private readonly By _password = By.Id("password");

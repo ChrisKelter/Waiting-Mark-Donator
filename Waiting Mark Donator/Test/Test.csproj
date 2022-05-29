@@ -4,7 +4,6 @@
         <TargetFramework>net6.0</TargetFramework>
         <Nullable>enable</Nullable>
         <WarningsAsErrors>Nullable</WarningsAsErrors>
-        <WarningsNotAsErrors>CS8618</WarningsNotAsErrors>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 
@@ -32,6 +31,19 @@
 
     <ItemGroup>
         <ProjectReference Include="..\WMD\WMD.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="SeleniumTestBase.cs"/>
+        <Compile Remove="CategoryTest.cs"/>
+        <Compile Remove="Configuration\AngularClient.cs"/>
+        <Compile Remove="Pom\WaitingMarkPage.cs"/>
+        <Compile Remove="Pom\Pom.cs"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Configuration"/>
+        <Folder Include="Pom"/>
     </ItemGroup>
 
 </Project>

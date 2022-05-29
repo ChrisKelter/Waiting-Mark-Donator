@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using NUnit.Framework;
 
-namespace Test.Configuration;
+namespace Test.Selenium.Configuration;
 
 public class AngularClient : IDisposable
 {

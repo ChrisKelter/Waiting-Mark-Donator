@@ -1,8 +1,8 @@
 ﻿using OpenQA.Selenium;
 
-namespace Test.Pom;
+namespace Test.Selenium.Pom;
 
-public class WaitingMarkPage : Pom
+public class WaitingMarkPage : Selenium.Pom.Pom
 {
     private readonly IWebElement _waitingmarkTitle;
     private readonly By _waitingmarkTitleBy = By.ClassName("waitingmark_title");

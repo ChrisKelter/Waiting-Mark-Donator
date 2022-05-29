@@ -1,16 +1,16 @@
 ﻿using System.Linq;
 using OpenQA.Selenium;
 
-namespace Test.Pom;
+namespace Test.Selenium.Pom;
 
 public class CategoryPage : Pom
 {
     private By _categoryButtonsByClassName = By.ClassName("hyphens");
-    
+
     public CategoryPage(IWebDriver driver, string root, string path = "") : base(driver, $"{root}/select{path}")
     {
     }
-    
+
     public void WaitForButtonsDisplayed() => WaitForElementDisplayed(_categoryButtonsByClassName);
 
     public void SelectCategoryByText(string text)
@@ -24,7 +24,6 @@ public class CategoryPage : Pom
                 button.Click();
             }
         }
-        
     }
 
     public void SelectCategoryByIndex(int index)

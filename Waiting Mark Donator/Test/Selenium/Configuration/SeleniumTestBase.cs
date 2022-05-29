@@ -3,9 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using Test.Configuration;
 
-namespace Test;
+namespace Test.Selenium.Configuration;
 
 public abstract class SeleniumTestBase
 {

@@ -1,8 +1,9 @@
 ﻿using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using Test.Selenium.Configuration;
 
-namespace Test.Pom;
+namespace Test.Selenium.Pom;
 
 public abstract class Pom
 {

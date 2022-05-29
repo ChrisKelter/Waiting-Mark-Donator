@@ -7,10 +7,9 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 
-namespace Test.Configuration;
+namespace Test.Selenium.Configuration;
 
 /// <summary>
 /// Creates instance of the server given in <typeparamref name="TEntryPoint"/> startup file.
@@ -46,11 +45,11 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
         builder.UseTestServer();
 
         //builder.ConfigureKestrel();
-        
+
         builder.ConfigureTestServices(services =>
-            {
-                // TODO: maybe do something
-            });
+        {
+            // TODO: maybe do something
+        });
 
         builder.UseUrls("https://127.0.0.1:7116");
     }
@@ -103,7 +102,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
             _host?.Dispose();
             TestContext.Error.WriteLine("Disposing done");
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             TestContext.Error.WriteLine(e.StackTrace);
         }
@@ -114,6 +113,4 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
         // This forces WebApplicationFactory to bootstrap the server
         using var _ = CreateDefaultClient();
     }
-    
-    
 }
