@@ -52,7 +52,7 @@ app.MapControllerRoute(
 
 app.MapFallbackToFile("index.html");
 
-// signaleR endpoints
+// signalR endpoints
 //app.UseCors("CorsPolicy");
 app.UseEndpoints(endpoints =>
 {

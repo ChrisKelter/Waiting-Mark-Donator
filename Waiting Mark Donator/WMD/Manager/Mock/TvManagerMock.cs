@@ -6,6 +6,18 @@ public class TvManagerMock : ITvManager
 {
     private readonly Random _r = new();
 
+    public IList<ActiveQueue> GetActiveQueues()
+    {
+        var n = _r.Next(10);
+        return Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList();
+    }
+
+    public IList<WaitingQueue> GetWaitingQueues()
+    {
+        var n = _r.Next(100);
+        return Enumerable.Range(0, n).Select(_ => GenerateWaitingQueue()).ToList();
+    }
+
     private ActiveQueue GenerateActiveQueue()
     {
         return new ActiveQueue(
@@ -21,17 +33,5 @@ public class TvManagerMock : ITvManager
             _r.Next(100, 1000).ToString(),
             DateTime.Now.Add(waitTime)
         );
-    }
-
-    public IList<ActiveQueue> GetActiveQueues()
-    {
-        var n = _r.Next(10);
-        return Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList();
-    }
-
-    public IList<WaitingQueue> GetWaitingQueues()
-    {
-        var n = _r.Next(100);
-        return Enumerable.Range(0, n).Select(i => GenerateWaitingQueue()).ToList();
     }
 }

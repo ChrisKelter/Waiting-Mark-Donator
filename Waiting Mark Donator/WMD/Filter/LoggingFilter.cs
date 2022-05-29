@@ -4,7 +4,7 @@ namespace WMD.Filter;
 
 public class LoggingFilter : IActionFilter
 {
-    private readonly ILogger _logger;
+    private readonly ILogger<LoggingFilter> _logger;
 
     public LoggingFilter(ILogger<LoggingFilter> logger)
     {
