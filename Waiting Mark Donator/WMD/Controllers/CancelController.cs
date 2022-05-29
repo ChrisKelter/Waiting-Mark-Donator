@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WMD.Manager;
 
 namespace WMD.Controllers;
@@ -14,9 +15,16 @@ public class CancelController : ControllerBase
         _cancelManager = cancelManager;
     }
 
+    [Authorize]
     [HttpDelete]
     public async Task Cancel([FromQuery] string cancelNumber)
     {
         await _cancelManager.Cancel(cancelNumber);
+    }
+
+    [HttpDelete("mobile")]
+    public async Task CancelMobile([FromQuery] string cancelNumber, [FromQuery] string id)
+    {
+        await _cancelManager.Cancel(cancelNumber, id);
     }
 }

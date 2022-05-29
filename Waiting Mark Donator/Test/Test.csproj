@@ -13,25 +13,25 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="DotNetSeleniumExtras.PageObjects.Core" Version="4.0.1" />
-        <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5" />
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="6.0.5" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.1.0" />
-        <PackageReference Include="NUnit" Version="3.13.3" />
-        <PackageReference Include="NUnit3TestAdapter" Version="4.2.1" />
+        <PackageReference Include="DotNetSeleniumExtras.PageObjects.Core" Version="4.0.1"/>
+        <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5"/>
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="6.0.5"/>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.1.0"/>
+        <PackageReference Include="NUnit" Version="3.13.3"/>
+        <PackageReference Include="NUnit3TestAdapter" Version="4.2.1"/>
         <PackageReference Include="coverlet.collector" Version="3.1.2">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Selenium.Firefox.WebDriver" Version="0.27.0" />
-        <PackageReference Include="Selenium.Support" Version="4.1.1" />
-        <PackageReference Include="Selenium.WebDriver" Version="4.1.1" />
-        <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="101.0.4951.4100" />
+        <PackageReference Include="Selenium.Firefox.WebDriver" Version="0.27.0"/>
+        <PackageReference Include="Selenium.Support" Version="4.1.1"/>
+        <PackageReference Include="Selenium.WebDriver" Version="4.1.1"/>
+        <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="101.0.4951.4100"/>
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\WMD\WMD.csproj" />
+        <ProjectReference Include="..\WMD\WMD.csproj"/>
     </ItemGroup>
 
 </Project>
