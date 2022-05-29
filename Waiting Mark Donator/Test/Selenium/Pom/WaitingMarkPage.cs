@@ -2,7 +2,7 @@
 
 namespace Test.Selenium.Pom;
 
-public class WaitingMarkPage : Selenium.Pom.Pom
+public class WaitingMarkPage : Pom
 {
     private readonly IWebElement _waitingmarkTitle;
     private readonly By _waitingmarkTitleBy = By.ClassName("waitingmark_title");
@@ -10,7 +10,7 @@ public class WaitingMarkPage : Selenium.Pom.Pom
     public WaitingMarkPage(IWebDriver driver, string root, string path = "") : base(driver, $"{root}/waitingmark{path}")
     {
         WaitForElementDisplayed(_waitingmarkTitleBy);
-        _waitingmarkTitle = _driver.FindElement(_waitingmarkTitleBy);
+        _waitingmarkTitle = Driver.FindElement(_waitingmarkTitleBy);
     }
 
     public void WaitForTitleDisplayed()

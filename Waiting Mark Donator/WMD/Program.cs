@@ -45,7 +45,7 @@ builder.Services.AddSwaggerGen(c =>
             Scheme = "Bearer"
         });
 
-        c.AddSecurityRequirement(new OpenApiSecurityRequirement()
+        c.AddSecurityRequirement(new OpenApiSecurityRequirement
         {
             {
                 new OpenApiSecurityScheme
@@ -57,7 +57,7 @@ builder.Services.AddSwaggerGen(c =>
                     },
                     Scheme = "oauth2",
                     Name = "Bearer",
-                    In = ParameterLocation.Header,
+                    In = ParameterLocation.Header
                 },
                 new List<string>()
             }
@@ -85,7 +85,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 NameClaimType = "sub",
                 ValidateAudience = true,
                 ValidateIssuer = true,
-                ValidateIssuerSigningKey = true,
+                ValidateIssuerSigningKey = true
             };
         }
     );

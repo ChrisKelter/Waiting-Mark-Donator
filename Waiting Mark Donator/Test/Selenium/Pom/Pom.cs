@@ -7,23 +7,23 @@ namespace Test.Selenium.Pom;
 
 public abstract class Pom
 {
-    protected IWebDriver _driver;
-    protected string _url;
+    protected readonly IWebDriver Driver;
+    protected readonly string Url;
 
     protected Pom(IWebDriver driver, string url)
     {
-        _url = url;
-        _driver = driver;
+        Url = url;
+        Driver = driver;
 
         new WebDriverWait(driver, SeleniumTestBase.DefaultTimeOut)
-            .Until(webDriver => webDriver.Url.StartsWith(_url));
+            .Until(webDriver => webDriver.Url.StartsWith(Url));
 
         WaitForReadyState();
     }
 
     protected void WaitForReadyState()
     {
-        new WebDriverWait(_driver, SeleniumTestBase.DefaultTimeOut).Until(executor =>
+        new WebDriverWait(Driver, SeleniumTestBase.DefaultTimeOut).Until(executor =>
             ((IJavaScriptExecutor) executor)
             .ExecuteScript("return document.readyState")
             .Equals("complete"));
@@ -31,11 +31,11 @@ public abstract class Pom
 
     protected static bool AllDisplayed(params IWebElement[] elements) => elements.All(e => e.Displayed);
 
-    public IWebElement? NullableElement(By by)
+    protected IWebElement? NullableElement(By by)
     {
         try
         {
-            return _driver.FindElement(by);
+            return Driver.FindElement(by);
         }
         catch (NoSuchElementException)
         {
@@ -43,10 +43,10 @@ public abstract class Pom
         }
     }
 
-    public bool ElementDisplayed(By by) => NullableElement(by)?.Displayed == true;
+    protected bool ElementDisplayed(By by) => NullableElement(by)?.Displayed == true;
 
     public void WaitForElementDisplayed(By by) =>
-        new WebDriverWait(_driver, SeleniumTestBase.DefaultTimeOut).Until(_ => ElementDisplayed(by));
+        new WebDriverWait(Driver, SeleniumTestBase.DefaultTimeOut).Until(_ => ElementDisplayed(by));
 
     public bool MessageElementCheck(By by, string summary = "", string detail = "")
     {
@@ -58,11 +58,10 @@ public abstract class Pom
             eval = detailElement?.Text == detail;
         }
 
-        if (!string.IsNullOrEmpty(summary))
-        {
-            var summaryElement = msgEl?.FindElement(By.ClassName("p-message-summary"));
-            eval = summaryElement?.Text == summary;
-        }
+        if (string.IsNullOrEmpty(summary)) return eval;
+
+        var summaryElement = msgEl?.FindElement(By.ClassName("p-message-summary"));
+        eval = summaryElement?.Text == summary;
 
         return eval;
     }

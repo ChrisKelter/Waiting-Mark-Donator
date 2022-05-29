@@ -18,17 +18,7 @@ namespace Test.Selenium.Configuration;
 /// <typeparam name="TEntryPoint">Type of the Startup.cs of which the TestServer should be created.</typeparam>
 public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<TEntryPoint> where TEntryPoint : class
 {
-    private bool _disposed;
     private IHost? _host;
-
-    public string ServerAddress
-    {
-        get
-        {
-            EnsureServer();
-            return ClientOptions.BaseAddress.ToString();
-        }
-    }
 
     public override IServiceProvider Services
     {
@@ -62,7 +52,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
 
         // Modify the host builder to use Kestrel instead
         // of TestServer so we can listen on a real address.
-        builder.ConfigureWebHost((p) => p.UseKestrel());
+        builder.ConfigureWebHost(p => p.UseKestrel());
 
         // Create and start the Kestrel server before the test server,
         // otherwise due to the way the deferred host builder works
@@ -81,7 +71,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
         var addresses = server.Features.Get<IServerAddressesFeature>();
 
         ClientOptions.BaseAddress = addresses!.Addresses
-            .Select((p) => new Uri(p))
+            .Select(p => new Uri(p))
             .Last();
 
         // Return the host that uses TestServer, rather than the real one.

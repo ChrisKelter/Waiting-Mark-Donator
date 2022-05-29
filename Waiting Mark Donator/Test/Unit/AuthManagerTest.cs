@@ -26,7 +26,7 @@ public class AuthManagerTest
             ValidIssuer = config["ValidIssuer"],
             ValidAudience = config["ValidAudience"],
             IssuerSigningKey = keyManager.LoadPrivateKey().Result,
-            ValidateLifetime = false,
+            ValidateLifetime = false
         };
     }
 

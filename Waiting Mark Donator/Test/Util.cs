@@ -6,7 +6,7 @@ namespace Test;
 
 public static class Util
 {
-    private static readonly string MainProjectMainSolutionFile = "Waiting Mark Donator.sln";
+    private const string MainProjectMainSolutionFile = "Waiting Mark Donator.sln";
 
     public static string ClientAppPath()
     {
