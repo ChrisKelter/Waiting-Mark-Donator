@@ -6,7 +6,9 @@ from escpos.exceptions import USBNotFoundError
 def printMark(category, estimatedTime, waitingmark, cancelationNr):
     Printer = None
     try:
-        Printer = printer.Usb(0x0416, 0x5011, 0)
+        # usb ids found out using: https://python-escpos.readthedocs.io/en/latest/user/usage.html
+        Printer = printer.Usb(0x1504, 0x002b, 0)
+        #Printer = printer.File("/dev/usb/lp0")
         if not Printer.is_online():
             raise PrinterOfflineError
         
