@@ -14,14 +14,18 @@ from flask_jwt_extended import jwt_required
 from flask_jwt_extended import JWTManager
 import requests
 
+from configuration import Configuration
+config = Configuration()
+backend_host = config.get_config('backend', 'host')
 
 def loadPublicKey():
-    host = "https://localhost:7116"
-    return requests.get(host + '/api/auth/publickey').text
-    # maybe use a file instead, so no outbound network traffic is necessary
-    with open('public.pem', 'r') as f:
-        return f.read()
-
+    keyfile = config.get_config('backend', 'keyfile')
+    if(keyfile != None):
+        with open(keyfile, 'r') as f:
+            return f.read()
+    else:
+        keyUrl = backend_host + '/api/auth/publickey'
+        return requests.get(keyUrl).text  
 
 class ErrorCode(IntEnum):
     PAPER_EMPTY = 520
@@ -30,7 +34,7 @@ class ErrorCode(IntEnum):
 
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[backend_host])
 
 jwt = JWTManager(app)
 app.config["JWT_PUBLIC_KEY"] = loadPublicKey()
