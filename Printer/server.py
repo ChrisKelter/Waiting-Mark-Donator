@@ -54,7 +54,7 @@ def info_page():
 
 
 @app.route('/print', methods=['POST'])
-@jwt_required
+@jwt_required()
 def print_thermal():
     content_type = request.headers.get('Content-Type')
     if content_type == 'application/json':
@@ -74,7 +74,7 @@ def print_thermal():
             return "printer not found or not plugged in", int(
                 ErrorCode.PRINTER_NOT_FOUND)
         except Exception:
-            return "Unexepcted error!", 500
+            return "Unexpected error!", 500
 
     else:
         return 'Content-Type not supported!', 406

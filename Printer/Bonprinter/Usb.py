@@ -1,5 +1,6 @@
 from escpos import *
 from escpos.exceptions import USBNotFoundError
+from usb.core import NoBackendError
 
 from .Exceptions import PaperEmptyError, PrinterNotFoundError, PrinterOfflineError
 
@@ -10,14 +11,25 @@ def print_mark(category, estimated_time, waitingmark, cancellation_nr):
         # usb ids found out using: https://python-escpos.readthedocs.io/en/latest/user/usage.html
         Printer = printer.Usb(0x1504, 0x002b, 0)
         # Printer = printer.File("/dev/usb/lp0")
-        if not Printer.is_online():
+
+        # printer might not support these operations
+        online = True
+        paper_status = 2
+        try:
+            online = Printer.is_online()
+            paper_status = Printer.paper_status()
+        except Exception as e:
+            print("could not get printer details")
+            print(type(e), e)
+
+        if not online:
             raise PrinterOfflineError
 
         # paper is almost empty
-        if Printer.paper_status() == 1:
+        if paper_status == 1:
             print("paper is almost empty")
 
-        if Printer.paper_status() == 0:
+        if paper_status == 0:
             raise PaperEmptyError
 
         # START PRINTING:
@@ -40,16 +52,15 @@ def print_mark(category, estimated_time, waitingmark, cancellation_nr):
         Printer.text("\n\n\n")
         Printer.cut()
 
-        Printer.close()
-
-    except USBNotFoundError:
-        if Printer is not None:
-            Printer.close()
+    except (USBNotFoundError, NoBackendError):
         raise PrinterNotFoundError
 
     except (PaperEmptyError, PrinterOfflineError):
+        raise  # re raises the previous exception
+    except Exception as e:
+        print(type(e), e)
+        # if unknown exception happened, assume that the paper is empty until other possible reasons are found
+        raise PaperEmptyError
+    finally:
         if Printer is not None:
             Printer.close()
-        raise  # re raises the previous exception
-    except Exception:
-        raise

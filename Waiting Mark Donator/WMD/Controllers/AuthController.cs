@@ -25,6 +25,6 @@ public class AuthController : ControllerBase
         return new TokenResponse(authToken);
     }
 
-    [HttpGet("public.pem")]
+    [HttpGet("publickey")]
     public Task<string> PublicKey() => _keyManager.GetPublicKey();
 }
