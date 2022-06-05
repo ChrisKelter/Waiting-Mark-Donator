@@ -55,6 +55,14 @@ export class PrinterService {
     );
   }
 
+  checkConnection(): Observable<boolean> {
+    return this.http.get<boolean>(this.loadConfiguration().host).pipe(
+      catchError((err) => {
+          return of(err?.status == 200);
+        }
+      ));
+  }
+
   private notifyError(errorCode: string) {
     console.warn("TODO: notify backend about printer error", errorCode);
     // TODO: notify backend about printer error
