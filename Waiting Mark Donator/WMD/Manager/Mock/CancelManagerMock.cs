@@ -6,4 +6,10 @@ public class CancelManagerMock : ICancelManager
     {
         return Task.CompletedTask;
     }
+
+    public Task Cancel(string cancelNumber, string id)
+    {
+        // Backend should check that the cancel number matches the mark with the id
+        return Task.CompletedTask;
+    }
 }

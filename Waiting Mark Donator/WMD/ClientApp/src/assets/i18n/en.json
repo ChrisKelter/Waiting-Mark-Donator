@@ -34,5 +34,5 @@
   "PAPER_EMPTY": "The printer ran out of paper. The staff is already informed",
   "PRINTER_OFFLINE": "The printer is offline. The staff is already informed",
   "PRINTER_NOT_FOUND": "The printer could not be found. The staff is already informed",
-  "PRINTER_UNKNOWN_ERROR": "Ann error occured while printing. The staff is already informed"
+  "PRINTER_UNKNOWN_ERROR": "An error occured while printing. The staff is already informed"
 }

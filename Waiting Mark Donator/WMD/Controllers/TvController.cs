@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using WMD.Dto;
 using WMD.Hubs;
@@ -6,6 +7,7 @@ using WMD.Manager;
 
 namespace WMD.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class TvController : ControllerBase
@@ -32,6 +34,7 @@ public class TvController : ControllerBase
     }
 
     // TODO: remove later only for manual testing to force create new queues
+    [AllowAnonymous]
     [HttpGet("trigger")]
     public async Task Trigger()
     {

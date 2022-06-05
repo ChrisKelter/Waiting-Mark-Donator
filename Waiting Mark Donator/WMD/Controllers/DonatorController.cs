@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WMD.Dto;
 using WMD.Manager;
 
 namespace WMD.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class DonatorController : ControllerBase
