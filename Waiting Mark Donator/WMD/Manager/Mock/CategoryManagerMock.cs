@@ -14,12 +14,12 @@ public class CategoryManagerMock : ICategoryManager
         new(3,
             new Dictionary<string, string>
             {
-                { "de", "Änderung der Zahlweise (SEPA)" },
+                { "de", "Aenderung der Zahlweise (SEPA)" },
                 { "en", "Change of payment method (SEPA)" }
             }),
-        new(4, new Dictionary<string, string> { { "de", "Stammdatenänderung" }, { "en", "Change of personal Data" } }),
+        new(4, new Dictionary<string, string> { { "de", "Stammdatenaenderung" }, { "en", "Change of personal Data" } }),
         new(5,
-            new Dictionary<string, string> { { "de", "Hauseigentümerwechsel" }, { "en", "Change of homeownership" } }),
+            new Dictionary<string, string> { { "de", "Hauseigentuemerwechsel" }, { "en", "Change of homeownership" } }),
         new(6,
             new Dictionary<string, string>
                 { { "de", "Anmeldung Gewerbekunden" }, { "en", "Registration commercial customers" } })
