@@ -4,6 +4,7 @@ import {Observable, of} from "rxjs";
 import {PrinterConfiguration} from "../dto/printerConfiguration";
 import {PrintRequest} from "../dto/printRequest";
 import {catchError} from "rxjs/operators";
+import {AuthService} from "./auth.service";
 
 const USE_CUPS_KEY = 'use_cups';
 const PRINTER_HOST_KEY = 'printer_host';
@@ -15,14 +16,14 @@ const PRINTER_HOST_KEY = 'printer_host';
 export class PrinterService {
 
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private authService: AuthService) {
   }
 
 
   loadConfiguration(): PrinterConfiguration {
     return new PrinterConfiguration(
       localStorage.getItem(USE_CUPS_KEY) == 'true' ?? true,
-      localStorage.getItem(PRINTER_HOST_KEY) ?? 'localhost:5000');
+      localStorage.getItem(PRINTER_HOST_KEY) ?? 'http://localhost:5000');
   }
 
   saveConfiguration(configuration: PrinterConfiguration) {
@@ -34,7 +35,7 @@ export class PrinterService {
     const configuration = this.loadConfiguration();
     const endpoint = configuration.useCups ? 'printCups' : 'print'
     const url = `${configuration.host}/${endpoint}`;
-    return this.http.post<void>(url, printData).pipe(
+    return this.http.post<void>(url, printData, {headers: this.authService.authHeader()}).pipe(
       catchError((err) => {
         if (err.status == 200) {
           return of(void 0);
