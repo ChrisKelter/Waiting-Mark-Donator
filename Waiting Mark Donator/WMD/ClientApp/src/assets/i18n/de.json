@@ -30,7 +30,7 @@
   "inactivity": "Inaktivität",
   "inactivity_warning": "In {{seconds}} Sekunden schließt sich diese Seite automatisch, wenn Sie mehr Zeit brauchen, dann klicken Sie auf 'Verlängern'",
   "extend": "Verlängern",
-  "no": "Nein.",
+  "no": "Nein",
   "PAPER_EMPTY": "Der Drucker hat kein Papier mehr. Das Servicepersonal wurde bereits kontaktiert",
   "PRINTER_OFFLINE": "Der Drucker ist offline. Das Servicepersonal wurde bereits kontaktiert",
   "PRINTER_NOT_FOUND": "Der Drucker konnte nicht gefunden werden. Das Servicepersonal wurde bereits kontaktiert",
