@@ -34,6 +34,9 @@ export class CategoryComponent implements OnInit {
       (error: any) => {
         console.error(error);
         this.error = error.message;
+        if (error.status == 401) {
+          this.router.navigate(['/config']);
+        }
       }
     );
   }
