@@ -3,8 +3,11 @@
 ## Installation
 
 ```sh
+#install cups
+sudo apt-get install libcups2-dev
+
 # install pipenv
-pip3 install - -user pipenv
+pip3 install --user pipenv
 
 # install packages specified in pip file
 pipenv install

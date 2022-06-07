@@ -1,42 +1,84 @@
-<main>
-  <div class="row justify-content-center">
-    <form (ngSubmit)="saveConfig()" *ngIf="configuration">
-      <div>
-        <label for="host">Printer Host</label>
-        <input type="text" class="form-control" name="host" id="host" placeholder="Enter host of printer"
-               [(ngModel)]="configuration.host">
-      </div>
+<main class="p-3">
 
-      <div>
-        <input type="checkbox" class="custom-control-input" name="useCups" id="useCups"
-               [(ngModel)]="configuration.useCups">
-        <label class="custom-control-label" for="useCups">Use CUPS</label>
-      </div>
-
-      <button type="submit" class="btn btn-primary">Speichern</button>
-    </form>
-
-    <hr>
-    <form (ngSubmit)="login(deviceName.value, password.value)" *ngIf="!isAuthenticated">
-      <div>
-        <label for="host">Device Name</label>
-        <input type="text" class="form-control" name="deviceName" id="deviceName" #deviceName
-               placeholder="Enter device name" required>
-      </div>
-      <div>
-        <label for="password">Password</label>
-        <input type="password" class="form-control" name="password" id="password" #password required>
-      </div>
-      <button type="submit" class="btn btn-primary" id="loginButton">Login</button>
-    </form>
-    <form (ngSubmit)="logout()" *ngIf="isAuthenticated">
-      <button type="submit" class="btn btn-danger" id="logoutButton">Logout</button>
-    </form>
-    <div class="alert alert-danger" role="alert" *ngIf="error">
-      {{error}}
+  <div class="row">
+    <div class="col-5 display-3 p-2">Settings</div>
+    <div class="col-6 text-end">
+      <app-logo class="p-2 align-self-end"></app-logo>
     </div>
-    <div class="alert alert-success" role="alert" *ngIf="success">
-      {{success}}
+    <div class="col-1 display-3 p-2">
+      <button (click)="navigateToHome()" class="btn btn-link" id="backButton" type="button">
+        <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red);"></fa-icon>
+      </button>
+    </div>
+  </div>
+  <div class="row justify-content-center">
+    <div>
+      <h1>Authentication</h1>
+      <ng-container *ngIf="isAuthenticated">
+        <div class="alert alert-success" role="alert">
+          Authenticated
+        </div>
+        <form (ngSubmit)="logout()">
+          <button type="submit" class="btn btn-danger" id="logoutButton">Logout</button>
+        </form>
+      </ng-container>
+
+      <form (ngSubmit)="login(deviceName.value, password.value)" *ngIf="!isAuthenticated">
+        <p>Enter a name for this device and the administrator password to be able to use the donator and printer.</p>
+        <div class="mb-3 row">
+          <label for="host" class="col-sm-2 col-form-label">Device Name</label>
+          <div class="col-auto">
+            <input type="text" class="form-control" name="deviceName" id="deviceName" #deviceName required>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label for="password" class="col-sm-2 col-form-label">Password</label>
+          <div class="col-auto">
+            <input type="password" class="form-control" name="password" id="password" #password required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginButton">
+          Login
+        </button>
+      </form>
+
+      <div class="alert alert-danger mt-3" role="alert" *ngIf="error">
+        {{error}}
+      </div>
+    </div>
+    <hr class="mt-5 mb-5">
+    <div>
+      <h1>Printer Configuration</h1>
+      <form (ngSubmit)="saveConfig()" *ngIf="configuration">
+        <div class="mb-3 row">
+          <label for="host" class="col-sm-2 col-form-label">Printer Host</label>
+          <div class="col-auto">
+            <div class="input-group">
+              <input type="text"
+                     class="form-control"
+                     name="host"
+                     id="host"
+                     placeholder="Enter host of printer"
+                     [ngClass]="printerConnected?'is-valid':'is-invalid'"
+                     [(ngModel)]="configuration.host">
+            </div>
+          </div>
+        </div>
+        <div class="mb-3 row">
+          <label for="isThermal" class="col-sm-2 col-form-label">Thermal Printer</label>
+          <div class="col-auto">
+            <div class="form-check form-switch">
+              <input type="checkbox"
+                     class="form-check-input"
+                     name="isThermal"
+                     id="isThermal"
+                     [(ngModel)]="configuration.isThermal">
+            </div>
+
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="configChanged()">Speichern</button>
+      </form>
     </div>
   </div>
 </main>
