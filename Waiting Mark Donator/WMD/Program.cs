@@ -1,4 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
+using DSCP.Manager;
+using DSCP.Manager.impl;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using WMD.Filter;
@@ -27,6 +29,8 @@ builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
+builder.Services.AddScoped<IMailManager, MailManager>();
+builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 
 builder.Services.AddControllersWithViews(options =>
 {

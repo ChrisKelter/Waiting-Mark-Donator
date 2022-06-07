@@ -1,10 +1,11 @@
-import {Injectable} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import {Observable, of} from "rxjs";
-import {PrinterConfiguration} from "../dto/printerConfiguration";
-import {PrintRequest} from "../dto/printRequest";
-import {catchError} from "rxjs/operators";
-import {AuthService} from "./auth.service";
+import { Injectable } from '@angular/core';
+import { HttpClient } from "@angular/common/http";
+import { Observable, of } from "rxjs";
+import { PrinterConfiguration } from "../dto/printerConfiguration";
+import { PrintRequest } from "../dto/printRequest";
+import { catchError } from "rxjs/operators";
+import { AuthService } from "./auth.service";
+import { ErrorMessage } from '../dto/errorMessage';
 
 const USE_CUPS_KEY = 'use_cups';
 const PRINTER_HOST_KEY = 'printer_host';
@@ -35,12 +36,12 @@ export class PrinterService {
     const configuration = this.loadConfiguration();
     const endpoint = configuration.useCups ? 'printCups' : 'print'
     const url = `${configuration.host}/${endpoint}`;
-    return this.http.post<void>(url, printData, {headers: this.authService.authHeader()}).pipe(
+    return this.http.post<void>(url, printData, { headers: this.authService.authHeader() }).pipe(
       catchError((err) => {
         if (err.status == 200) {
           return of(void 0);
         }
-        this.notifyError(err.status);
+        this.notifyError(String(err.status));
         switch (err.status) {
           case ErrorCode.PAPER_EMPTY:
             throw new Error('PAPER_EMPTY');
@@ -55,13 +56,22 @@ export class PrinterService {
     );
   }
 
-  private notifyError(errorCode: string) {
-    console.warn("TODO: notify backend about printer error", errorCode);
-    // TODO: notify backend about printer error
-    const body = {
-      errorCode,
-      configuration: this.loadConfiguration()
+  private notifyError(errorMes: string) {
+
+    const configuration = this.loadConfiguration();
+
+    const request: ErrorMessage = {
+      errorMessage: errorMes,
+      useCups: configuration.useCups,
+      host: configuration.host
     }
+
+    this.http.post("api/donator/error", request).subscribe(
+      (data) => {
+        console.log(data);
+      }
+    );
+
   }
 }
 
