@@ -10,3 +10,4 @@ def printMarkCups(filePath):
     # wait until printed
     while conn.getJobs().get(print_id, None):
         sleep(1)
+        print(conn.getJobs().get(print_id, None))

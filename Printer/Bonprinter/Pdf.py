@@ -1,4 +1,6 @@
+from nis import cat
 from fpdf import FPDF
+from unidecode import unidecode
   
 
 def createBon(category, estimatedTime, waitingmark, cancelationNr):
@@ -9,7 +11,9 @@ def createBon(category, estimatedTime, waitingmark, cancelationNr):
     
     # set style and size of font 
     pdf.set_font("Arial", size = 15)
-    
+    category = unidecode(category)
+    estimatedTime = unidecode(estimatedTime)
+
     # create a cell
     pdf.cell(200, 10, txt = category, ln = 1, align = 'C')
     
@@ -21,6 +25,6 @@ def createBon(category, estimatedTime, waitingmark, cancelationNr):
     pdf.set_font("Arial", size = 10)
     pdf.cell(200, 10, txt = estimatedTime, ln = 2, align = 'l')
     pdf.cell(200, 10, txt = cancelationNr, ln = 2, align = 'l')
-    
+
     # save the pdf with name .pdf
     pdf.output("bon.pdf")
