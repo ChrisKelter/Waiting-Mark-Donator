@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {PrinterService} from "../../service/printer.service";
 import {PrinterConfiguration} from "../../dto/printerConfiguration";
 import {AuthService} from "../../service/auth.service";
+import {Router} from "@angular/router";
+import {faTimes} from '@fortawesome/free-solid-svg-icons';
 
 
 @Component({
@@ -16,11 +18,12 @@ export class PrinterSettingsComponent implements OnInit {
   isAuthenticated = false;
   error = "";
   printerConnected = false;
-  dot = "&#9679;";
+  faTimes = faTimes;
 
-  constructor(private printService: PrinterService, private authService: AuthService) {
+  constructor(private printService: PrinterService,
+              private authService: AuthService,
+              private router: Router) {
   }
-
 
   ngOnInit(): void {
     this.configuration = this.printService.loadConfiguration();
@@ -44,6 +47,10 @@ export class PrinterSettingsComponent implements OnInit {
 
   login(subject: string, password: string) {
     this.error = "";
+    if (subject.length == 0 || password.length == 0) {
+      this.error = "Device Name and Password are required";
+      return;
+    }
     this.authService.token(subject, password).subscribe(() => {
         this.isAuthenticated = this.authService.isAuthenticated();
       },
@@ -55,5 +62,9 @@ export class PrinterSettingsComponent implements OnInit {
   logout() {
     this.authService.logout();
     this.isAuthenticated = this.authService.isAuthenticated();
+  }
+
+  navigateToHome() {
+    this.router.navigate(['/select']);
   }
 }
