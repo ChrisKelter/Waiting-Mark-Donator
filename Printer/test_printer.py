@@ -1,8 +1,8 @@
-from Bonprinter.Usb import printMark
 from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
+from Bonprinter.Usb import print_mark
 
 try:
-    printMark(category="Test", estimatedTime="22min ", waitingmark=2004, cancelationNr=232334)
+    print_mark(category="Test", estimated_time="22min ", waitingmark=2004, cancellation_nr=232334)
 except PaperEmptyError:
     print("paper is empty")
 except PrinterOfflineError:
@@ -11,5 +11,3 @@ except PrinterNotFoundError:
     print("printer not connected")
 except Exception:
     print("Other error")
-
-

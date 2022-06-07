@@ -20,7 +20,7 @@ public class KeyManager : IKeyManager
         var keyDirectory = configuration["KeyDirectory"] ??
                            throw new MissingFieldException("KeyDirectory not configured");
         _privateKeyFile = Path.Combine(keyDirectory, "private.pem");
-        _publicKeyFile = Path.Combine(keyDirectory, "/public.pem");
+        _publicKeyFile = Path.Combine(keyDirectory, "public.pem");
     }
 
     public async Task<RsaSecurityKey> LoadPrivateKey()

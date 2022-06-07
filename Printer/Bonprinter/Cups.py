@@ -1,12 +1,13 @@
-import cups
 from time import sleep
 
+import cups
 
-def printMarkCups(filePath):
+
+def print_mark_cups(file_path):
     conn = cups.Connection()
     printers = conn.getPrinters()
     printer_name = next(iter(printers))
-    print_id = conn.printFile(printer_name,filePath,"",{}) 
+    print_id = conn.printFile(printer_name, file_path, "", {})
     # wait until printed
     while conn.getJobs().get(print_id, None):
         sleep(1)
