@@ -76,7 +76,7 @@ export class MobileComponent implements OnInit {
     const ref = this.matDialog.open(DeleteConfirmDialogComponent, dialogConfig);
     ref.afterClosed().subscribe(ok => {
       if (ok) {
-        this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
+        this.cancelService.cancelMobile(this.statusUpdate?.cancelNumber!, this.id!).subscribe(
           () => {
             if (this.statusUpdate) this.statusUpdate.status = "canceled";
             console.info("Canceled");

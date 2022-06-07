@@ -12,7 +12,15 @@ export class CancelService extends AbstractApiService {
   }
 
   public cancel(cancelNumber: string) {
-    let params = new HttpParams().set("cancelNumber", cancelNumber);
+    let params = new HttpParams()
+      .set("cancelNumber", cancelNumber);
     return this.apiService.delete(this.endpoint(), params);
+  }
+
+  public cancelMobile(cancelNumber: string, id: string) {
+    let params = new HttpParams()
+      .set("cancelNumber", cancelNumber)
+      .set("id", id);
+    return this.apiService.delete(this.endpoint("/mobile"), params);
   }
 }
