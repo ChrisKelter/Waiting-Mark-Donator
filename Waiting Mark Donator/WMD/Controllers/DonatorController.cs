@@ -44,7 +44,7 @@ public class DonatorController : ControllerBase
 
         try
         {   
-            await _mailManager.SendMail(new EmailModel("Eduard Frankford", "eduard.frankford@gmail.com", "Problem with printer", "Error Code: " + dto.errorMessage + "\nConfiguration details: \n  Host:" +dto.host + "\n  Use Cups: " +dto.useCups ));
+            await _mailManager.SendMail(new EmailModel("Eduard Frankford", "eduard.frankford@gmail.com", "Problem with printer", "Error Code: " + dto.errorMessage + "\nConfiguration details: \n  Host:" +dto.host + "\n  Use Cups: " +dto.isThermal ));
             return Ok();
         }
 

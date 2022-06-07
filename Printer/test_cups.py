@@ -1,9 +1,11 @@
-from Bonprinter.Pdf import createBon
-from Bonprinter.Cups import printMarkCups
 import os
+
+from Bonprinter.Cups import print_mark_cups
+from Bonprinter.Pdf import create_bon
 
 waitingmark = 2004
 
-createBon(category="Test", estimatedTime="22min ", waitingmark=waitingmark, cancelationNr=232334)
-printMarkCups("bon.pdf")
+create_bon(category="Test", estimated_time="22min ",
+           waitingmark=waitingmark, cancellation_nr=232334)
+print_mark_cups("bon.pdf")
 os.unlink("bon.pdf")

@@ -1,6 +1,6 @@
 export class PrinterConfiguration {
   constructor(
-    public useCups: boolean,
+    public isThermal: boolean,
     public host: string
   ) {
   }

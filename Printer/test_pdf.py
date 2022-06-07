@@ -1,3 +1,3 @@
-from Bonprinter.Pdf import createBon
+from Bonprinter.Pdf import create_bon
 
-createBon(category="Test", estimatedTime="22min ", waitingmark=2004, cancelationNr=232334)
+create_bon(category="Test", estimated_time="22min ", waitingmark=2004, cancellation_nr=232334)

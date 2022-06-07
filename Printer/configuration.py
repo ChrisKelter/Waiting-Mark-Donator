@@ -1,5 +1,6 @@
 import configparser
 
+
 class Configuration:
     def __init__(self, config_file='config.ini'):
         self.config = configparser.ConfigParser()

@@ -2,6 +2,6 @@ import { PrinterConfiguration } from "./printerConfiguration";
 
 export interface ErrorMessage {
     errorMessage : string;
-    useCups : boolean;
+    isThermal : boolean;
     host: string;
 }
