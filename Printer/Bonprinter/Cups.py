@@ -11,7 +11,4 @@ def print_mark_cups(file_path):
     # wait until printed
     while conn.getJobs().get(print_id, None):
         sleep(1)
-<<<<<<< HEAD
         print(conn.getJobs().get(print_id, None))
-=======
->>>>>>> main
