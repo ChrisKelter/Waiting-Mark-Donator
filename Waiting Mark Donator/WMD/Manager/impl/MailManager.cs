@@ -17,9 +17,8 @@ public class MailManager : IMailManager
     private readonly string _emailRecipient;
 
     private readonly string _emailRecipientName;
-    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public MailManager(IConfiguration configuration, IHttpContextAccessor httpContextAccessor)
+    public MailManager(IConfiguration configuration)
     {
         _senderName = configuration["Mail:SenderName"];
         _senderEmail = configuration["Mail:SenderEmail"];
@@ -30,7 +29,6 @@ public class MailManager : IMailManager
         _emailUsername = configuration["Mail:EmailUsername"];
         _emailRecipient = configuration["Mail:EmailRecipient"];
         _emailRecipientName = configuration["Mail:EmailRecipientName"];
-        _httpContextAccessor = httpContextAccessor;
 
     }
 
