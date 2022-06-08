@@ -8,7 +8,4 @@ import {Component} from '@angular/core';
 export class LogoComponent {
   imagePath: string = "assets/wsw.png";
   name: string = "Elberfeld";
-
-  constructor() {
-  }
 }

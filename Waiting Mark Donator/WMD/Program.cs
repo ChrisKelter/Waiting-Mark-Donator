@@ -84,6 +84,9 @@ app.Run();
 
 // so we can used for testing
 // Details see: https://docs.microsoft.com/en-us/aspnet/core/migration/50-to-60-samples?view=aspnetcore-6.0
-public partial class Program
+namespace WMD
 {
+    public partial class Program
+    {
+    }
 }

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Test.Configuration;
+using WMD;
 using WMD.Manager;
 
 namespace Test;

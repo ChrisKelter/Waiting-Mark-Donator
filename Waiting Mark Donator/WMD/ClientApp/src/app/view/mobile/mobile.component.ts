@@ -43,6 +43,7 @@ export class MobileComponent implements OnInit {
         return;
       }
       this.mobileService.joinGroup(this.id).subscribe(() => {
+        // successfully joined group
       }, error => {
         console.error(error);
       });

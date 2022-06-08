@@ -20,7 +20,7 @@ export class Translatable {
     }
 
     return this.translated(lang);
-  };
+  }
 
   translated(language: string): string | undefined {
     const translated = this.value.get(language);
