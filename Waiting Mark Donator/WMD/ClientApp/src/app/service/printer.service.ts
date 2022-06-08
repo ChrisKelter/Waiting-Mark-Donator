@@ -72,13 +72,10 @@ export class PrinterService extends AbstractApiService{
     const request: ErrorMessage = {
       errorMessage: errorMes,
       isThermal: configuration.isThermal,
-      host: configuration.host}
+      host: configuration.host
+    }
 
-      this.apiService.post<void>(this.endpoint("/error"), request).subscribe(
-      (data) => {
-        console.log(data);
-      }
-    );
+    this.apiService.post<void>(this.endpoint("/error"), request).subscribe();
   }
 }
 
