@@ -6,6 +6,7 @@ import { PrintRequest } from "../dto/printRequest";
 import { catchError } from "rxjs/operators";
 import { AuthService } from "./auth.service";
 import { ErrorMessage } from '../dto/errorMessage';
+import { AbstractApiService, ApiService } from './api.service';
 
 const USE_CUPS_KEY = 'use_cups';
 const PRINTER_HOST_KEY = 'printer_host';
@@ -14,10 +15,11 @@ const PRINTER_HOST_KEY = 'printer_host';
 @Injectable({
   providedIn: 'root'
 })
-export class PrinterService {
+export class PrinterService extends AbstractApiService{
 
 
-  constructor(private http: HttpClient, private authService: AuthService) {
+  constructor(private apiService: ApiService, private http: HttpClient, private authService: AuthService) {
+    super("/printer");
   }
 
 
@@ -72,12 +74,11 @@ export class PrinterService {
       isThermal: configuration.isThermal,
       host: configuration.host}
 
-    this.http.post("api/donator/error", request).subscribe(
+      this.apiService.post<void>(this.endpoint("/error"), request).subscribe(
       (data) => {
         console.log(data);
       }
     );
-
   }
 }
 
