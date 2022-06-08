@@ -19,14 +19,20 @@ public class PrinterController : ControllerBase
         _mailManager = mailManager;
     }
 
-    [Authorize]
     [HttpPost("error")]
     public async Task<ActionResult<ErrorCodeDto>> HandleError([FromBody] ErrorCodeDto dto)
     {
-
         try
         {
-            await _mailManager.SendMail(new EmailModel("Problem with printer", "Error Code: " + dto.errorMessage + "\nConfiguration details: \n  Host:" + dto.host + "\n  Use Thermal: " + dto.isThermal));
+            var mailBody =
+                "Error Code: " + dto.errorMessage + "<br />" +
+                "Configuration details:" +
+                "<ul>" +
+                "<li> Device name: " + User.Identity?.Name + "<br />" +
+                "<li> Host: " + dto.host + "<br />" +
+                "<li> Use Thermal: " + dto.isThermal;
+            var emailModel = new EmailModel("Problem with printer", mailBody);
+            await _mailManager.SendMail(emailModel);
             return Ok();
         }
 
