@@ -8,7 +8,7 @@ import { AuthService } from "./auth.service";
 import { ErrorMessage } from '../dto/errorMessage';
 import { AbstractApiService, ApiService } from './api.service';
 
-const USE_CUPS_KEY = 'use_cups';
+const IS_THERMAL_KEY = 'printer_thermal';
 const PRINTER_HOST_KEY = 'printer_host';
 
 
@@ -25,12 +25,12 @@ export class PrinterService extends AbstractApiService{
 
   loadConfiguration(): PrinterConfiguration {
     return new PrinterConfiguration(
-      localStorage.getItem(USE_CUPS_KEY) == 'true' ?? true,
+      localStorage.getItem(IS_THERMAL_KEY) == 'true' ?? true,
       localStorage.getItem(PRINTER_HOST_KEY) ?? 'http://localhost:5000');
   }
 
   saveConfiguration(configuration: PrinterConfiguration) {
-    localStorage.setItem(USE_CUPS_KEY, configuration.isThermal ? 'true' : 'false');
+    localStorage.setItem(IS_THERMAL_KEY, configuration.isThermal ? 'true' : 'false');
     localStorage.setItem(PRINTER_HOST_KEY, configuration.host);
   }
 
