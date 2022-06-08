@@ -9,14 +9,11 @@ python-escpos = "*"
 fpdf = "*"
 pycups = "*"
 flask-cors = "*"
-<<<<<<< HEAD
 unidecode = "*"
-=======
 flask-jwt-extended = "*"
 cryptography = "*"
 requests = "*"
 importlib-metadata = "*"
->>>>>>> main
 
 [dev-packages]
 autopep8 = "*"
