@@ -16,7 +16,6 @@ export class PrintRequest {
     let estimatedTime = translate.instant('estimated_time_until')! + ": " + datePipe.transform(statusUpdate.waitingTimeDate, 'H:mm')!;
     let waitingMark = statusUpdate?.waitingNumber!;
     let cancelationNr = translate.instant('cancel_number')! + ": " + statusUpdate?.cancelNumber!;
-    console.log(category);
     
 
     return new PrintRequest(
