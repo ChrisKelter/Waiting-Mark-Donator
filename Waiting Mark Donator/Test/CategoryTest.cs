@@ -5,13 +5,13 @@ namespace Test;
 
 public class CategoryTest : SeleniumTestBase
 {
-    private readonly string _selectUrl = RootUrl + "/select";
-    private readonly string _configUrl = RootUrl + "/config";
+    private const string SelectUrl = RootUrl + "/select";
+    private const string ConfigUrl = RootUrl + "/config";
 
     [SetUp]
     public void Setup()
     {
-        Driver.Navigate().GoToUrl(_configUrl);
+        Driver.Navigate().GoToUrl(ConfigUrl);
         var configPage = new ConfigurePage(Driver, RootUrl);
         configPage.Login("selenium-test-device", "Passwd1!");
     }
@@ -19,7 +19,7 @@ public class CategoryTest : SeleniumTestBase
     [Test]
     public void SelectFirstElement()
     {
-        Driver.Navigate().GoToUrl(_selectUrl);
+        Driver.Navigate().GoToUrl(SelectUrl);
         var categoryPage = new CategoryPage(Driver, RootUrl);
         categoryPage.WaitForButtonsDisplayed();
         categoryPage.SelectCategoryByIndex(0);

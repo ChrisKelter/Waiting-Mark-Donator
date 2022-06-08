@@ -10,9 +10,9 @@ namespace Test;
 public class Unit
 {
     [Test]
-    public async Task testKeysArePresent()
+    public async Task TestKeysArePresent()
     {
-        using var factory = new SeleniumWebApplicationFactory<Program>();
+        await using var factory = new SeleniumWebApplicationFactory<Program>();
         using var scope = factory.Services.CreateScope();
 
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();

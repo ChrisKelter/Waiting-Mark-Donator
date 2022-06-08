@@ -8,7 +8,7 @@ using NUnit.Framework;
 
 namespace Test.Configuration;
 
-public class AngularClient : IDisposable
+public sealed class AngularClient : IDisposable
 {
     private Process? _process;
 
@@ -27,7 +27,7 @@ public class AngularClient : IDisposable
             WorkingDirectory = Util.ClientAppPath(),
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            RedirectStandardInput = true,
+            RedirectStandardInput = true
         });
 
         if (_process == null) completionSource.SetException(new Exception("[AngularClient] could not start node"));
@@ -64,18 +64,21 @@ public class AngularClient : IDisposable
 
     public void Dispose()
     {
+        GC.SuppressFinalize(this);
         TestContext.Error.WriteLine("Disposing Angular client");
         try
         {
-            if (_process != null)
-            {
-                _process.CancelOutputRead();
-                _process.CancelErrorRead();
-                _process.Kill(true);
-                _process.Dispose();
-            }
+            if (_process == null) return;
+            _process.CancelOutputRead();
+            _process.CancelErrorRead();
+            _process.Kill(true);
+            _process.Dispose();
         }
-        catch { }
+        catch (Exception e)
+        {
+            TestContext.Error.WriteLine("Disposing Angular failed ");
+            TestContext.Error.WriteLine(e);
+        }
     }
 
     ~AngularClient()
@@ -87,25 +90,19 @@ public class AngularClient : IDisposable
     /// https://stackoverflow.com/questions/12392913/process-start-and-path-environment-variable
     /// </summary>
     /// <returns></returns>
-    public static string DetermineNpmCommand()
+    private static string DetermineNpmCommand()
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return "npm";
 
         var environmentPath = Environment.GetEnvironmentVariable("PATH");
-        if (environmentPath is not null)
-        {
-            var paths = environmentPath.Split(';');
-            var npmCommand = paths.Select(x => Path.Combine(x, "npm.cmd"))
-                .Where(File.Exists)
-                .FirstOrDefault();
+        if (environmentPath is null) return "npm";
 
-            return npmCommand ?? "npm";
-        }
-
-        return "npm";
+        return environmentPath.Split(';')
+            .Select(x => Path.Combine(x, "npm.cmd"))
+            .FirstOrDefault(File.Exists, "npm");
     }
 
-    public static void StopAllNodeTasks()
+    private static void StopAllNodeTasks()
     {
         var nodeProcesses = Process.GetProcessesByName("node");
         foreach (var nodeProcess in nodeProcesses)

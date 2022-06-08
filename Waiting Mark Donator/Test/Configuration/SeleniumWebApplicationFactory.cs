@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 
 namespace Test.Configuration;
@@ -19,17 +18,7 @@ namespace Test.Configuration;
 /// <typeparam name="TEntryPoint">Type of the Startup.cs of which the TestServer should be created.</typeparam>
 public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<TEntryPoint> where TEntryPoint : class
 {
-    private bool _disposed;
     private IHost? _host;
-
-    public string ServerAddress
-    {
-        get
-        {
-            EnsureServer();
-            return ClientOptions.BaseAddress.ToString();
-        }
-    }
 
     public override IServiceProvider Services
     {
@@ -44,14 +33,6 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
     {
         base.ConfigureWebHost(builder);
         builder.UseTestServer();
-
-        //builder.ConfigureKestrel();
-        
-        builder.ConfigureTestServices(services =>
-            {
-                // TODO: maybe do something
-            });
-
         builder.UseUrls("https://127.0.0.1:7116");
     }
 
@@ -63,7 +44,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
 
         // Modify the host builder to use Kestrel instead
         // of TestServer so we can listen on a real address.
-        builder.ConfigureWebHost((p) => p.UseKestrel());
+        builder.ConfigureWebHost(p => p.UseKestrel());
 
         // Create and start the Kestrel server before the test server,
         // otherwise due to the way the deferred host builder works
@@ -82,7 +63,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
         var addresses = server.Features.Get<IServerAddressesFeature>();
 
         ClientOptions.BaseAddress = addresses!.Addresses
-            .Select((p) => new Uri(p))
+            .Select(p => new Uri(p))
             .Last();
 
         // Return the host that uses TestServer, rather than the real one.
@@ -103,7 +84,7 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
             _host?.Dispose();
             TestContext.Error.WriteLine("Disposing done");
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             TestContext.Error.WriteLine(e.StackTrace);
         }
@@ -114,6 +95,4 @@ public class SeleniumWebApplicationFactory<TEntryPoint> : WebApplicationFactory<
         // This forces WebApplicationFactory to bootstrap the server
         using var _ = CreateDefaultClient();
     }
-    
-    
 }

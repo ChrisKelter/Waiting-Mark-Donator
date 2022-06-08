@@ -9,7 +9,7 @@ namespace Test;
 
 public abstract class SeleniumTestBase
 {
-    public static TimeSpan DefaultTimeOut = TimeSpan.FromSeconds(16);
+    public static readonly TimeSpan DefaultTimeOut = TimeSpan.FromSeconds(16);
     private SeleniumWebApplicationFactory<Program> _factory = null!;
     private IServiceScope _scope = null!;
     private AngularClient _angularClient = null!;
@@ -47,7 +47,7 @@ public abstract class SeleniumTestBase
 
     private void SetupWebDriver()
     {
-        var language = "en";
+        const string language = "en";
         // in CI we only need a headless browser and we have to specify the path of the selenium driver
         if (Environment.GetEnvironmentVariable("CI") == "true")
         {

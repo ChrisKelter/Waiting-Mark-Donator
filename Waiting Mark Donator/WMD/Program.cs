@@ -8,17 +8,6 @@ using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
 
-/*
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("CorsPolicy", builder => builder
-        .WithOrigins("http://localhost:4200") // the Angular app url
-        .AllowAnyMethod()
-        .AllowAnyHeader()
-        .AllowCredentials());
-});*/
-
-
 // Add services to the container.
 builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
@@ -27,6 +16,7 @@ builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
+builder.Services.AddScoped<LoggingFilter>();
 
 builder.Services.AddControllersWithViews(options =>
 {
@@ -53,7 +43,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 NameClaimType = "sub",
                 ValidateAudience = true,
                 ValidateIssuer = true,
-                ValidateIssuerSigningKey = true,
+                ValidateIssuerSigningKey = true
             };
         }
     );
@@ -80,8 +70,7 @@ app.MapControllerRoute(
 
 app.MapFallbackToFile("index.html");
 
-// signaleR endpoints
-//app.UseCors("CorsPolicy");
+// signalR endpoints
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();

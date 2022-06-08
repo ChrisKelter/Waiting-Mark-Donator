@@ -11,7 +11,7 @@ public class ConfigurePage : Pom
     private readonly By _alert = By.ClassName("alert");
 
 
-    public ConfigurePage(IWebDriver driver, string root, string path = "") : base(driver, $"{root}/config")
+    public ConfigurePage(IWebDriver driver, string root, string path = "config") : base(driver, $"{root}/{path}")
     {
     }
 

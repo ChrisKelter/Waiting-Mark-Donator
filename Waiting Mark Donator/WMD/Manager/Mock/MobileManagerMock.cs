@@ -37,8 +37,8 @@ public class MobileManagerMock : IMobileManager
         return statusUpdate;
     }
 
-    public async Task Scanned(string markId)
+    public async Task Scanned(string id)
     {
-        await _donatorHub.Clients.All.Scanned(markId);
+        await _donatorHub.Clients.All.Scanned(id);
     }
 }

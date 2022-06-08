@@ -7,7 +7,6 @@ public interface IKeyManager
 {
     Task<SigningCredentials> GetSigningCredentials();
     Task<string> GetPublicKey();
-    Task<RsaSecurityKey> LoadPrivateKey();
 }
 
 public class KeyManager : IKeyManager

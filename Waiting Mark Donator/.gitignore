@@ -87,3 +87,5 @@ fabric.properties
 **/*coverage.cobertura.xml
 *.DotSettings.user
 *.sln.DotSettings
+
+.sonarqube
