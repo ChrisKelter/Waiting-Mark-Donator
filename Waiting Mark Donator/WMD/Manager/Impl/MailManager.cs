@@ -1,9 +1,9 @@
-﻿using WMD.Manager.Model;
-using MailKit.Net.Smtp;
+﻿using MailKit.Net.Smtp;
 using MimeKit;
 using MimeKit.Text;
+using WMD.Manager.Model;
 
-namespace DSCP.Manager.impl;
+namespace WMD.Manager.Impl;
 
 public class MailManager : IMailManager
 {
@@ -29,7 +29,6 @@ public class MailManager : IMailManager
         _emailUsername = configuration["Mail:EmailUsername"];
         _emailRecipient = configuration["Mail:EmailRecipient"];
         _emailRecipientName = configuration["Mail:EmailRecipientName"];
-
     }
 
     public async Task SendMail(EmailModel emailModel)
@@ -53,6 +52,4 @@ public class MailManager : IMailManager
         await client.DisconnectAsync(true);
         client.Dispose();
     }
-
-   
 }
