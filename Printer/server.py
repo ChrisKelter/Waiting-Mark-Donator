@@ -64,7 +64,7 @@ def print_thermal():
                 category=data['category'],
                 estimated_time=data['estimatedTime'],
                 waitingmark=data['waitingmark'],
-                cancellation_nr=data['cancelationNr'])
+                cancellation_nr=data['cancellationNr'])
             return "successfully printed", 200
         except PaperEmptyError:
             return "Printer has no paper!", int(ErrorCode.PAPER_EMPTY)
@@ -91,7 +91,7 @@ def print_cups():
                 category=data['category'],
                 estimated_time=data['estimatedTime'],
                 waitingmark=data['waitingmark'],
-                cancellation_nr=data['cancelationNr'])
+                cancellation_nr=data['cancellationNr'])
             print_mark_cups("bon.pdf")
             os.unlink("bon.pdf")
             return "successfully printed", 200
