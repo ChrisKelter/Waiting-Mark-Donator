@@ -13,7 +13,7 @@ from Bonprinter.Cups import print_mark_cups
 from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
 # import Cups printer functionality
 from Bonprinter.Pdf import create_bon
-# import Bonprinter functonlaity
+# import Bonprinter functionality
 from Bonprinter.Usb import print_mark
 from configuration import Configuration
 
@@ -96,7 +96,7 @@ def print_cups():
             os.unlink("bon.pdf")
             return "successfully printed", 200
         except Exception:
-            return "Unexpcted error!", 500
+            return "Unexpected error!", 500
 
     else:
         return 'Content-Type not supported!', 406

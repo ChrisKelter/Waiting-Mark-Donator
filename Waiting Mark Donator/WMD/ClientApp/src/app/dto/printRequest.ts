@@ -12,11 +12,10 @@ export class PrintRequest {
   }
 
   static fromStatusUpdate(statusUpdate: StatusUpdate, translate: TranslateService, datePipe: DatePipe): PrintRequest {
-    let category = this.formatForPrinter(statusUpdate?.waitingCategory?.localized(translate)!);
+    let category = statusUpdate?.waitingCategory?.localized(translate)!;
     let estimatedTime = translate.instant('estimated_time_until')! + ": " + datePipe.transform(statusUpdate.waitingTimeDate, 'H:mm')!;
     let waitingMark = statusUpdate?.waitingNumber!;
     let cancelationNr = translate.instant('cancel_number')! + ": " + statusUpdate?.cancelNumber!;
-    
 
     return new PrintRequest(
       category,
@@ -25,14 +24,4 @@ export class PrintRequest {
       cancelationNr
     );
   }
-
-  static formatForPrinter(data: string): string {
-    if(data.length <= 15){
-      return data; }
-    
-    var result = data.split(" ").join("\n");
-      
-    return result;
-  }
-
 }

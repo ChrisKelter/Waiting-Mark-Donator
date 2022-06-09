@@ -1,20 +1,21 @@
-from nis import cat
 from fpdf import FPDF
-from unidecode import unidecode
-  
+
+from Bonprinter.Formatter import format_for_printer
 
 
 def create_bon(category, estimated_time, waitingmark, cancellation_nr):
+   
+    
     # variable pdf
     pdf = FPDF()
     # Add a page
     pdf.add_page()
 
     # set style and size of font 
-    pdf.set_font("Arial", size = 15)
-    category = unidecode(category)
-    estimated_Time = unidecode(estimated_Time)
-
+    pdf.set_font("Arial", size=15)
+     # format the text
+    category = format_for_printer(category)
+    estimated_time = format_for_printer(estimated_time)
     # create a cell
     pdf.cell(200, 10, txt=category, ln=1, align='C')
 
