@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.ObjectModel;
+using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -28,7 +29,10 @@ public abstract class Pom
             .Equals("complete"));
     }
 
-    protected static bool AllDisplayed(params IWebElement[] elements) => elements.All(e => e.Displayed);
+    protected static bool AllDisplayed(params IWebElement[] elements)
+    {
+        return elements.All(e => e.Displayed);
+    }
 
     public IWebElement? NullableElement(By by)
     {
@@ -42,10 +46,40 @@ public abstract class Pom
         }
     }
 
-    public bool ElementDisplayed(By by) => NullableElement(by)?.Displayed == true;
+    public bool ElementDisplayed(By by)
+    {
+        return NullableElement(by)?.Displayed == true;
+    }
 
-    public void WaitForElementDisplayed(By by) =>
+    public IWebElement Find(By by)
+    {
         new WebDriverWait(Driver, SeleniumTestBase.DefaultTimeOut).Until(_ => ElementDisplayed(by));
+        return Driver.FindElement(by);
+    }
+
+    public ReadOnlyCollection<IWebElement>? FindAll(By by)
+    {
+        new WebDriverWait(Driver, SeleniumTestBase.DefaultTimeOut).Until(_ => ElementDisplayed(by));
+        return Driver.FindElements(by);
+    }
+
+    public void Write(By by, string text)
+    {
+        var element = Find(by);
+        element.Clear();
+        element.SendKeys(text);
+    }
+
+    public void SetCheckbox(By by, bool select)
+    {
+        var element = Driver.FindElement(by);
+        if (!element.Selected == select) element.Click();
+    }
+
+    public bool ContainsClass(By by, string className)
+    {
+        return NullableElement(by)?.GetAttribute("class")?.Split("").Contains(className) == true;
+    }
 
     public bool MessageElementCheck(By by, string? summary = null, string? detail = null)
     {

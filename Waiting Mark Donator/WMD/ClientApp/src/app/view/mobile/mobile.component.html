@@ -22,10 +22,10 @@
       {{statusUpdate.waitingCategory?.localized(translate)}}
     </div>
 
-    <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+    <p class="text-center display-1">NR <span class="waitingNumber">{{statusUpdate.waitingNumber}}</span></p>
 
     <div class="alert alert-warning" role="alert">
-      <div class="display-3">{{'cancel_success'|translate}}</div>
+      <div class="display-3" id="cancelSuccess">{{'cancel_success'|translate}}</div>
     </div>
     <div class="spacer"></div>
   </ng-container>
@@ -35,11 +35,11 @@
       {{statusUpdate.waitingCategory?.localized(translate)}}
     </div>
 
-    <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+    <p class="text-center display-1">NR <strong class="waitingNumber">{{statusUpdate.waitingNumber}}</strong></p>
 
-    <div class="text-center display-3"><span>{{'estimated_time_until'|translate}}</span>
+    <div class="text-center display-3"><span id="estimatedTime">{{'estimated_time_until'|translate}} </span>
       <wbr>
-      <span>{{waitingTimeDate | date :'H:mm'}}</span></div>
+      <span>{{statusUpdate.waitingTimeDate | date :'H:mm'}}</span></div>
     <div>
       <div class="text-center display-5 mb-2" style="white-space: nowrap">{{'cancel_number'|translate}}
         <wbr>
@@ -58,7 +58,7 @@
     <div class="alert alert-success" role="alert">
       <div class="text-center display-3">{{'your_turn'|translate}}</div>
       <div class="text-center display-1">{{'room'|translate}} {{statusUpdate.roomNumber}}</div>
-      <p class="text-center display-1">NR {{statusUpdate.waitingNumber}}</p>
+      <p class="text-center display-1">NR <span class="waitingNumber">{{statusUpdate.waitingNumber}}</span></p>
     </div>
     <div></div>
 

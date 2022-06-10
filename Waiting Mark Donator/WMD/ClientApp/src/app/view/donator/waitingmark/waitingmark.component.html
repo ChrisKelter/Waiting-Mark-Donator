@@ -1,6 +1,6 @@
 <main>
-  <app-timeout-dialog (timeoutEvent)="navigateToHome()" [reset]="resetTimeoutDialog.asObservable()"
-                      [displayProgress]="true"></app-timeout-dialog>
+  <app-timeout-dialog (timeoutEvent)="navigateToHome()" [displayProgress]="true"
+                      [reset]="resetTimeoutDialog.asObservable()"></app-timeout-dialog>
   <br>
   <div *ngIf="!statusUpdate && !error" class="d-flex align-items-center justify-content-center vh-100">
     <div style="width: max(50vw,50vh);">
@@ -30,7 +30,7 @@
       <div class="alert alert-warning" role="alert">
         <div class="display-3">{{'cancel_success'|translate}}</div>
       </div>
-      <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+      <button (click)="navigateToHome()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" type="button">
         <fa-icon [icon]="faHome"></fa-icon>
         {{'back_to_home'|translate}}
       </button>
@@ -45,21 +45,22 @@
         </div>
         <div class="col-1 display-3 p-2">
           <button (click)="cancel()" class="btn btn-link" id="cancelButton" type="button">
-            <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red)"></fa-icon>
+            <fa-icon [icon]="faTimes" size="6x" style="color: var(--bs-red)"></fa-icon>
           </button>
         </div>
         <div class="col-6 text-center">
-          <qrcode [qrdata]="qrData" [width]="300"></qrcode>
+          <qrcode [alt]="qrData" [qrdata]="qrData" [width]="300" ariaLabel="{{qrData}}"></qrcode>
         </div>
         <div class="col-6 text-center display-6">
-          <p class="">{{'wait_nr'|translate}}: <strong>{{statusUpdate.waitingNumber}}</strong></p>
+          <p class="">{{'wait_nr'|translate}}: <strong id="waitingNumber">{{statusUpdate.waitingNumber}}</strong></p>
           <p>{{'cancel_number'|translate}}:
             <wbr>
-            <strong>{{statusUpdate.cancelNumber}}</strong>
+            <strong id="cancelNumber">{{statusUpdate.cancelNumber}}</strong>
           </p>
           <p><span>{{'waiting_time'|translate}}: </span>
             <wbr>
-            <span> <strong>{{'approx'|translate}}{{statusUpdate.waitingTime | date :'H:mm'}}</strong> </span>
+            <span> <strong
+              id="estimatedTime">{{'approx'|translate}} {{statusUpdate.waitingTimeDate | date :'H:mm'}}</strong> </span>
           </p>
           <div>
 
@@ -67,9 +68,9 @@
           </div>
         </div>
         <div class="col-5">
-          <button (click)="printWaitingMark()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%"
-                  id="printButton" type="button"
-                  [disabled]="isPrinting">
+          <button (click)="printWaitingMark()" [disabled]="isPrinting" class="btn btn-primary"
+                  id="printButton" style="font-size: 2.3rem; width: 100%"
+                  type="button">
             <fa-icon [icon]="faPrint"></fa-icon>
             <span> {{'print'|translate}}</span>
           </button>
@@ -78,9 +79,9 @@
         <div class="col-1"></div>
         <div class="col-5">
 
-          <button (click)="pictureTaken()" class="btn btn-success" style="font-size: 2.3rem; width: 100%"
+          <button (click)="pictureTaken()" [disabled]="isPrinting" class="btn btn-success"
                   id="pictureTakenButton"
-                  [disabled]="isPrinting"
+                  style="font-size: 2.3rem; width: 100%"
                   type="button">
             <fa-icon [icon]="faCamera"></fa-icon>
             <span> {{'picture_taken'|translate}}</span>
@@ -92,12 +93,12 @@
 
     <ng-container *ngIf="statusUpdate.status === 'ready'">
       <div class="text-center display-2 waitingmark_title">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
-      <div class="alert alert-success" role="alert">
+      <div class="alert alert-success" id="readyMessage" role="alert">
         <div class="text-center display-3">{{'your_turn'|translate}}</div>
         <div class="text-center display-1">{{'room'|translate}}: {{statusUpdate.roomNumber}}</div>
         <p class="text-center display-1">{{'wait_nr'|translate}}: {{statusUpdate.waitingNumber}}</p>
       </div>
-      <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+      <button (click)="navigateToHome()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" type="button">
         <fa-icon [icon]="faHome"></fa-icon>
         {{'back_to_home'|translate}}
       </button>

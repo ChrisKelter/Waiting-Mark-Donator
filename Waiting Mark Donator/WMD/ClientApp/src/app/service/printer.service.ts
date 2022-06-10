@@ -3,7 +3,7 @@ import {HttpClient} from "@angular/common/http";
 import {Observable, of} from "rxjs";
 import {PrinterConfiguration} from "../dto/printerConfiguration";
 import {PrintRequest} from "../dto/printRequest";
-import {catchError} from "rxjs/operators";
+import {catchError, map} from "rxjs/operators";
 import {AuthService} from "./auth.service";
 import {ErrorMessage} from '../dto/errorMessage';
 import {AbstractApiService, ApiService} from './api.service';
@@ -52,6 +52,7 @@ export class PrinterService extends AbstractApiService {
 
   checkConnection(): Observable<boolean> {
     return this.http.get<boolean>(this.loadConfiguration().host).pipe(
+      map(() => true),
       catchError((err) => {
           return of(err?.status == 200);
         }

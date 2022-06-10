@@ -8,20 +8,20 @@
   </div>
   <div class="col-1 display-3 p-2">
     <button (click)="navigateToHome()" class="btn btn-link" id="backButton" type="button">
-      <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red);"></fa-icon>
+      <fa-icon [icon]="faTimes" size="6x" style="color: var(--bs-red);"></fa-icon>
     </button>
   </div>
 </div>
 
 <p class="display-6">{{'cancel_description'|translate}}</p>
-<form id="cancelForm" (ngSubmit)="doCancel(cancelInput.value)" style="margin: 1rem 8rem;">
+<form (ngSubmit)="doCancel(cancelInput.value)" id="cancelForm" style="margin: 1rem 8rem;">
   <div class="row">
     <div class="col-4 spacer"></div>
-    <input type="text"
-           class="col-6 mb-2" style="font-size: 2.6rem; font-family: monospace; width: 10ch" id="cancelNumber"
-           name="cancelNumber"
-           #cancelInput required
-           placeholder="123456789">
+    <input #cancelInput
+           class="col-6 mb-2" id="cancelNumber" name="cancelNumber"
+           placeholder="123456"
+           required style="font-size: 2.6rem; font-family: monospace; width: 10ch"
+           type="text">
     <div *ngIf="!showError" class="col-3 spacer"></div>
     <div *ngIf="showError" class="col-3 alert alert-danger" role="alert" style="font-size: 1.1rem; margin-left: 1rem">
       {{'invalid_number!'|translate}}
@@ -31,29 +31,30 @@
     <div class="alert alert-success" role="alert">
       <div class="display-6">{{'cancel_success'|translate}}</div>
     </div>
-    <button type="button" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" (click)="navigateToHome()">
+    <button (click)="navigateToHome()" class="btn btn-primary" style="font-size: 2.3rem; width: 100%" type="button">
       <fa-icon [icon]="faHome"></fa-icon>
       {{'back_to_home'|translate}}
     </button>
   </ng-container>
 
-  <div class="input-grid" [hidden]="showSuccess">
+  <div [hidden]="showSuccess" class="input-grid">
     <ng-container *ngFor="let i of [1,2,3,4,5,6,7,8,9]">
-      <button type="button" class="btn btn-primary btn-digit" (click)="enterDigit(i)"
-              [disabled]="cancelInput.value.length>=NUM_DIGITS">{{i}}</button>
+      <button (click)="enterDigit(i)" [disabled]="cancelInput.value.length>=NUM_DIGITS"
+              class="btn btn-primary btn-digit"
+              type="button">{{i}}</button>
     </ng-container>
 
-    <button type="button" class="btn btn-primary btn-digit" (click)="deleteDigit()"
-            [disabled]="cancelInput.value.length<1">
+    <button (click)="deleteDigit()" [disabled]="cancelInput.value.length<1" class="btn btn-primary btn-digit"
+            type="button">
       <fa-icon [icon]="faDeleteLeft"></fa-icon>
       {{'delete'|translate}}
     </button>
-    <button type="button" class="btn btn-primary btn-digit" (click)="enterDigit(0)"
-            [disabled]="cancelInput.value.length>=NUM_DIGITS">{{0}}</button>
+    <button (click)="enterDigit(0)" [disabled]="cancelInput.value.length>=NUM_DIGITS" class="btn btn-primary btn-digit"
+            type="button">{{0}}</button>
 
-    <button type="submit" class="btn btn-danger btn-digit"
-            [disabled]="cancelInput.value.length!==NUM_DIGITS">
-      <span class="spinner-border" role="status" aria-hidden="true" [hidden]="!loading"></span>
+    <button [disabled]="cancelInput.value.length!==NUM_DIGITS" class="btn btn-danger btn-digit" id="submitButton"
+            type="submit">
+      <span [hidden]="!loading" aria-hidden="true" class="spinner-border" role="status"></span>
       {{"OK"|translate}}
     </button>
   </div>

@@ -17,8 +17,6 @@ public class MobileManagerMock : IMobileManager
 
     public async Task<StatusUpdate> GetStatusUpdate(string id)
     {
-        var waitTime = TimeSpan.FromSeconds(new Random().Next(60 * 3));
-
         var categories = await _categoryManager.Load();
         var seed = id.GetHashCode();
         var r = new Random(seed);
@@ -26,13 +24,16 @@ public class MobileManagerMock : IMobileManager
         var categoryId = int.TryParse(id.Split('_').FirstOrDefault(""), out var parsed)
             ? parsed % categories.Count
             : r.Next(categories.Count);
+
+        var waitTime = categoryId == 2 ? TimeSpan.Zero : TimeSpan.FromMinutes(new Random().Next(2, 30));
+
         var statusUpdate = new StatusUpdate(
             r.Next(100, 1000).ToString(),
             categories[categoryId].name,
             r.Next(100000, 1000000).ToString(),
             (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
             r.Next(10, 100).ToString(),
-            waitTime.Seconds > 10 ? "waiting" : "ready",
+            waitTime.TotalSeconds > 10 ? "waiting" : "ready",
             id);
         return statusUpdate;
     }
