@@ -35,6 +35,6 @@ public class CancelPage : Pom
 
     public bool IsCanceled()
     {
-        return NullableElement(_cancelSuccessBy)?.Displayed ?? false;
+        return Find(_cancelSuccessBy).Displayed;
     }
 }
