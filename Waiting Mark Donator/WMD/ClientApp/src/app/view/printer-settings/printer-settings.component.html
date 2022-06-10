@@ -81,5 +81,22 @@
         </button>
       </form>
     </div>
+    <hr class="mt-5 mb-5">
+    <div>
+      <h1>A/B Testing</h1>
+      <form>
+        <div class="mb-3 row">
+          <label class="col-sm-2 col-form-label" for="host">A/B Version</label>
+          <div class="col-auto">
+            <div class="input-group">
+              <select #version class="form-select" (change)="saveABConfig(version.value)">
+                <option *ngFor="let v of availableVersions" [ngValue]="v"
+                        [selected]="v === currentABVersion()">{{v}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 </main>

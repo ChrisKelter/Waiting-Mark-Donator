@@ -67,4 +67,14 @@ export class PrinterSettingsComponent implements OnInit {
   navigateToHome() {
     this.router.navigate(['/select']);
   }
+
+  availableVersions = ["A", "B"];
+
+  saveABConfig(version: string) {
+    localStorage.setItem("version", version);
+  }
+
+  currentABVersion() {
+    return localStorage.getItem("version");
+  }
 }
