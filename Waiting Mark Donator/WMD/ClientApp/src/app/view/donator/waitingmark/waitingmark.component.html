@@ -1,5 +1,5 @@
 <main>
-  <app-timeout-dialog (timeoutEvent)="navigateToHome()" [displayProgress]="true"
+  <app-timeout-dialog (timeoutEvent)="navigateToHome()" [displayProgress]="version === 'B'"
                       [reset]="resetTimeoutDialog.asObservable()"></app-timeout-dialog>
   <br>
   <div *ngIf="!statusUpdate && !error" class="d-flex align-items-center justify-content-center vh-100">
@@ -38,7 +38,7 @@
 
     <ng-container *ngIf="statusUpdate.status === 'waiting'">
       <div class="row justify-content-center">
-        <div class="col-11 display-5 p-2"><strong
+        <div class="col-11 display-5"><strong
           class="waitingmark_title">{{statusUpdate.waitingCategory?.localized(translate)}}</strong>
           <p></p>
           <div class="display-6 p-2">{{'waiting_mark_component_description'|translate}}</div>
@@ -51,7 +51,8 @@
         <div class="col-6 text-center">
           <qrcode [alt]="qrData" [qrdata]="qrData" [width]="300" ariaLabel="{{qrData}}"></qrcode>
         </div>
-        <div class="col-6 text-center display-6">
+        <!-- VERSION A -->
+        <div class="col-6 text-center display-6" *ngIf="version === 'A'">
           <p class="">{{'wait_nr'|translate}}: <strong id="waitingNumber">{{statusUpdate.waitingNumber}}</strong></p>
           <p>{{'cancel_number'|translate}}:
             <wbr>
@@ -62,11 +63,35 @@
             <span> <strong
               id="estimatedTime">{{'approx'|translate}} {{statusUpdate.waitingTimeDate | date :'H:mm'}}</strong> </span>
           </p>
-          <div>
+        </div>
+        <!-- VERSION B -->
+        <div class="col-6 display-6 d-flex" *ngIf="version === 'B'">
+          <div class="align-self-center w-100">
+            <!-- WAITING MARK -->
+            <div class="row text-center">
+              <div class="col">
+                <div>{{'wait_nr'|translate}}:</div>
+                <!-- TODO: change waitingNumber to id -->
+                <strong class="waitingNumber waitingmark-nr">{{statusUpdate.waitingNumber}}</strong>
+              </div>
+            </div>
 
+            <!-- CANCEL -->
+            <div class="row text-center">
+              <div class="col-lg-7 text-lg-end">{{'cancel_number'|translate}}:</div>
+              <!-- TODO: change cancelNumber to id -->
+              <div class="col text-lg-start"><strong class="cancelNumber">{{statusUpdate.cancelNumber}}</strong></div>
+            </div>
 
+            <!-- ESTIMATED TIME -->
+            <div class="row text-center">
+              <div class="col-lg-7 text-lg-end">{{'waiting_time'|translate}}:</div>
+              <!-- TODO: change estimatedTime to id -->
+              <div class="col text-lg-start"><strong class="estimatedTime">{{'approx'|translate}} {{statusUpdate.waitingTimeDate | date :'H:mm'}}</strong></div>
+            </div>
           </div>
         </div>
+
         <div class="col-5">
           <button (click)="printWaitingMark()" [disabled]="isPrinting" class="btn btn-primary"
                   id="printButton" style="font-size: 2.3rem; width: 100%"
