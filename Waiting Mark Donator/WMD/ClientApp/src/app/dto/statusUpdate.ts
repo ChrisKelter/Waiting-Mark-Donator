@@ -17,9 +17,7 @@ export class StatusUpdate {
   get waitingTimeDate(): Date | undefined {
     if (this.waitingTime) {
       // multiplied by 1000 so that the argument is in milliseconds, not seconds.
-      let date = new Date(this.waitingTime * 1000);
-      console.info(date);
-      return date;
+      return new Date(this.waitingTime * 1000);
     }
     return undefined;
   }
