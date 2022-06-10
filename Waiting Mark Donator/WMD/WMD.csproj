@@ -12,44 +12,45 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.5"/>
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.1.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="6.0.3"/>
+        <PackageReference Include="MailKit" Version="3.2.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.5" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.1.0" />
+        <PackageReference Include="Microsoft.AspNetCore.SpaProxy" Version="6.0.3" />
     </ItemGroup>
 
     <ItemGroup>
         <!-- Don't publish the SPA source files, but do show them in the project files list -->
-        <Content Remove="$(SpaRoot)**"/>
-        <None Remove="$(SpaRoot)**"/>
-        <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**"/>
-        <None Remove="ClientApp\.angular\**"/>
-        <Content Remove="ClientApp\.angular\**"/>
-        <None Remove="ClientApp\coverage\**"/>
-        <Content Remove="ClientApp\coverage\**"/>
-        <None Remove="ClientApp\dist\**"/>
-        <Content Remove="ClientApp\dist\**"/>
+        <Content Remove="$(SpaRoot)**" />
+        <None Remove="$(SpaRoot)**" />
+        <None Include="$(SpaRoot)**" Exclude="$(SpaRoot)node_modules\**" />
+        <None Remove="ClientApp\.angular\**" />
+        <Content Remove="ClientApp\.angular\**" />
+        <None Remove="ClientApp\coverage\**" />
+        <Content Remove="ClientApp\coverage\**" />
+        <None Remove="ClientApp\dist\**" />
+        <Content Remove="ClientApp\dist\**" />
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="ClientApp\src\app\view\donator"/>
+        <Folder Include="ClientApp\src\app\view\donator" />
     </ItemGroup>
 
     <ItemGroup>
-        <Compile Remove="ClientApp\.angular\**"/>
-        <Compile Remove="ClientApp\coverage\**"/>
-        <Compile Remove="ClientApp\dist\**"/>
-        <Compile Remove="Hubs\ITvHub.cs"/>
+        <Compile Remove="ClientApp\.angular\**" />
+        <Compile Remove="ClientApp\coverage\**" />
+        <Compile Remove="ClientApp\dist\**" />
+        <Compile Remove="Hubs\ITvHub.cs" />
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Remove="ClientApp\.angular\**"/>
-        <EmbeddedResource Remove="ClientApp\coverage\**"/>
-        <EmbeddedResource Remove="ClientApp\dist\**"/>
+        <EmbeddedResource Remove="ClientApp\.angular\**" />
+        <EmbeddedResource Remove="ClientApp\coverage\**" />
+        <EmbeddedResource Remove="ClientApp\dist\**" />
     </ItemGroup>
 
     <ItemGroup>
-        <_ContentIncludedByDefault Remove="Cancel\Error.cshtml"/>
-        <_ContentIncludedByDefault Remove="Cancel\_ViewImports.cshtml"/>
+        <_ContentIncludedByDefault Remove="Cancel\Error.cshtml" />
+        <_ContentIncludedByDefault Remove="Cancel\_ViewImports.cshtml" />
     </ItemGroup>
 
     <ItemGroup>
@@ -61,21 +62,21 @@
     <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">
         <!-- Ensure Node.js is installed -->
         <Exec Command="node --version" ContinueOnError="true">
-            <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
+            <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
         </Exec>
-        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE."/>
-        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..."/>
-        <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci --cache .npm --prefer-offline"/>
+        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
+        <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci --cache .npm --prefer-offline" />
     </Target>
 
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
         <!-- As part of publishing, ensure the JS resources are exactly as specified production package.lock -->
-        <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci --cache .npm --prefer-offline"/>
-        <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build"/>
+        <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci --cache .npm --prefer-offline" />
+        <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build" />
 
         <!-- Include the newly-built files in the publish output -->
         <ItemGroup>
-            <DistFiles Include="$(SpaRoot)dist\**; $(SpaRoot)dist-server\**"/>
+            <DistFiles Include="$(SpaRoot)dist\**; $(SpaRoot)dist-server\**" />
             <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
                 <RelativePath>wwwroot\%(RecursiveDir)%(FileName)%(Extension)</RelativePath>
                 <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Test.Configuration;
 using WMD;
-using WMD.Manager;
+using WMD.Manager.Impl;
 
 namespace Test;
 

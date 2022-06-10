@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using WMD.Filter;
 using WMD.Hubs;
 using WMD.Manager;
+using WMD.Manager.Impl;
 using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,7 @@ builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
+builder.Services.AddScoped<IMailManager, MailManager>();
 builder.Services.AddScoped<LoggingFilter>();
 
 builder.Services.AddControllersWithViews(options =>
