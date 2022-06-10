@@ -21,7 +21,7 @@ export class LanguageSwitcherComponent {
 
   get currentLang(): string {
     return this.translate.currentLang;
-  };
+  }
 
   changeLanguage(language: string) {
     this.translate.use(language);

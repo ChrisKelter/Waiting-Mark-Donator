@@ -17,7 +17,7 @@ export class DonatorService extends AbstractApiService {
 
   get hubScanned$() {
     return this.signalrService.hubScanned$
-  };
+  }
 
   public loadCategories(): Observable<Category[]> {
     return this.apiService.get<Category[]>(this.endpoint("/categories")).pipe(

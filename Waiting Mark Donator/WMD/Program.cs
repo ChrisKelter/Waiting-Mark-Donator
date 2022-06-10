@@ -9,17 +9,6 @@ using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
 
-/*
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("CorsPolicy", builder => builder
-        .WithOrigins("http://localhost:4200") // the Angular app url
-        .AllowAnyMethod()
-        .AllowAnyHeader()
-        .AllowCredentials());
-});*/
-
-
 // Add services to the container.
 builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
@@ -29,6 +18,7 @@ builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
 builder.Services.AddScoped<IMailManager, MailManager>();
+builder.Services.AddScoped<LoggingFilter>();
 
 builder.Services.AddControllersWithViews(options =>
 {
@@ -55,7 +45,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 NameClaimType = "sub",
                 ValidateAudience = true,
                 ValidateIssuer = true,
-                ValidateIssuerSigningKey = true,
+                ValidateIssuerSigningKey = true
             };
         }
     );
@@ -82,8 +72,7 @@ app.MapControllerRoute(
 
 app.MapFallbackToFile("index.html");
 
-// signaleR endpoints
-//app.UseCors("CorsPolicy");
+// signalR endpoints
 app.UseEndpoints(endpoints =>
 {
     endpoints.MapControllers();
@@ -97,6 +86,9 @@ app.Run();
 
 // so we can used for testing
 // Details see: https://docs.microsoft.com/en-us/aspnet/core/migration/50-to-60-samples?view=aspnetcore-6.0
-public partial class Program
+namespace WMD
 {
+    public partial class Program
+    {
+    }
 }

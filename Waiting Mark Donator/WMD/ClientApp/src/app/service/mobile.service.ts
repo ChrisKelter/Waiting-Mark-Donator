@@ -17,7 +17,7 @@ export class MobileService extends AbstractApiService {
 
   get waitingMarkUpdate$() {
     return this.signalrService.waitingMarkUpdate$
-  };
+  }
 
 
   public load(id: string): Observable<StatusUpdate> {
