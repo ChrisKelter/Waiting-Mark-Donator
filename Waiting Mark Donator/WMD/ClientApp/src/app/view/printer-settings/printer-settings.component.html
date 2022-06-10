@@ -7,7 +7,7 @@
     </div>
     <div class="col-1 display-3 p-2">
       <button (click)="navigateToHome()" class="btn btn-link" id="backButton" type="button">
-        <fa-icon size="6x" [icon]="faTimes" style="color: var(--bs-red);"></fa-icon>
+        <fa-icon [icon]="faTimes" size="6x" style="color: var(--bs-red);"></fa-icon>
       </button>
     </div>
   </div>
@@ -19,30 +19,30 @@
           Authenticated
         </div>
         <form (ngSubmit)="logout()">
-          <button type="submit" class="btn btn-danger" id="logoutButton">Logout</button>
+          <button class="btn btn-danger" id="logoutButton" type="submit">Logout</button>
         </form>
       </ng-container>
 
       <form (ngSubmit)="login(deviceName.value, password.value)" *ngIf="!isAuthenticated">
         <p>Enter a name for this device and the administrator password to be able to use the donator and printer.</p>
         <div class="mb-3 row">
-          <label for="host" class="col-sm-2 col-form-label">Device Name</label>
+          <label class="col-sm-2 col-form-label" for="host">Device Name</label>
           <div class="col-auto">
-            <input type="text" class="form-control" name="deviceName" id="deviceName" #deviceName required>
+            <input #deviceName class="form-control" id="deviceName" name="deviceName" required type="text">
           </div>
         </div>
         <div class="mb-3 row">
-          <label for="password" class="col-sm-2 col-form-label">Password</label>
+          <label class="col-sm-2 col-form-label" for="password">Password</label>
           <div class="col-auto">
-            <input type="password" class="form-control" name="password" id="password" #password required>
+            <input #password class="form-control" id="password" name="password" required type="password">
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="loginButton">
+        <button class="btn btn-primary" id="loginButton" type="submit">
           Login
         </button>
       </form>
 
-      <div class="alert alert-danger mt-3" role="alert" *ngIf="error">
+      <div *ngIf="error" class="alert alert-danger mt-3" role="alert">
         {{error}}
       </div>
     </div>
@@ -51,33 +51,34 @@
       <h1>Printer Configuration</h1>
       <form (ngSubmit)="saveConfig()" *ngIf="configuration">
         <div class="mb-3 row">
-          <label for="host" class="col-sm-2 col-form-label">Printer Host</label>
+          <label class="col-sm-2 col-form-label" for="host">Printer Host</label>
           <div class="col-auto">
             <div class="input-group">
-              <input type="text"
-                     class="form-control"
-                     name="host"
-                     id="host"
-                     placeholder="Enter host of printer"
+              <input [(ngModel)]="configuration.host"
                      [ngClass]="printerConnected?'is-valid':'is-invalid'"
-                     [(ngModel)]="configuration.host">
+                     class="form-control"
+                     id="host"
+                     name="host"
+                     placeholder="Enter host of printer"
+                     type="text">
             </div>
           </div>
         </div>
         <div class="mb-3 row">
-          <label for="isThermal" class="col-sm-2 col-form-label">Thermal Printer</label>
+          <label class="col-sm-2 col-form-label" for="isThermal">Thermal Printer</label>
           <div class="col-auto">
             <div class="form-check form-switch">
-              <input type="checkbox"
+              <input [(ngModel)]="configuration.isThermal"
                      class="form-check-input"
-                     name="isThermal"
                      id="isThermal"
-                     [(ngModel)]="configuration.isThermal">
+                     name="isThermal"
+                     type="checkbox">
             </div>
 
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" [disabled]="configChanged()">Speichern</button>
+        <button [disabled]="configChanged()" class="btn btn-primary" id="savePrinterButton" type="submit">Speichern
+        </button>
       </form>
     </div>
   </div>

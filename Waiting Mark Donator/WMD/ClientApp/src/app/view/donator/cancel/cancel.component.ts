@@ -12,7 +12,7 @@ import {CancelService} from "../../../service/cancel.service";
 
 export class CancelComponent {
   @ViewChild('cancelInput') cancelNumberRef?: ElementRef;
-  NUM_DIGITS = 9;
+  NUM_DIGITS = 6;
   faDeleteLeft = faDeleteLeft;
   faHome = faHome;
   faTimes = faTimes;
