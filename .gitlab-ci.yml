@@ -106,7 +106,6 @@ deploy:
 
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
-    - when: manual
   environment:
     name: staging
     url: https://waitingmark.tech
