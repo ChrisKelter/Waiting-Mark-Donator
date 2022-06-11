@@ -116,8 +116,7 @@ deploy:
     url: https://waitingmark.tech
 
 
-# doesn't work in uibk gitlab because the firewall is blocking apt-get
-.docker:
+docker:
   only:
     changes:
       - Docker/**/*
