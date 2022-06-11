@@ -101,12 +101,8 @@ deploy:
    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 
   script:
-    # stop dotnet server
-    - ssh wmd@waitingmark.tech -f 'pkill WMD --signal 9'
-    # push files to server
-    - rsync -az -e "ssh -o StrictHostKeyChecking=no" "$DOTNET_PROJECT_PATH/.publish/" wmd@waitingmark.tech:~/publish/
-    # start dotnet server
-    - ssh wmd@waitingmark.tech -f 'sh -c "( (nohup ~/publish/WMD 2>&1 >output.txt </dev/null) & )"'
+    # ssh into server and run deploy script
+    - ssh wmd@waitingmark.tech -i .ssh/wmd_rsa "source ~/.nvm/nvm.sh && cd wmd && ./deploy.sh"
 
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
