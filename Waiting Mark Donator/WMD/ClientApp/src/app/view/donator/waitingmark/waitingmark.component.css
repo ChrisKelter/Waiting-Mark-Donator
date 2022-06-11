@@ -26,3 +26,11 @@
 html, body {
   overscroll-behavior-x: none;
 }
+
+.waitingmark-attribute {
+  text-align: right;
+}
+
+.waitingmark-nr {
+  font-size: 3.5rem;
+}
