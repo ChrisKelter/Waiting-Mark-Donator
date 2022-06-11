@@ -9,7 +9,7 @@ def print_mark(category, estimated_time, waitingmark, cancellation_nr):
     Printer = None
     try:
         # usb ids found out using: https://python-escpos.readthedocs.io/en/latest/user/usage.html
-        Printer = printer.Usb(0x1504, 0x002b, 0)
+        Printer = printer.Usb(0x1504, 0x002b, 0, out_ep=0x02)
         # Printer = printer.File("/dev/usb/lp0")
 
         # printer might not support these operations

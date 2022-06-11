@@ -12,7 +12,6 @@ flask-cors = "*"
 flask-jwt-extended = "*"
 cryptography = "*"
 requests = "*"
-importlib-metadata = "*"
 
 [dev-packages]
 autopep8 = "*"
