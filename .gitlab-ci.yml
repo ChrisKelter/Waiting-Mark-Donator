@@ -118,9 +118,9 @@ deploy:
 
 docker:
   stage: build
-  only:
-    changes:
-      - Docker/**/*
+  #only:
+  #  changes:
+  #    - Docker/**/*
   before_script:
     - 'cd Docker'
   image: docker:20.10.13
