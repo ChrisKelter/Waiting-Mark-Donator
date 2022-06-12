@@ -2,7 +2,7 @@ namespace WMD.Manager;
 
 public interface ICancelManager
 {
-    // Authenticated Cancel doens't need to provide id, because the donator is trusted
+    // Authenticated Cancel doesn't need to provide id, because the donator is trusted
     Task Cancel(string cancelNumber);
 
     // Unauthenticated Cancel needs to provide id, because it might get brute forced

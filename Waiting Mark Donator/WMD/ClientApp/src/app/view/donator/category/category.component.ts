@@ -3,7 +3,6 @@ import {MatDialog} from '@angular/material/dialog';
 import {ActivatedRoute, Router} from '@angular/router';
 import {faTrash} from '@fortawesome/free-solid-svg-icons';
 import {Category} from 'src/app/dto/category';
-import {StatusUpdate} from 'src/app/dto/statusUpdate';
 import {DonatorService} from "../../../service/donator.service";
 import {TranslateService} from "@ngx-translate/core";
 
@@ -24,10 +23,8 @@ export class CategoryComponent implements OnInit {
   ngOnInit(): void {
     this.donatorService.loadCategories().subscribe(
       (data: Category[]) => {
-        this.categories = data.sort((a, b) => {
-            const aName = a.name?.translated("de")!;
-            const bName = b.name?.translated("de")!;
-            return aName.localeCompare(bName);
+        this.categories = [...data].sort((a, b) => {
+            return (a.id ?? 0) - (b.id ?? 0);
           }
         );
       },
@@ -46,14 +43,6 @@ export class CategoryComponent implements OnInit {
   }
 
   navigateToCategory(categoryId: number) {
-    this.donatorService.selectCategory(categoryId).subscribe(
-      (data: StatusUpdate) => {
-        this.router.navigate(['/waitingmark'], {queryParams: {id: categoryId}});
-      },
-      (error: any) => {
-        console.error(error);
-        this.error = error.message;
-      }
-    );
+    this.router.navigate(['/waitingmark'], {queryParams: {id: categoryId}});
   }
 }

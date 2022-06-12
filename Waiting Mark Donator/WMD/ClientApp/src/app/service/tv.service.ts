@@ -62,7 +62,6 @@ export class TvService extends AbstractApiService {
 
     let seconds = Math.floor(dif / 1000);
     let minutes = Math.floor(seconds / 60);
-    let hours = Math.floor(minutes / 60);
     return minutes + ' min';
   }
 }

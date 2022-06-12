@@ -18,7 +18,6 @@ export class AuthService extends AbstractApiService {
     return this.apiService.post<TokenResponse>(this.endpoint("/token"), {subject, password}).pipe(
       map(value => {
         this.apiService.setToken(value.token);
-        return;
       }));
   }
 

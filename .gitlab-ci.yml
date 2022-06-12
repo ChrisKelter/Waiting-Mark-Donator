@@ -1,3 +1,9 @@
+stages:
+  - build
+  - test
+  - publish
+  - deploy
+
 image: $CI_REGISTRY_IMAGE
 variables:
   GIT_DEPTH: 1
@@ -41,7 +47,7 @@ dotnet:build:
   script:
     - 'dotnet build --no-restore'
 
-dotnet:tests:
+dotnet:test:
   <<: *dotnet_configuration
   stage: test
   needs: [ "dotnet:build" ]
@@ -72,8 +78,41 @@ node:test:
     reports:
       cobertura: "$NODE_PROJECT_PATH/coverage.cobertura.xml"
 
-# doesn't work in uibk gitlab because the firewall is blocking apt-get
-.docker:
+publish:
+  stage: publish
+  <<: *dotnet_configuration
+  script:
+    - 'dotnet publish -c Release -o ./publish'
+  artifacts:
+    paths:
+        - "$DOTNET_PROJECT_PATH/publish/"
+
+deploy:
+  stage: deploy
+  needs: ["publish"]
+  dependencies: ["publish"]
+
+  before_script:
+   - mkdir -p ~/.ssh
+   - echo "${DEPLOY_SSH_KEY}" > ~/.ssh/id_rsa
+   - chmod 700 ~/.ssh/id_rsa
+   - eval "$(ssh-agent -s)"
+   - ssh-add ~/.ssh/id_rsa
+   - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
+  script:
+    # ssh into server and run deploy script
+    - ssh wmd@waitingmark.tech -i .ssh/wmd_rsa "source ~/.nvm/nvm.sh && cd wmd && ./deploy.sh"
+
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+  environment:
+    name: staging
+    url: https://waitingmark.tech
+
+
+docker:
+  stage: build
   only:
     changes:
       - Docker/**/*
@@ -83,6 +122,6 @@ node:test:
   services:
     - docker:20.10.13-dind
   script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
     - docker build -t $CI_REGISTRY_IMAGE .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker push $CI_REGISTRY_IMAGE

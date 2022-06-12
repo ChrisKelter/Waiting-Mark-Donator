@@ -52,3 +52,9 @@ Restart udev rules
 ```sh
 udevadm control --reload-rules && udevadm trigger
 ```
+
+
+Install dependencies for cryptography
+```sh
+sudo apt-get install python3-dev libffi-dev cargo
+```

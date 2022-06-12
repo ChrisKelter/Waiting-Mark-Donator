@@ -45,6 +45,11 @@ export class WaitingmarkComponent implements OnInit {
     @Inject('BASE_URL') private baseUrl: string) {
   }
 
+  get version(): string {
+    const version = localStorage.getItem('version');
+    return version?.toUpperCase() ? version : 'A';
+  }
+
 
   get qrData() {
     return this.baseUrl + 'scan/?id=' + this.statusUpdate?.id;

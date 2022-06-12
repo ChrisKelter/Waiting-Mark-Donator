@@ -4,17 +4,20 @@ using NUnit.Framework;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using Test.Configuration;
+using WMD;
 
 namespace Test;
 
 public abstract class SeleniumTestBase
 {
-    public static TimeSpan DefaultTimeOut = TimeSpan.FromSeconds(16);
-    private SeleniumWebApplicationFactory<Program> _factory = null!;
-    private IServiceScope _scope = null!;
-    private AngularClient _angularClient = null!;
-    protected WebDriver Driver = null!;
     protected const string RootUrl = "https://localhost:44438";
+    public static readonly TimeSpan DefaultTimeOut = TimeSpan.FromSeconds(16);
+    private AngularClient _angularClient = null!;
+    private SeleniumWebApplicationFactory<Program> _factory = null!;
+    private MockPrinterServer _mockPrinterServer = null!;
+    private IServiceScope _scope = null!;
+    protected WebDriver Driver = null!;
+    protected string PrinterUrl => _mockPrinterServer.Url;
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
@@ -23,7 +26,7 @@ public abstract class SeleniumTestBase
         _scope = _factory.Services.CreateScope();
         _angularClient = new AngularClient();
         _angularClient.Start().Wait();
-
+        _mockPrinterServer = new MockPrinterServer();
         TestContext.Error.WriteLine(_factory.CreateClient().BaseAddress);
 
         SetupWebDriver();
@@ -36,6 +39,7 @@ public abstract class SeleniumTestBase
         _scope.Dispose();
         _factory.Dispose();
         _angularClient.Dispose();
+        _mockPrinterServer.Dispose();
     }
 
     [SetUp]
@@ -47,7 +51,7 @@ public abstract class SeleniumTestBase
 
     private void SetupWebDriver()
     {
-        var language = "en";
+        const string language = "en";
         // in CI we only need a headless browser and we have to specify the path of the selenium driver
         if (Environment.GetEnvironmentVariable("CI") == "true")
         {

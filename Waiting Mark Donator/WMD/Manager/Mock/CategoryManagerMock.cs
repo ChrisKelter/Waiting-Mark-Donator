@@ -1,6 +1,6 @@
 using WMD.Dto;
 
-namespace WMD.Manager;
+namespace WMD.Manager.Mock;
 
 public class CategoryManagerMock : ICategoryManager
 {

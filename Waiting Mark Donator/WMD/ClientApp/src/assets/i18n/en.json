@@ -31,6 +31,7 @@
   "inactivity_warning": "This page closes in {{seconds}} seconds. To extend your time click 'Extend'",
   "extend": "Extend",
   "no": "No",
+  "PRINTER_CONNECTION_REFUSED": "The printer server could not be reached. The staff is already informed",
   "PAPER_EMPTY": "The printer ran out of paper. The staff is already informed",
   "PRINTER_OFFLINE": "The printer is offline. The staff is already informed",
   "PRINTER_NOT_FOUND": "The printer could not be found. The staff is already informed",

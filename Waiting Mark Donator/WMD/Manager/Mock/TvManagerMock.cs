@@ -32,6 +32,6 @@ public class TvManagerMock : ITvManager
     public IList<WaitingQueue> GetWaitingQueues()
     {
         var n = _r.Next(100);
-        return Enumerable.Range(0, n).Select(i => GenerateWaitingQueue()).ToList();
+        return Enumerable.Range(0, n).Select(_ => GenerateWaitingQueue()).ToList();
     }
 }

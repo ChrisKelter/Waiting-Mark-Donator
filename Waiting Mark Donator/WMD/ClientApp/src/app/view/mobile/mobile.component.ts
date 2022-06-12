@@ -29,10 +29,6 @@ export class MobileComponent implements OnInit {
               public translate: TranslateService) {
   }
 
-  get waitingTimeDate(): Date | undefined {
-    if (!this.statusUpdate?.waitingTime) return undefined;
-    return new Date(this.statusUpdate?.waitingTime * 1000);
-  }
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
@@ -43,6 +39,7 @@ export class MobileComponent implements OnInit {
         return;
       }
       this.mobileService.joinGroup(this.id).subscribe(() => {
+        // successfully joined group
       }, error => {
         console.error(error);
       });

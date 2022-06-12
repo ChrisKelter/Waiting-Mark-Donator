@@ -11,3 +11,10 @@ main {
 html, body {
   height: 100% !important
 }
+
+.category-title {
+  hyphens: auto;
+  -moz-hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
