@@ -1,6 +1,6 @@
 import os
 from enum import IntEnum
-
+import traceback
 import requests
 from flask import Flask
 from flask import request
@@ -13,7 +13,7 @@ from Bonprinter.Cups import print_mark_cups
 from Bonprinter.Exceptions import PaperEmptyError, PrinterOfflineError, PrinterNotFoundError
 # import Cups printer functionality
 from Bonprinter.Pdf import create_bon
-# import Bonprinter functonlaity
+# import Bonprinter functionality
 from Bonprinter.Usb import print_mark
 from configuration import Configuration
 
@@ -73,7 +73,8 @@ def print_thermal():
         except PrinterNotFoundError:
             return "printer not found or not plugged in", int(
                 ErrorCode.PRINTER_NOT_FOUND)
-        except Exception:
+        except Exception as e:
+            traceback.print_exc()
             return "Unexpected error!", 500
 
     else:
@@ -95,8 +96,9 @@ def print_cups():
             print_mark_cups("bon.pdf")
             os.unlink("bon.pdf")
             return "successfully printed", 200
-        except Exception:
-            return "Unexpcted error!", 500
+        except Exception as e:
+            traceback.print_exc()
+            return "Unexpected error!", 500
 
     else:
         return 'Content-Type not supported!', 406

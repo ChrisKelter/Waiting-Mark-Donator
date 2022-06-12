@@ -30,7 +30,7 @@ lsusb
 # Bus 001 Device 009: ID 1504:002b Bixolon CO LTD SRP-350III
 ```
 
-Get interface id and enpoint address with
+Get interface id and endpoint address with
 
 ```sh
 lsusb -vvv -d 1504:002b | grep iInterface

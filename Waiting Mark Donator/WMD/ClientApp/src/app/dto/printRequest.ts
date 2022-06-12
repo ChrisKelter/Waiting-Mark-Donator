@@ -7,7 +7,7 @@ export class PrintRequest {
     public category: string,
     public estimatedTime: string,
     public waitingmark: string,
-    public cancelationNr: string
+    public cancellationNr: string
   ) {
   }
 
@@ -15,13 +15,13 @@ export class PrintRequest {
     let category = statusUpdate?.waitingCategory?.localized(translate)!;
     let estimatedTime = translate.instant('estimated_time_until')! + ": " + datePipe.transform(statusUpdate.waitingTimeDate, 'H:mm')!;
     let waitingMark = statusUpdate?.waitingNumber!;
-    let cancelationNr = translate.instant('cancel_number')! + ": " + statusUpdate?.cancelNumber!;
+    let cancellationNr = translate.instant('cancel_number')! + ": " + statusUpdate?.cancelNumber!;
 
     return new PrintRequest(
       category,
       estimatedTime,
       waitingMark,
-      cancelationNr
+      cancellationNr
     );
   }
 }

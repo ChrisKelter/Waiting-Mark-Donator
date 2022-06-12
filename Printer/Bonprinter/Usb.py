@@ -3,6 +3,7 @@ from escpos.exceptions import USBNotFoundError
 from usb.core import NoBackendError
 
 from .Exceptions import PaperEmptyError, PrinterNotFoundError, PrinterOfflineError
+from .Formatter import format_for_printer
 
 
 def print_mark(category, estimated_time, waitingmark, cancellation_nr):
@@ -32,6 +33,9 @@ def print_mark(category, estimated_time, waitingmark, cancellation_nr):
         if paper_status == 0:
             raise PaperEmptyError
 
+        # format
+        category = format_for_printer(category)
+        estimated_time = format_for_printer(estimated_time)
         # START PRINTING:
         Printer.set(align="CENTER", width=4, height=4)
         # Printer.image(LOGO_PATH, impl="bitImageColumn")
