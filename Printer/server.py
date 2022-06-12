@@ -59,7 +59,6 @@ def print_thermal():
     content_type = request.headers.get('Content-Type')
     if content_type == 'application/json':
         data = request.get_json()
-        print(data)
         try:
             print_mark(
                 category=data['category'],
