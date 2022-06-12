@@ -1,6 +1,6 @@
 import os
 from enum import IntEnum
-
+import traceback
 import requests
 from flask import Flask
 from flask import request
@@ -59,12 +59,13 @@ def print_thermal():
     content_type = request.headers.get('Content-Type')
     if content_type == 'application/json':
         data = request.get_json()
+        print(data)
         try:
             print_mark(
                 category=data['category'],
                 estimated_time=data['estimatedTime'],
                 waitingmark=data['waitingmark'],
-                cancellation_nr=data['cancellationNr'])
+                cancellation_nr=data['cancelationNr'])
             return "successfully printed", 200
         except PaperEmptyError:
             return "Printer has no paper!", int(ErrorCode.PAPER_EMPTY)
@@ -73,7 +74,8 @@ def print_thermal():
         except PrinterNotFoundError:
             return "printer not found or not plugged in", int(
                 ErrorCode.PRINTER_NOT_FOUND)
-        except Exception:
+        except Exception as e:
+            traceback.print_exc()
             return "Unexpected error!", 500
 
     else:
