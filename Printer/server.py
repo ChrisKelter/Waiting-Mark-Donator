@@ -93,7 +93,7 @@ def print_cups():
                 category=data['category'],
                 estimated_time=data['estimatedTime'],
                 waitingmark=data['waitingmark'],
-                cancellation_nr=data['cancellationNr'])
+                cancellation_nr=data['cancelationNr'])
             print_mark_cups("bon.pdf")
             os.unlink("bon.pdf")
             return "successfully printed", 200
