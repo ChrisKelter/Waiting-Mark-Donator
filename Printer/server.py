@@ -97,7 +97,8 @@ def print_cups():
             print_mark_cups("bon.pdf")
             os.unlink("bon.pdf")
             return "successfully printed", 200
-        except Exception:
+        except Exception as e:
+            traceback.print_exc()
             return "Unexpected error!", 500
 
     else:
