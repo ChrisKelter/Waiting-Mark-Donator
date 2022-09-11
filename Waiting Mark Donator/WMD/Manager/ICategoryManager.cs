@@ -4,5 +4,7 @@ namespace WMD.Manager;
 
 public interface ICategoryManager
 {
-    Task<List<Category>> Load();
+    Task<List<CategoryDto>> Load();
+
+    Task<CategoryDto> Create(CategoryCreateRequest request);
 }

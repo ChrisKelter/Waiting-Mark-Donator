@@ -229,3 +229,8 @@ _Pvt_Extensions
 
 # FAKE - F# Make
 .fake/
+
+# sqlite
+/wmd.db
+/wmd.db-shm
+/wmd.db-wal

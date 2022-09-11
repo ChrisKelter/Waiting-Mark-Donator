@@ -29,7 +29,7 @@ public class MobileManagerMock : IMobileManager
 
         var statusUpdate = new StatusUpdate(
             r.Next(100, 1000).ToString(),
-            categories[categoryId].name,
+            categories[categoryId].Name,
             r.Next(100000, 1000000).ToString(),
             (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
             r.Next(10, 100).ToString(),

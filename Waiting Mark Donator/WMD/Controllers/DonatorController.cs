@@ -20,7 +20,7 @@ public class DonatorController : ControllerBase
     }
 
     [HttpGet("categories")]
-    public async Task<List<Category>> Get()
+    public async Task<List<CategoryDto>> Get()
     {
         return await _categoryManager.Load();
     }

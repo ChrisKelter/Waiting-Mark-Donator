@@ -1,6 +1,10 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Reflection;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using WMD.Data;
 using WMD.Filter;
 using WMD.Hubs;
 using WMD.Manager;
@@ -13,7 +17,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
 builder.Services.AddScoped<IDonatorManager, DonatorManagerMock>();
-builder.Services.AddScoped<ICategoryManager, CategoryManagerMock>();
+builder.Services.AddScoped<ICategoryManager, CategoryManager>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
@@ -27,6 +31,38 @@ builder.Services.AddControllersWithViews(options =>
 
 // add signalr
 builder.Services.AddSignalR();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=wmd.db")
+);
+builder.Services.AddSwaggerGen(options =>
+    {
+        var jwtSecurityScheme = new OpenApiSecurityScheme
+        {
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            Name = "JWT Authentication",
+            In = ParameterLocation.Header,
+            Type = SecuritySchemeType.Http,
+
+            Reference = new OpenApiReference
+            {
+                Id = JwtBearerDefaults.AuthenticationScheme,
+                Type = ReferenceType.SecurityScheme
+            }
+        };
+
+        options.AddSecurityDefinition(jwtSecurityScheme.Reference.Id, jwtSecurityScheme);
+
+        options.AddSecurityRequirement(new OpenApiSecurityRequirement
+        {
+            { jwtSecurityScheme, Array.Empty<string>() }
+        });
+
+        var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
+    }
+);
 
 // add authentication with JWT
 JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
@@ -52,14 +88,33 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        await DbInitializer.Initialize(scope.ServiceProvider);
+    }
+    catch (Exception e)
+    {
+        Console.WriteLine(e);
+        throw;
+    }
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 
 // let the https be handled by a reverse proxy in production
+
 if (app.Environment.IsDevelopment())
+{
     app.UseHttpsRedirection();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    app.UseHttpsRedirection();
+}
 
 app.UseStaticFiles();
 app.UseRouting();
