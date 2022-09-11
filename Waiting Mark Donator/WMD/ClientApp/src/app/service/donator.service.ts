@@ -27,7 +27,7 @@ export class DonatorService extends AbstractApiService {
     );
   }
 
-  public selectCategory(categoryId: number): Observable<StatusUpdate> {
+  public selectCategory(categoryId: string): Observable<StatusUpdate> {
     return this.apiService.get<StatusUpdate>(this.endpoint("/categories/" + categoryId + "/select")).pipe(
       map((statusUpdate) => new StatusUpdate(statusUpdate))
     )

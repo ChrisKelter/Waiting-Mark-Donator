@@ -21,15 +21,15 @@ public class MobileManagerMock : IMobileManager
         var seed = id.GetHashCode();
         var r = new Random(seed);
 
-        var categoryId = int.TryParse(id.Split('_').FirstOrDefault(""), out var parsed)
-            ? parsed % categories.Count
-            : r.Next(categories.Count);
-
-        var waitTime = categoryId == 2 ? TimeSpan.Zero : TimeSpan.FromMinutes(new Random().Next(2, 30));
+        var categoryId = Guid.Parse(id.Split('_').First());
+        var category = categories.First(c => c.Id == categoryId);
+        var waitTime = categories.IndexOf(category) == 2
+            ? TimeSpan.Zero
+            : TimeSpan.FromMinutes(new Random().Next(2, 30));
 
         var statusUpdate = new StatusUpdate(
             r.Next(100, 1000).ToString(),
-            categories[categoryId].Name,
+            category.Name.ToDictionary(),
             r.Next(100000, 1000000).ToString(),
             (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
             r.Next(10, 100).ToString(),

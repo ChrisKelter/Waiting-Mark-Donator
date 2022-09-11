@@ -24,7 +24,7 @@ export class CategoryComponent implements OnInit {
     this.donatorService.loadCategories().subscribe(
       (data: Category[]) => {
         this.categories = [...data].sort((a, b) => {
-            return (a.id ?? 0) - (b.id ?? 0);
+            return (a.id.localeCompare(b.id));
           }
         );
       },
@@ -42,7 +42,7 @@ export class CategoryComponent implements OnInit {
     this.router.navigate(['/cancel']);
   }
 
-  navigateToCategory(categoryId: number) {
+  navigateToCategory(categoryId: string) {
     this.router.navigate(['/waitingmark'], {queryParams: {id: categoryId}});
   }
 }

@@ -22,12 +22,13 @@ public class DonatorController : ControllerBase
     [HttpGet("categories")]
     public async Task<List<CategoryDto>> Get()
     {
-        return await _categoryManager.Load();
+        var categories = await _categoryManager.Load();
+        return categories.Select(CategoryDto.FromModel).ToList();
     }
 
-    [HttpGet("categories/{categoryId:long}/select")]
-    public async Task<ActionResult<StatusUpdate>> SelectCategory(long categoryId)
+    [HttpGet("categories/{categoryId:guid}/select")]
+    public async Task<ActionResult<StatusUpdate>> SelectCategory(Guid categoryId)
     {
-        return await _donatorManager.GenerateStatusUpdateForCategoryId(categoryId);
+        return await _donatorManager.GenerateMark(categoryId);
     }
 }

@@ -11,7 +11,7 @@ public class DonatorManagerMock : IDonatorManager
         _mobileManager = mobileManager;
     }
 
-    public Task<StatusUpdate> GenerateStatusUpdateForCategoryId(long id)
+    public Task<StatusUpdate> GenerateMark(Guid id)
     {
         var markId = $"{id}_{Guid.NewGuid()}";
         return _mobileManager.GetStatusUpdate(markId);

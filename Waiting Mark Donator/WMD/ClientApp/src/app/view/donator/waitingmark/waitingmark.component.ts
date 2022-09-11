@@ -30,7 +30,7 @@ export class WaitingmarkComponent implements OnInit {
   error?: string;
   timeouts: any[] = [];
   faHome = faHome;
-  private id?: number;
+  private id?: string;
   isPrinting = false;
 
   constructor(

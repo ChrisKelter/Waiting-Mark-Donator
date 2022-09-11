@@ -4,5 +4,5 @@ namespace WMD.Manager;
 
 public interface IDonatorManager
 {
-    Task<StatusUpdate> GenerateStatusUpdateForCategoryId(long id);
+    Task<StatusUpdate> GenerateMark(Guid categoryId);
 }

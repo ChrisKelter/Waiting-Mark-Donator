@@ -14,14 +14,13 @@ public class CategoryManager : ICategoryManager
         _dbContext = dbContext;
     }
 
-    public async Task<List<CategoryDto>> Load() =>
+    public async Task<List<Category>> Load() =>
         await _dbContext.Categories
-            .Include(c => c.Name)
-            .ThenInclude(t => t.Translations)
-            .Select(x => CategoryDto.FromModel(x))
             .ToListAsync();
 
-    public async Task<CategoryDto> Create(CategoryCreateRequest request)
+    public Task<Category?> Load(Guid id) => _dbContext.Categories.SingleOrDefaultAsync(x => x.Id == id);
+
+    public async Task<Category> Create(CategoryCreateRequest request)
     {
         var category = new Category
         {
@@ -36,7 +35,7 @@ public class CategoryManager : ICategoryManager
         _dbContext.Add(category);
         await _dbContext.SaveChangesAsync();
 
-        return CategoryDto.FromModel(category);
+        return category;
     }
 
     private async Task LoadLanguage(Translation translation)

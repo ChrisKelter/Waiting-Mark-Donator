@@ -1,48 +1,58 @@
+using WMD.Data.Model;
 using WMD.Dto;
 
 namespace WMD.Manager.Mock;
 
 public class CategoryManagerMock : ICategoryManager
 {
-    private static readonly CategoryDto[] Categories =
+    private static ISet<Category> Categories = new[]
     {
-        new("0", new Dictionary<string, string>
-        {
-            { "de", "Umzug" }, { "en", "Relocation" }
-        }),
-        new("1", new Dictionary<string, string>
-        {
-            { "de", "Tarif & Produktberatung" }, { "en", "Tariff & product advice" }
-        }),
-        new("2", new Dictionary<string, string>
-        {
-            { "de", "Rechnungserläuterung" }, { "en", "Explanation of invoice" }
-        }),
-        new("3", new Dictionary<string, string>
-        {
-            { "de", "Änderung der Zahlweise (SEPA)" }, { "en", "Change of payment method (SEPA)" }
-        }),
-        new("4", new Dictionary<string, string>
-        {
-            { "de", "Stammdatenänderung" }, { "en", "Change of personal Data" }
-        }),
-        new("5", new Dictionary<string, string>
-        {
-            { "de", "Hauseigentümerwechsel" }, { "en", "Change of homeownership" }
-        }),
-        new("6", new Dictionary<string, string>
-        {
-            { "de", "Anmeldung Gewerbekunden" }, { "en", "Registration commercial customers" }
-        })
-    };
+        ("Tarif & Produktberatung", "Tariff & product advice"),
+        ("Rechnungserläuterung", "Explanation of invoice"),
+        ("Änderung der Zahlweise (SEPA)", "Change of payment method (SEPA)"),
+        ("Hauseigentümerwechsel", "Change of homeownership"),
+        ("Stammdatenänderung", "Change of personal Data"),
+        ("Anmeldung Gewerbekunden", "Registration commercial customers")
+    }.Select(CreateCategory).ToHashSet();
 
-    public Task<List<CategoryDto>> Load()
+    private static Category CreateCategory((string, string) name)
+    {
+        var (de, en) = name;
+        return new Category
+        {
+            Id = Guid.NewGuid(), Name = new Translatable
+            {
+                Id = Guid.NewGuid(),
+                Translations = new HashSet<Translation>
+                {
+                    new()
+                        { Id = Guid.NewGuid(), Language = new Language { Code = "de" }, Text = de },
+                    new()
+                        { Id = Guid.NewGuid(), Language = new Language { Code = "de" }, Text = en }
+                }
+            }
+        };
+    }
+
+    public Task<List<Category>> Load()
     {
         return Task.FromResult(Categories.ToList());
     }
 
-    public Task<CategoryDto> Create(CategoryCreateRequest categoryDto)
+    public Task<Category?> Load(Guid id)
     {
-        throw new NotImplementedException();
+        var category = Categories.SingleOrDefault(c => c.Id == id);
+        return Task.FromResult(category);
+    }
+
+    public Task<Category> Create(CategoryCreateRequest request)
+    {
+        var cat = new Category
+        {
+            Id = Guid.NewGuid(),
+            Name = Translatable.FromDictionary(request.Name)
+        };
+        Categories.Add(cat);
+        return Task.FromResult(cat);
     }
 }
