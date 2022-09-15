@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using WMD.Data;
 using WMD.Data.Model;
+using WMD.Hubs;
 
 namespace WMD.Manager;
 
@@ -9,11 +11,13 @@ public class DonatorManager : IDonatorManager
     private readonly AppDbContext _dbContext;
     private readonly ICategoryManager _categoryManager;
     private readonly Random _random = new();
+    private readonly IHubContext<TvHub, ITvHub> _tvHub;
 
-    public DonatorManager(AppDbContext dbContext, ICategoryManager categoryManager)
+    public DonatorManager(AppDbContext dbContext, ICategoryManager categoryManager, IHubContext<TvHub, ITvHub> tvHub)
     {
         _dbContext = dbContext;
         _categoryManager = categoryManager;
+        _tvHub = tvHub;
     }
 
 
@@ -35,6 +39,7 @@ public class DonatorManager : IDonatorManager
 
         _dbContext.WaitingMarks.Add(mark);
         await _dbContext.SaveChangesAsync();
+        await _tvHub.Clients.All.UpdateWaitingQueue();
         return mark;
     }
 
