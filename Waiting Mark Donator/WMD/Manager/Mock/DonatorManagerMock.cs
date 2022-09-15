@@ -1,4 +1,4 @@
-using WMD.Dto;
+using WMD.Data.Model;
 
 namespace WMD.Manager.Mock;
 
@@ -11,7 +11,7 @@ public class DonatorManagerMock : IDonatorManager
         _mobileManager = mobileManager;
     }
 
-    public Task<StatusUpdate> GenerateMark(Guid id)
+    public Task<WaitingMark> GenerateMark(Guid id)
     {
         var markId = $"{id}_{Guid.NewGuid()}";
         return _mobileManager.GetStatusUpdate(markId);

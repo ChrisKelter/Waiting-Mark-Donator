@@ -16,7 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 builder.Services.AddScoped<ICancelManager, CancelManagerMock>();
-builder.Services.AddScoped<IDonatorManager, DonatorManagerMock>();
+builder.Services.AddScoped<IDonatorManager, DonatorManager>();
 builder.Services.AddScoped<ICategoryManager, CategoryManager>();
 builder.Services.AddScoped<ITvManager, TvManagerMock>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();

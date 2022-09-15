@@ -73,7 +73,7 @@ export class WaitingmarkComponent implements OnInit {
       this.donatorService.selectCategory(this.id).subscribe(
         (data: StatusUpdate) => {
           this.statusUpdate = data;
-          const timeout = this.statusUpdate.status === 'ready' ? 20 : 2 * 60;
+          const timeout = this.statusUpdate.status === 'Ready' ? 20 : 2 * 60;
           this.resetTimeoutDialog.next(timeout);
         },
         (error: any) => {
@@ -87,7 +87,7 @@ export class WaitingmarkComponent implements OnInit {
   cancel() {
     this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
       () => {
-        if (this.statusUpdate) this.statusUpdate.status = "canceled";
+        if (this.statusUpdate) this.statusUpdate.status = "Canceled";
         // display timout dialog after 20 seconds
         this.resetTimeoutDialog.next(20);
       },
@@ -99,7 +99,7 @@ export class WaitingmarkComponent implements OnInit {
   }
 
   pictureTaken() {
-    if (this.statusUpdate) this.statusUpdate.status = "exited";
+    if (this.statusUpdate) this.statusUpdate.status = "Canceled";
     this.navigateToHome();
   }
 
@@ -138,7 +138,7 @@ export class WaitingmarkComponent implements OnInit {
       if (ok) {
         this.cancelService.cancel(this.statusUpdate?.cancelNumber!).subscribe(
           () => {
-            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            if (this.statusUpdate) this.statusUpdate.status = "Canceled";
             console.info("Canceled");
             this.navigateToHome();
           },

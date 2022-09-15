@@ -1,8 +1,8 @@
-using WMD.Dto;
+using WMD.Data.Model;
 
 namespace WMD.Manager;
 
 public interface IDonatorManager
 {
-    Task<StatusUpdate> GenerateMark(Guid categoryId);
+    Task<WaitingMark> GenerateMark(Guid categoryId);
 }

@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.SignalR;
-using WMD.Dto;
+using WMD.Data.Model;
 using WMD.Hubs;
 
 namespace WMD.Manager.Mock;
@@ -15,27 +15,33 @@ public class MobileManagerMock : IMobileManager
         _donatorHub = donatorHub;
     }
 
-    public async Task<StatusUpdate> GetStatusUpdate(string id)
+    public async Task<WaitingMark> GetStatusUpdate(string id)
     {
         var categories = await _categoryManager.Load();
         var seed = id.GetHashCode();
         var r = new Random(seed);
 
-        var categoryId = Guid.Parse(id.Split('_').First());
+        var ids = id.Split('_');
+        var categoryId = Guid.Parse(ids[0]);
+        var markId = Guid.Parse(ids[1]);
+
         var category = categories.First(c => c.Id == categoryId);
         var waitTime = categories.IndexOf(category) == 2
             ? TimeSpan.Zero
             : TimeSpan.FromMinutes(new Random().Next(2, 30));
 
-        var statusUpdate = new StatusUpdate(
-            r.Next(100, 1000).ToString(),
-            category.Name.ToDictionary(),
-            r.Next(100000, 1000000).ToString(),
-            (DateTimeOffset.Now + waitTime).ToUnixTimeSeconds(),
-            r.Next(10, 100).ToString(),
-            waitTime.TotalSeconds > 10 ? "waiting" : "ready",
-            id);
-        return statusUpdate;
+
+        var waitingMark = new WaitingMark()
+        {
+            Id = markId,
+            Category = category,
+            EstimatedReadyTime = DateTimeOffset.Now.Add(waitTime),
+            Status = waitTime == TimeSpan.Zero ? Status.Ready : Status.Waiting,
+            Room = r.Next(10, 100).ToString(),
+            CancelNumber = r.Next(100000, 1000000).ToString(),
+            Number = r.Next(100000, 1000000)
+        };
+        return waitingMark;
     }
 
     public async Task Scanned(string id)

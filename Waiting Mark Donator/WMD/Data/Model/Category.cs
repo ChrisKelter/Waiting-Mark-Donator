@@ -9,4 +9,5 @@ public class Category
     public Guid Id { get; set; }
 
     public Translatable Name { get; set; } = default!;
+    public TimeSpan AverageWaitingTime { get; set; } = TimeSpan.FromMinutes(2);
 }

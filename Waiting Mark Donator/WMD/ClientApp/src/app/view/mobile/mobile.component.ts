@@ -75,7 +75,7 @@ export class MobileComponent implements OnInit {
       if (ok) {
         this.cancelService.cancelMobile(this.statusUpdate?.cancelNumber!, this.id!).subscribe(
           () => {
-            if (this.statusUpdate) this.statusUpdate.status = "canceled";
+            if (this.statusUpdate) this.statusUpdate.status = "Canceled";
             console.info("Canceled");
           },
           (error: any) => {

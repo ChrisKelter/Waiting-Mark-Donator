@@ -6,7 +6,7 @@ export class StatusUpdate {
   cancelNumber?: string;
   waitingTime?: number;
   roomNumber?: string;
-  status?: string;
+  status?: Status;
   id?: string;
 
   constructor(statusUpdateJson: any) {
@@ -22,3 +22,5 @@ export class StatusUpdate {
     return undefined;
   }
 }
+
+type Status = "Waiting" | "Ready" | "Canceled";

@@ -1,9 +1,9 @@
-using WMD.Dto;
+using WMD.Data.Model;
 
 namespace WMD.Manager;
 
 public interface IMobileManager
 {
-    Task<StatusUpdate> GetStatusUpdate(string id);
+    Task<WaitingMark> GetStatusUpdate(string id);
     Task Scanned(string id);
 }

@@ -21,7 +21,7 @@
 
 
   <ng-container *ngIf="statusUpdate">
-    <ng-container *ngIf="statusUpdate.status === 'canceled'">
+    <ng-container *ngIf="statusUpdate.status === 'Canceled'">
       <div class="text-center display-2 waitingmark_title"
            style="word-wrap: anywhere">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
 
@@ -36,7 +36,7 @@
       </button>
     </ng-container>
 
-    <ng-container *ngIf="statusUpdate.status === 'waiting'">
+    <ng-container *ngIf="statusUpdate.status === 'Waiting'">
       <div class="row justify-content-center">
         <div class="col-11 display-5"><strong
           class="waitingmark_title">{{statusUpdate.waitingCategory?.localized(translate)}}</strong>
@@ -116,7 +116,7 @@
       </div>
     </ng-container>
 
-    <ng-container *ngIf="statusUpdate.status === 'ready'">
+    <ng-container *ngIf="statusUpdate.status === 'Ready'">
       <div class="text-center display-2 waitingmark_title">{{statusUpdate.waitingCategory?.localized(translate)}}</div>
       <div class="alert alert-success" id="readyMessage" role="alert">
         <div class="text-center display-3">{{'your_turn'|translate}}</div>

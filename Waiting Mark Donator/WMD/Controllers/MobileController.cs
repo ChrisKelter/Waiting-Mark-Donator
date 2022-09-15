@@ -20,9 +20,10 @@ public class MobileController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<StatusUpdate>> Get([FromQuery] string id)
+    public async Task<ActionResult<WaitingMarkDto>> Get([FromQuery] string id)
     {
-        return await _mobileManager.GetStatusUpdate(id);
+        var waitingMark = await _mobileManager.GetStatusUpdate(id);
+        return WaitingMarkDto.FromModel(waitingMark);
     }
 
     [HttpPost("scanned/{id}")]

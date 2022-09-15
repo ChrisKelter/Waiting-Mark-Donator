@@ -27,8 +27,9 @@ public class DonatorController : ControllerBase
     }
 
     [HttpGet("categories/{categoryId:guid}/select")]
-    public async Task<ActionResult<StatusUpdate>> SelectCategory(Guid categoryId)
+    public async Task<ActionResult<WaitingMarkDto>> SelectCategory(Guid categoryId)
     {
-        return await _donatorManager.GenerateMark(categoryId);
+        var mark = await _donatorManager.GenerateMark(categoryId);
+        return WaitingMarkDto.FromModel(mark);
     }
 }
