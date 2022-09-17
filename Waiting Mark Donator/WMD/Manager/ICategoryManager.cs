@@ -7,5 +7,5 @@ public interface ICategoryManager
 {
     Task<List<Category>> Load();
     Task<Category?> Load(Guid id);
-    Task<Category> Create(CategoryCreateRequest request);
+    Task<Result<Category>> Create(CategoryCreateRequest request);
 }

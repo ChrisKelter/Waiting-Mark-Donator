@@ -20,7 +20,7 @@ public class CategoryManager : ICategoryManager
 
     public Task<Category?> Load(Guid id) => _dbContext.Categories.SingleOrDefaultAsync(x => x.Id == id);
 
-    public async Task<Category> Create(CategoryCreateRequest request)
+    public async Task<Result<Category>> Create(CategoryCreateRequest request)
     {
         var category = new Category
         {
@@ -35,7 +35,7 @@ public class CategoryManager : ICategoryManager
         _dbContext.Add(category);
         await _dbContext.SaveChangesAsync();
 
-        return category;
+        return ResultExtensions.Success(category);
     }
 
     private async Task LoadLanguage(Translation translation)

@@ -45,7 +45,7 @@ public class CategoryManagerMock : ICategoryManager
         return Task.FromResult(category);
     }
 
-    public Task<Category> Create(CategoryCreateRequest request)
+    public Task<Result<Category>> Create(CategoryCreateRequest request)
     {
         var cat = new Category
         {
@@ -53,6 +53,7 @@ public class CategoryManagerMock : ICategoryManager
             Name = Translatable.FromDictionary(request.Name)
         };
         Categories.Add(cat);
-        return Task.FromResult(cat);
+        Result<Category> successResult = ResultExtensions.Success(cat);
+        return Task.FromResult(successResult);
     }
 }
