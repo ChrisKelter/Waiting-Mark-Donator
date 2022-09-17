@@ -21,8 +21,8 @@ public class AuthController : ControllerBase
     public async Task<ActionResult<TokenResponse>> Token(TokenRequest tokenRequest)
     {
         var authToken = await _authManager.GetAuthToken(tokenRequest.subject, tokenRequest.password);
-        if (authToken == null) return Unauthorized();
-        return new TokenResponse(authToken);
+        if (!authToken.IsSuccess) return Unauthorized();
+        return new TokenResponse(authToken.Value);
     }
 
     [HttpGet("publickey")]
