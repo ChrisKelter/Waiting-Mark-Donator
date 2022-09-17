@@ -11,9 +11,9 @@ public class DonatorManagerMock : IDonatorManager
         _mobileManager = mobileManager;
     }
 
-    public Task<WaitingMark> GenerateMark(Guid id)
+    public async Task<Result<WaitingMark>> GenerateMark(Guid id)
     {
         var markId = $"{id}_{Guid.NewGuid()}";
-        return _mobileManager.GetStatusUpdate(markId);
+        return await _mobileManager.GetStatusUpdate(markId);
     }
 }

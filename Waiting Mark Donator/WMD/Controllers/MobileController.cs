@@ -22,8 +22,8 @@ public class MobileController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<WaitingMarkDto>> Get([FromQuery] string id)
     {
-        var waitingMark = await _mobileManager.GetStatusUpdate(id);
-        return WaitingMarkDto.FromModel(waitingMark);
+        var result = await _mobileManager.GetStatusUpdate(id);
+        return result.IsSuccess ? WaitingMarkDto.FromModel(result.Value) : BadRequest(result.Reason);
     }
 
     [HttpPost("scanned/{id}")]

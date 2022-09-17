@@ -29,7 +29,7 @@ public class DonatorController : ControllerBase
     [HttpGet("categories/{categoryId:guid}/select")]
     public async Task<ActionResult<WaitingMarkDto>> SelectCategory(Guid categoryId)
     {
-        var mark = await _donatorManager.GenerateMark(categoryId);
-        return WaitingMarkDto.FromModel(mark);
+        var result = await _donatorManager.GenerateMark(categoryId);
+        return result.IsSuccess ? WaitingMarkDto.FromModel(result.Value) : BadRequest(result.Reason);
     }
 }

@@ -8,6 +8,8 @@ namespace WMD.Manager;
 
 public class DonatorManager : IDonatorManager
 {
+    public record CategoryNotFoundError() : ErrorResult<WaitingMark>("Category not found");
+
     private readonly AppDbContext _dbContext;
     private readonly ICategoryManager _categoryManager;
     private readonly Random _random = new();
@@ -21,11 +23,10 @@ public class DonatorManager : IDonatorManager
     }
 
 
-    public async Task<WaitingMark> GenerateMark(Guid categoryId)
+    public async Task<Result<WaitingMark>> GenerateMark(Guid categoryId)
     {
         var category = await _categoryManager.Load(categoryId);
-        if (category == null)
-            throw new Exception("Category not found"); // TODO: use result type response with error message
+        if (category == null) return new CategoryNotFoundError();
 
 
         var mark = new WaitingMark
@@ -40,7 +41,7 @@ public class DonatorManager : IDonatorManager
         _dbContext.WaitingMarks.Add(mark);
         await _dbContext.SaveChangesAsync();
         await _tvHub.Clients.All.UpdateWaitingQueue();
-        return mark;
+        return ResultExtensions.Success(mark);
     }
 
     private async Task<int> NextNumber()

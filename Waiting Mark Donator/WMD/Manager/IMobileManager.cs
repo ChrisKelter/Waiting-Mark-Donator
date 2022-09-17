@@ -4,6 +4,6 @@ namespace WMD.Manager;
 
 public interface IMobileManager
 {
-    Task<WaitingMark> GetStatusUpdate(string id);
-    Task Scanned(string id);
+    Task<Result<WaitingMark>> GetStatusUpdate(string id);
+    Task<Result> Scanned(string id);
 }

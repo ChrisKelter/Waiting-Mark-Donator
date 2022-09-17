@@ -4,5 +4,5 @@ namespace WMD.Manager;
 
 public interface IDonatorManager
 {
-    Task<WaitingMark> GenerateMark(Guid categoryId);
+    Task<Result<WaitingMark>> GenerateMark(Guid categoryId);
 }

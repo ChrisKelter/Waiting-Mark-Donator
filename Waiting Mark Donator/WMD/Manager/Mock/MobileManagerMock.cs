@@ -15,7 +15,7 @@ public class MobileManagerMock : IMobileManager
         _donatorHub = donatorHub;
     }
 
-    public async Task<WaitingMark> GetStatusUpdate(string id)
+    public async Task<Result<WaitingMark>> GetStatusUpdate(string id)
     {
         var categories = await _categoryManager.Load();
         var seed = id.GetHashCode();
@@ -41,11 +41,12 @@ public class MobileManagerMock : IMobileManager
             CancelNumber = r.Next(100000, 1000000).ToString(),
             Number = r.Next(100000, 1000000)
         };
-        return waitingMark;
+        return ResultExtensions.Success(waitingMark);
     }
 
-    public async Task Scanned(string id)
+    public async Task<Result> Scanned(string id)
     {
         await _donatorHub.Clients.All.Scanned(id);
+        return ResultExtensions.Success();
     }
 }
