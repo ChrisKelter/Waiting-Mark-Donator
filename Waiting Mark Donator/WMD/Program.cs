@@ -9,12 +9,11 @@ using WMD.Filter;
 using WMD.Hubs;
 using WMD.Manager;
 using WMD.Manager.Impl;
-using WMD.Manager.Mock;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
+builder.Services.AddScoped<IMobileManager, MobileManager>();
 builder.Services.AddScoped<ICancelManager, CancelManager>();
 builder.Services.AddScoped<IDonatorManager, DonatorManager>();
 builder.Services.AddScoped<ICategoryManager, CategoryManager>();
