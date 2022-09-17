@@ -22,16 +22,10 @@ public class TvController : ControllerBase
     }
 
     [HttpGet("waiting-queue")]
-    public IList<WaitingQueue> GetWaitingQueue()
-    {
-        return _tvManager.GetWaitingQueues();
-    }
+    public Task<IList<WaitingQueue>> GetWaitingQueue() => _tvManager.GetWaitingQueues();
 
     [HttpGet("active-queue")]
-    public IList<ActiveQueue> GetActiveQueue()
-    {
-        return _tvManager.GetActiveQueues();
-    }
+    public Task<IList<ActiveQueue>> GetActiveQueue() => _tvManager.GetActiveQueues();
 
     // TODO: remove later only for manual testing to force create new queues
     [AllowAnonymous]

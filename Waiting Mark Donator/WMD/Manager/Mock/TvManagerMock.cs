@@ -23,15 +23,16 @@ public class TvManagerMock : ITvManager
         );
     }
 
-    public IList<ActiveQueue> GetActiveQueues()
+    public Task<IList<ActiveQueue>> GetActiveQueues()
     {
         var n = _r.Next(10);
-        return Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList();
+        return Task.FromResult<IList<ActiveQueue>>(Enumerable.Range(0, n).Select(_ => GenerateActiveQueue()).ToList());
     }
 
-    public IList<WaitingQueue> GetWaitingQueues()
+    public Task<IList<WaitingQueue>> GetWaitingQueues()
     {
         var n = _r.Next(100);
-        return Enumerable.Range(0, n).Select(_ => GenerateWaitingQueue()).ToList();
+        return Task.FromResult<IList<WaitingQueue>>(Enumerable.Range(0, n).Select(_ => GenerateWaitingQueue())
+            .ToList());
     }
 }

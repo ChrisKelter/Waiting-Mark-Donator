@@ -72,10 +72,16 @@ public class CancelManager : ICancelManager
         mark.Status = Status.Cancelled;
         _dbContext.Update(mark);
         await _dbContext.SaveChangesAsync();
+        await UpdateEstimatedTimes();
         _logger.LogInformation("Canceled mark {@Mark}", mark);
 
         await _tvHub.Clients.All.UpdateWaitingQueue();
         await _mobileHub.Clients.Group(mark.Id.ToString()).WaitingMarkUpdate(mark.Id.ToString());
         return Success();
+    }
+
+    private async Task UpdateEstimatedTimes()
+    {
+        // TODO: Update estimated times
     }
 }

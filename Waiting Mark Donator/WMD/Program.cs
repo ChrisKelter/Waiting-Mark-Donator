@@ -18,7 +18,7 @@ builder.Services.AddScoped<IMobileManager, MobileManagerMock>();
 builder.Services.AddScoped<ICancelManager, CancelManager>();
 builder.Services.AddScoped<IDonatorManager, DonatorManager>();
 builder.Services.AddScoped<ICategoryManager, CategoryManager>();
-builder.Services.AddScoped<ITvManager, TvManagerMock>();
+builder.Services.AddScoped<ITvManager, TvManager>();
 builder.Services.AddScoped<IAuthManager, AuthManager>();
 builder.Services.AddSingleton<IKeyManager, KeyManager>();
 builder.Services.AddScoped<IMailManager, MailManager>();

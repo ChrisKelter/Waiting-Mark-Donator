@@ -2,5 +2,5 @@
 
 public record WaitingQueue(
     string WaitingNumber,
-    DateTime WaitingTime
+    DateTimeOffset WaitingTime
 );
