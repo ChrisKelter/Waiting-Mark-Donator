@@ -85,20 +85,20 @@ publish:
     - 'dotnet publish -c Release -o ./publish'
   artifacts:
     paths:
-        - "$DOTNET_PROJECT_PATH/publish/"
+      - "$DOTNET_PROJECT_PATH/publish/"
 
-deploy:
+.deploy:
   stage: deploy
-  needs: ["publish"]
-  dependencies: ["publish"]
+  needs: [ "publish" ]
+  dependencies: [ "publish" ]
 
   before_script:
-   - mkdir -p ~/.ssh
-   - echo "${DEPLOY_SSH_KEY}" > ~/.ssh/id_rsa
-   - chmod 700 ~/.ssh/id_rsa
-   - eval "$(ssh-agent -s)"
-   - ssh-add ~/.ssh/id_rsa
-   - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+    - mkdir -p ~/.ssh
+    - echo "${DEPLOY_SSH_KEY}" > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh/id_rsa
+    - eval "$(ssh-agent -s)"
+    - ssh-add ~/.ssh/id_rsa
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 
   script:
     # ssh into server and run deploy script
