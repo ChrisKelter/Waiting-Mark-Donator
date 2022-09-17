@@ -17,14 +17,16 @@ public class CancelController : ControllerBase
 
     [Authorize]
     [HttpDelete]
-    public async Task Cancel([FromQuery] string cancelNumber)
+    public async Task<ActionResult> Cancel([FromQuery] string cancelNumber)
     {
-        await _cancelManager.Cancel(cancelNumber);
+        var (isSuccess, reason) = await _cancelManager.Cancel(cancelNumber);
+        return isSuccess ? Ok() : BadRequest(reason);
     }
 
     [HttpDelete("mobile")]
-    public async Task CancelMobile([FromQuery] string cancelNumber, [FromQuery] string id)
+    public async Task<ActionResult> CancelMobile([FromQuery] string cancelNumber, [FromQuery] string id)
     {
-        await _cancelManager.Cancel(cancelNumber, id);
+        var (isSuccess, reason) = await _cancelManager.Cancel(cancelNumber, id);
+        return isSuccess ? Ok() : BadRequest(reason);
     }
 }

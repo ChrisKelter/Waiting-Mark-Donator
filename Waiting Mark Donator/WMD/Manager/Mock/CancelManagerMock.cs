@@ -1,15 +1,17 @@
+using static WMD.Manager.ResultExtensions;
+
 namespace WMD.Manager.Mock;
 
 public class CancelManagerMock : ICancelManager
 {
-    public Task Cancel(string cancelNumber)
+    public Task<Result> Cancel(string cancelNumber)
     {
-        return Task.CompletedTask;
+        return Task.FromResult<Result>(Success());
     }
 
-    public Task Cancel(string cancelNumber, string id)
+    public Task<Result> Cancel(string cancelNumber, string id)
     {
         // Backend should check that the cancel number matches the mark with the id
-        return Task.CompletedTask;
+        return Task.FromResult<Result>((Success()));
     }
 }
